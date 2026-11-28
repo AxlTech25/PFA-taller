@@ -4,6 +4,7 @@ import { ApiError } from "../api";
 import { useAuth } from "../auth";
 import { Alerta } from "../avisos";
 import { fechaHoy } from "../fechas";
+import { Icono, type NombreIcono } from "../iconos";
 import type { Indicadores } from "../types";
 import { PlanCompensacion } from "./PlanCompensacion";
 import { ReportePdf } from "./ReportePdf";
@@ -15,6 +16,14 @@ function soles(valor: number): string {
   const [entero, fraccion] = Math.abs(valor).toFixed(2).split(".");
   const grupos = entero.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return `${negativo ? "-" : ""}S/ ${grupos}.${fraccion}`;
+}
+
+function IconoKpi({ nombre }: Readonly<{ nombre: NombreIcono }>) {
+  return (
+    <span className="kpi-icono">
+      <Icono nombre={nombre} tamano={22} />
+    </span>
+  );
 }
 
 export function DashboardPage() {
@@ -88,35 +97,43 @@ export function DashboardPage() {
         <section className="panel" aria-label="Indicadores del día">
           <h2>Indicadores del día</h2>
           <div className="metricas">
-            <article className="panel metrica" aria-labelledby="metrica-km">
+            <article className="panel metrica kpi" aria-labelledby="metrica-km">
+              <IconoKpi nombre="km" />
               <h3 id="metrica-km">Kilómetros</h3>
               <p>{datos.km}</p>
             </article>
-            <article className="panel metrica" aria-labelledby="metrica-co2">
+            <article className="panel metrica kpi" aria-labelledby="metrica-co2">
+              <IconoKpi nombre="co2" />
               <h3 id="metrica-co2">CO₂</h3>
               <p>{datos.co2_kg} kg</p>
             </article>
-            <article className="panel metrica" aria-labelledby="metrica-combustible">
+            <article className="panel metrica kpi" aria-labelledby="metrica-combustible">
+              <IconoKpi nombre="combustible" />
               <h3 id="metrica-combustible">Combustible</h3>
               <p>{datos.combustible_l} L</p>
             </article>
-            <article className="panel metrica" aria-labelledby="metrica-ventanas">
+            <article className="panel metrica kpi" aria-labelledby="metrica-ventanas">
+              <IconoKpi nombre="ventanas" />
               <h3 id="metrica-ventanas">Ventanas cumplidas</h3>
               <p>{datos.cumplimiento_ventanas_pct} %</p>
             </article>
-            <article className="panel metrica" aria-labelledby="metrica-soles-combustible">
+            <article className="panel metrica kpi" aria-labelledby="metrica-soles-combustible">
+              <IconoKpi nombre="soles" />
               <h3 id="metrica-soles-combustible">Soles de combustible</h3>
               <p>{soles(datos.soles_combustible)}</p>
             </article>
-            <article className="panel metrica" aria-labelledby="metrica-soles-mantenimiento">
+            <article className="panel metrica kpi" aria-labelledby="metrica-soles-mantenimiento">
+              <IconoKpi nombre="mantenimiento" />
               <h3 id="metrica-soles-mantenimiento">Soles de mantenimiento</h3>
               <p>{soles(datos.soles_mantenimiento)}</p>
             </article>
-            <article className="panel metrica" aria-labelledby="metrica-soles-ahorrados">
+            <article className="panel metrica kpi" aria-labelledby="metrica-soles-ahorrados">
+              <IconoKpi nombre="ahorro" />
               <h3 id="metrica-soles-ahorrados">Soles ahorrados</h3>
               <p>{soles(datos.soles_ahorrados)}</p>
             </article>
-            <article className="panel metrica" aria-labelledby="metrica-arboles">
+            <article className="panel metrica kpi" aria-labelledby="metrica-arboles">
+              <IconoKpi nombre="arbol" />
               <h3 id="metrica-arboles">Árboles equivalentes</h3>
               <p>{datos.arboles ?? "—"}</p>
             </article>
