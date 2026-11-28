@@ -6,16 +6,18 @@ import { Alerta, Exito, TablaDesplazable } from "../avisos";
 import { consultar } from "../consulta";
 import { comoPagina, rutaPagina } from "../listado";
 import { Paginador } from "../Paginador";
+import { Icono } from "../iconos";
 import { etiquetaRol, puedeGestionarUsuarios } from "../permissions";
-import type { Usuario } from "../types";
+import type { Cliente, Usuario } from "../types";
 
-const ROLES = ["ADMIN", "GERENTE", "OPERADOR", "CONDUCTOR", "AUDITOR"] as const;
+const ROLES = ["ADMIN", "GERENTE", "OPERADOR", "CONDUCTOR", "AUDITOR", "CLIENTE"] as const;
 
 const vacio = {
   email: "",
   password: "",
   rol: "CONDUCTOR",
   estado: "ACTIVO",
+  id_cliente: "",
 };
 
 export function UsuariosPage() {
@@ -27,19 +29,25 @@ export function UsuariosPage() {
   const [formulario, setFormulario] = useState(vacio);
   const [error, setError] = useState("");
   const [exito, setExito] = useState("");
+  const [clientes, setClientes] = useState<Cliente[]>([]);
 
   useEffect(() => {
     document.title = "Usuarios · EcoLogística Lima";
-    consultar(llamar, rutaPagina("/usuarios", pagina))
-      .then((data) => {
+    const cargas = [consultar(llamar, rutaPagina("/usuarios", pagina))];
+    if (gestionar) cargas.push(consultar(llamar, rutaPagina("/clientes", 1)));
+    Promise.all(cargas)
+      .then(([data, dataClientes]) => {
         const lista = comoPagina<Usuario>(data);
         setUsuarios(lista.items);
         setTotalPaginas(lista.total_pages);
+        if (dataClientes) {
+          setClientes(comoPagina<Cliente>(dataClientes).items);
+        }
       })
       .catch((err: unknown) =>
         setError(err instanceof ApiError ? err.message : "No se pudo cargar los usuarios."),
       );
-  }, [llamar, pagina]);
+  }, [llamar, pagina, gestionar]);
 
   function actualizarCampo(campo: string, valor: string) {
     setFormulario((actual) => ({ ...actual, [campo]: valor }));
@@ -58,9 +66,13 @@ export function UsuariosPage() {
     setError("");
     setExito("");
     try {
+      const cuerpo =
+        formulario.rol === "CLIENTE"
+          ? { ...formulario, id_cliente: formulario.id_cliente }
+          : { email: formulario.email, password: formulario.password, rol: formulario.rol, estado: formulario.estado };
       const creado = await llamar<Usuario>("/usuarios", {
         method: "POST",
-        body: JSON.stringify(formulario),
+        body: JSON.stringify(cuerpo),
       });
       setUsuarios((actual) =>
         [...actual, creado].sort((a, b) => a.email.localeCompare(b.email)),
@@ -115,7 +127,10 @@ export function UsuariosPage() {
       {exito ? <Exito>{exito}</Exito> : null}
       {gestionar ? (
         <section className="panel" aria-labelledby="titulo-registrar-usuario">
-          <h2 id="titulo-registrar-usuario">Registrar usuario</h2>
+          <h2 id="titulo-registrar-usuario" className="titulo-con-icono">
+            <Icono nombre="usuarios" />
+            <span>Registrar usuario</span>
+          </h2>
           <form className="grilla" aria-labelledby="titulo-registrar-usuario" onSubmit={enviar}>
             <label htmlFor="email-usuario">
               Correo{/*
@@ -153,6 +168,24 @@ export function UsuariosPage() {
                 ))}
               </select>
             </label>
+            {formulario.rol === "CLIENTE" ? (
+              <label htmlFor="cliente-usuario">
+                Comercio vinculado{/*
+                */}<select
+                  id="cliente-usuario"
+                  required
+                  value={formulario.id_cliente}
+                  onChange={(event) => actualizarCampo("id_cliente", event.target.value)}
+                >
+                  <option value="">Seleccione un cliente</option>
+                  {clientes.map((cliente) => (
+                    <option key={cliente.id_cliente} value={cliente.id_cliente}>
+                      {cliente.nombre}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
             <label htmlFor="estado-usuario">
               Estado{/*
               */}<select
@@ -171,7 +204,10 @@ export function UsuariosPage() {
         <p className="aviso">Su rol puede consultar usuarios, no modificarlos.</p>
       )}
       <section className="panel" aria-labelledby="titulo-cuentas">
-        <h2 id="titulo-cuentas">Cuentas</h2>
+        <h2 id="titulo-cuentas" className="titulo-con-icono">
+          <Icono nombre="usuarios" />
+          <span>Cuentas</span>
+        </h2>
         {gestionar ? (
           <p id="aviso-cambio-usuario" className="ayuda">
             Al cambiar el rol o pulsar Activar o Desactivar, el cambio se guarda enseguida.
@@ -187,6 +223,7 @@ export function UsuariosPage() {
                 <tr>
                   <th scope="col">Correo</th>
                   <th scope="col">Rol</th>
+                  <th scope="col">Comercio</th>
                   <th scope="col">Estado</th>
                   {gestionar ? <th scope="col">Acciones</th> : null}
                 </tr>
@@ -203,7 +240,7 @@ export function UsuariosPage() {
                           value={usuario.rol}
                           onChange={(event) => cambiarRol(usuario, event.target.value)}
                         >
-                          {ROLES.map((rol) => (
+                          {ROLES.filter((rol) => rol !== "CLIENTE" || usuario.rol === "CLIENTE").map((rol) => (
                             <option key={rol} value={rol}>
                               {etiquetaRol(rol)}
                             </option>
@@ -213,6 +250,7 @@ export function UsuariosPage() {
                         etiquetaRol(usuario.rol)
                       )}
                     </td>
+                    <td>{usuario.nombre_cliente ?? (usuario.id_cliente ? "Vinculado" : "—")}</td>
                     <td>
                       <span className={`insignia ${usuario.estado}`}>{etiquetaRol(usuario.estado)}</span>
                     </td>

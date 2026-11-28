@@ -1201,6 +1201,23 @@ dl.metricas { margin: 0.8rem 0 0; }
 .preferencia-lectura dd { font-size: 1.05rem; }
 .estado-preferencia { min-height: 1.5em; }
 
+.titulo-con-icono {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.titulo-con-icono .icono {
+  color: var(--verde-600);
+}
+
+input[type="file"] {
+  padding: 0.35rem 0.55rem;
+  background: var(--gris-50);
+  cursor: pointer;
+}
+
+
 .metrica dd { font-variant-numeric: tabular-nums; }
 
 /* Texto oculto a la vista pero leído por lectores de pantalla. */

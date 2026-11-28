@@ -14,6 +14,8 @@ const ENLACES: { to: string; etiqueta: string; modulo: Modulo; icono: NombreIcon
   { to: "/dashboard", etiqueta: "Tablero", modulo: "dashboard", icono: "dashboard" },
   { to: "/usuarios", etiqueta: "Usuarios", modulo: "usuarios", icono: "usuarios" },
   { to: "/modo", etiqueta: "Modo conductor", modulo: "modo", icono: "modo" },
+  { to: "/preferencias", etiqueta: "Mis preferencias", modulo: "preferencias", icono: "preferencias" },
+  { to: "/catastro", etiqueta: "Catastro INEI", modulo: "catastro", icono: "catastro" },
 ];
 
 export function Shell() {

@@ -127,4 +127,5 @@ def autenticar(db: Session, datos: LoginRequest, ip: str | None) -> TokenRespons
         id_usuario=usuario.id_usuario,
         email=usuario.email,
         rol=usuario.rol,
+        id_cliente=usuario.id_cliente,
     )

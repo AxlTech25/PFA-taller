@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.routes import (
     auth,
+    catastro,
     clientes,
     conductores,
     health,
@@ -53,6 +54,7 @@ app.include_router(clientes.router)
 app.include_router(pedidos.router)
 app.include_router(optimizaciones.router)
 app.include_router(zonas.router)
+app.include_router(catastro.router)
 app.include_router(rutas.router)
 app.include_router(modo.router)
 app.include_router(indicadores.router)

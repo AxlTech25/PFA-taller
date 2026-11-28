@@ -12,7 +12,7 @@ from sqlalchemy import select, text
 from app.core.config import settings
 from app.core.security import hash_password
 from app.db.session import SessionLocal, engine
-from app.models.entities import Usuario
+from app.models.entities import Cliente, Usuario
 from app.services.jornada_demo import asegurar_jornada_demo
 from app.services.jornada_presupuesto import CORREO as CORREO_PRESUPUESTO
 from app.services.jornada_presupuesto import asegurar_jornada_presupuesto
@@ -33,7 +33,9 @@ def wait_for_db(intentos: int = 30) -> None:
     raise RuntimeError("No se pudo conectar a la base de datos") from ultimo_error
 
 
-def _asegurar_usuario(db, email: str, password: str, rol: str) -> None:
+def _asegurar_usuario(
+    db, email: str, password: str, rol: str, id_cliente=None
+) -> None:
     if not password:
         logger.warning("Contraseña vacía: no se creó el usuario %s", email)
         return
@@ -50,6 +52,7 @@ def _asegurar_usuario(db, email: str, password: str, rol: str) -> None:
             rol=rol,
             estado="ACTIVO",
             intentos_fallidos=0,
+            id_cliente=id_cliente,
         )
     )
     logger.info("Usuario de demostración creado: %s (%s)", email, rol)
@@ -92,7 +95,34 @@ def cargar() -> None:
             db, settings.seed_gerente_email, settings.seed_gerente_password, "GERENTE"
         )
         _asegurar_jornada(db)
+        _asegurar_usuario_cliente(db)
         db.commit()
+
+
+def _asegurar_usuario_cliente(db) -> None:
+    """Crea un CLIENTE de demostración si hay contraseña en el entorno.
+
+    Se vincula a Bodega El Ahorro (cliente sembrado con consentimiento).
+    Si la contraseña está vacía, no se crea ningún usuario.
+    """
+    clave = settings.seed_cliente_password
+    if not clave or len(clave) < 8:
+        return
+    cliente = db.scalar(
+        select(Cliente).where(Cliente.email == "demo.consentido@distrirapido.example.com")
+    )
+    if cliente is None:
+        logger.warning(
+            "No hay cliente de demostración (Bodega El Ahorro) para el usuario CLIENTE"
+        )
+        return
+    _asegurar_usuario(
+        db,
+        settings.seed_cliente_email,
+        clave,
+        "CLIENTE",
+        id_cliente=cliente.id_cliente,
+    )
 
 
 def main() -> None:

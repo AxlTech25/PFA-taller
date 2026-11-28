@@ -83,6 +83,7 @@ def crear_usuario(
     password: str = "clave-segura",
     rol: str = "OPERADOR",
     estado: str = "ACTIVO",
+    id_cliente=None,
 ) -> Usuario:
     usuario = Usuario(
         email=email.lower(),
@@ -90,6 +91,7 @@ def crear_usuario(
         rol=rol,
         estado=estado,
         intentos_fallidos=0,
+        id_cliente=id_cliente,
     )
     db.add(usuario)
     db.commit()

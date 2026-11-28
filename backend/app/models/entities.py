@@ -43,6 +43,10 @@ class Usuario(Base):
     actualizado_en: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=text(_AHORA)
     )
+    # RF-09: solo el rol CLIENTE apunta a un comercio; el resto queda en NULL.
+    id_cliente: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("cliente.id_cliente"), nullable=True
+    )
 
 
 class Cliente(Base):

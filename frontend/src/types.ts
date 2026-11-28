@@ -3,6 +3,7 @@ export type Sesion = {
   id_usuario: string;
   email: string;
   rol: string;
+  id_cliente?: string | null;
 };
 
 export type Vehiculo = {
@@ -25,6 +26,8 @@ export type Usuario = {
   estado: "ACTIVO" | "INACTIVO" | "BLOQUEADO";
   intentos_fallidos: number;
   bloqueado_hasta?: string | null;
+  id_cliente?: string | null;
+  nombre_cliente?: string | null;
   mensaje?: string;
 };
 

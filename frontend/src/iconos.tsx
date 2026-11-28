@@ -19,6 +19,8 @@ const TRAZOS = {
   arbol: "M12 22v-6M12 16c-4 0-7-2.5-7-6a7 7 0 0 1 14 0c0 3.5-3 6-7 6z",
   hoja: "M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7",
   escudo: "M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM9 12l2 2 4-4",
+  preferencias: "M9 3h6v3H9zM8 5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1M8 5h8M9 12h6M9 16h4",
+  catastro: "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",
 } as const;
 
 export type NombreIcono = keyof typeof TRAZOS;

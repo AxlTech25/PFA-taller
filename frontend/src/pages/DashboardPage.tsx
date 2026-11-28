@@ -64,7 +64,7 @@ export function DashboardPage() {
         <p className="ayuda">
           Inicio del tablero de sostenibilidad del día. Muestra kilómetros, CO₂, combustible,
           soles y el cumplimiento de ventanas del último plan. El equivalente en árboles usa
-          el factor de captura (RN-018) de la configuración. El cierre del dashboard queda para el siguiente sprint.
+          el factor de captura (RN-018) de la configuración. Si el factor no está ratificado, se muestra Pendiente.
         </p>
       </header>
       {error ? <Alerta id="alerta-tablero">{error}</Alerta> : null}
@@ -135,7 +135,7 @@ export function DashboardPage() {
             <article className="panel metrica kpi" aria-labelledby="metrica-arboles">
               <IconoKpi nombre="arbol" />
               <h3 id="metrica-arboles">Árboles equivalentes</h3>
-              <p>{datos.arboles ?? "—"}</p>
+              <p>{datos.arboles ?? (datos.nota_arboles ? "Pendiente" : "—")}</p>
             </article>
           </div>
         </section>

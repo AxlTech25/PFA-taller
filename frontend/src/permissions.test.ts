@@ -46,6 +46,7 @@ describe("permisos de Sprint 2", () => {
       "rutas",
       "dashboard",
       "usuarios",
+      "catastro",
     ]);
     expect(modulosVisibles("OPERADOR")).toEqual([
       "flota",
@@ -76,6 +77,7 @@ describe("permisos de Sprint 2", () => {
       "dashboard",
     ]);
     expect(modulosVisibles("DESCONOCIDO")).toEqual(["flota"]);
+    expect(modulosVisibles("CLIENTE")).toEqual(["preferencias"]);
     expect(puedeEditarFlota("AUDITOR")).toBe(false);
     expect(puedeRegistrarConductor("GERENTE")).toBe(false);
     expect(puedeRegistrarFlota("")).toBe(false);
