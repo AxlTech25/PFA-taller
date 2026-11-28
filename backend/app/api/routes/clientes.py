@@ -1,7 +1,7 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from app.core.deps import (
@@ -45,22 +45,65 @@ def listar(
     return servicio.listar_clientes(db, actor, page, limite)
 
 
+
+def _id_propio(actor: Usuario) -> uuid.UUID:
+    if actor.rol != "CLIENTE" or actor.id_cliente is None:
+        raise HTTPException(
+            status_code=403,
+            detail="Solo un usuario CLIENTE vinculado puede usar esta ruta",
+        )
+    return actor.id_cliente
+
+
+@router.get(
+    "/mio/preferencia",
+    response_model=PreferenciaOut,
+    summary="Preferencias del comercio vinculado (RF-09)",
+    description="El usuario CLIENTE consulta o edita solo la ficha de su propio comercio.",
+    responses=_ERRORES,
+)
+def consultar_preferencia_propia(
+    db: Annotated[Session, Depends(get_db)],
+    actor: Annotated[Usuario, Depends(require_roles(*LECTURA_PREFERENCIAS))],
+) -> dict:
+    return preferencias.consultar(db, _id_propio(actor), actor)
+
+
+@router.put(
+    "/mio/preferencia",
+    response_model=PreferenciaOut,
+    summary="Guardar preferencias del comercio vinculado (RF-09)",
+    description=(
+        "El usuario CLIENTE actualiza su propia ficha (horario, referencia y acceso). "
+        "Rechaza hora_inicio ≥ hora_fin y la ausencia de consentimiento (RN-020)."
+    ),
+    responses={**_ERRORES, 422: {"description": "Horario contradictorio o sin consentimiento"}},
+)
+def guardar_preferencia_propia(
+    datos: PreferenciaIn,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
+    actor: Annotated[Usuario, Depends(require_roles(*ESCRITURA_PREFERENCIAS))],
+) -> dict:
+    return preferencias.guardar(db, _id_propio(actor), datos, actor, ip_de(request))
+
+
 @router.get(
     "/{id_cliente}/preferencia",
     response_model=PreferenciaOut,
     summary="Preferencias de entrega del cliente (US-009)",
     description=(
         "Ficha de preferencias del cliente: horario preferido, punto de referencia y "
-        "restricción de acceso (RF-009). Admin, Gerente y Operador."
+        "restricción de acceso (RF-009). Admin, Gerente, Operador y el CLIENTE dueño de la ficha."
     ),
     responses=_ERRORES,
 )
 def consultar_preferencia(
     id_cliente: uuid.UUID,
     db: Annotated[Session, Depends(get_db)],
-    _actor: Annotated[Usuario, Depends(require_roles(*LECTURA_PREFERENCIAS))],
+    actor: Annotated[Usuario, Depends(require_roles(*LECTURA_PREFERENCIAS))],
 ) -> dict:
-    return preferencias.consultar(db, id_cliente)
+    return preferencias.consultar(db, id_cliente, actor)
 
 
 @router.put(
@@ -70,7 +113,7 @@ def consultar_preferencia(
     description=(
         "Guarda la ficha del cliente (una por cliente). Rechaza hora_inicio ≥ hora_fin y "
         "clientes sin consentimiento (RN-020). El horario entra al motor como restricción "
-        "suave. Admin y Operador."
+        "suave. Admin, Operador y el CLIENTE dueño de la ficha."
     ),
     responses={**_ERRORES, 422: {"description": "Horario contradictorio o sin consentimiento"}},
 )

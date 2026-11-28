@@ -33,10 +33,17 @@ const UsuariosPage = lazy(() =>
 const ModoConductorPage = lazy(() =>
   import("./pages/ModoConductorPage").then((m) => ({ default: m.ModoConductorPage })),
 );
+const PreferenciasPropiasPage = lazy(() =>
+  import("./pages/PreferenciasPropias").then((m) => ({ default: m.PreferenciasPropiasPage })),
+);
+const CatastroIneiPage = lazy(() =>
+  import("./pages/CatastroInei").then((m) => ({ default: m.CatastroIneiPage })),
+);
 
 function Inicio() {
   const { sesion } = useAuth();
   if (sesion?.rol === "CONDUCTOR") return <Navigate to="/modo" replace />;
+  if (sesion?.rol === "CLIENTE") return <Navigate to="/preferencias" replace />;
   return <Navigate to="/flota" replace />;
 }
 
@@ -131,6 +138,22 @@ export function App() {
           element={
             <Modulo modulo="modo">
               <ModoConductorPage />
+            </Modulo>
+          }
+        />
+        <Route
+          path="/preferencias"
+          element={
+            <Modulo modulo="preferencias">
+              <PreferenciasPropiasPage />
+            </Modulo>
+          }
+        />
+        <Route
+          path="/catastro"
+          element={
+            <Modulo modulo="catastro">
+              <CatastroIneiPage />
             </Modulo>
           }
         />

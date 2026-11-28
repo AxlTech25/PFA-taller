@@ -100,7 +100,7 @@ def salida_pedido(
 
 
 def listar_pedidos(db: Session, actor: Usuario, page: int, limite: int) -> dict:
-    if actor.rol == "CONDUCTOR":
+    if actor.rol == "CONDUCTOR" or (actor.rol == "CLIENTE" and actor.id_cliente is None):
         pagina, tamano = normalizar(page, limite)
         return {
             "items": [],
@@ -133,6 +133,8 @@ def listar_pedidos(db: Session, actor: Usuario, page: int, limite: int) -> dict:
         )
         .order_by(Pedido.creado_en.desc(), Pedido.id_pedido)
     )
+    if actor.rol == "CLIENTE":
+        consulta = consulta.where(Pedido.id_cliente == actor.id_cliente)
     filas, meta = paginar_filas(db, consulta, page, limite)
     anonimo = actor.rol == "AUDITOR"
     puntos = [

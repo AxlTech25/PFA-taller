@@ -18,7 +18,12 @@ export function LoginPage() {
   }, []);
 
   if (sesion) {
-    return <Navigate to={sesion.rol === "CONDUCTOR" ? "/modo" : "/flota"} replace />;
+    return (
+      <Navigate
+        to={sesion.rol === "CONDUCTOR" ? "/modo" : sesion.rol === "CLIENTE" ? "/preferencias" : "/flota"}
+        replace
+      />
+    );
   }
 
   async function onSubmit(event: FormEvent) {

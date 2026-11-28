@@ -19,6 +19,7 @@ class TokenResponse(BaseModel):
     id_usuario: uuid.UUID
     email: str
     rol: str
+    id_cliente: uuid.UUID | None = None
 
 
 class UsuarioSesion(BaseModel):
@@ -28,3 +29,4 @@ class UsuarioSesion(BaseModel):
     email: str
     rol: str
     estado: str
+    id_cliente: uuid.UUID | None = None

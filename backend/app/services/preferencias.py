@@ -25,6 +25,18 @@ MENSAJE_GUARDADA = (
     "Preferencia guardada. El horario se usará como restricción suave en las próximas "
     "optimizaciones."
 )
+
+MENSAJE_FICHA_AJENA = "Solo puede consultar o editar las preferencias de su propio comercio."
+
+
+def asegurar_acceso(actor: Usuario, id_cliente: uuid.UUID) -> None:
+    """El rol CLIENTE queda limitado a la ficha de su comercio vinculado."""
+    if actor.rol != "CLIENTE":
+        return
+    if actor.id_cliente is None or actor.id_cliente != id_cliente:
+        raise HTTPException(status_code=403, detail=MENSAJE_FICHA_AJENA)
+
+
 MENSAJE_SIN_PREFERENCIA = "El cliente aún no tiene preferencias de entrega registradas."
 
 
@@ -61,7 +73,9 @@ def _ficha(db: Session, id_cliente: uuid.UUID) -> PreferenciaCliente | None:
     )
 
 
-def consultar(db: Session, id_cliente: uuid.UUID) -> dict:
+def consultar(db: Session, id_cliente: uuid.UUID, actor: Usuario | None = None) -> dict:
+    if actor is not None:
+        asegurar_acceso(actor, id_cliente)
     cliente = _cliente(db, id_cliente)
     return _salida(cliente, _ficha(db, id_cliente), None)
 
@@ -77,6 +91,7 @@ def guardar(
     actor: Usuario,
     ip: str | None,
 ) -> dict:
+    asegurar_acceso(actor, id_cliente)
     exigir_textos_seguros(
         db,
         id_usuario=actor.id_usuario,

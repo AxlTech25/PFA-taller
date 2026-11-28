@@ -1,6 +1,6 @@
-export type Rol = "ADMIN" | "GERENTE" | "OPERADOR" | "CONDUCTOR" | "AUDITOR";
+export type Rol = "ADMIN" | "GERENTE" | "OPERADOR" | "CONDUCTOR" | "AUDITOR" | "CLIENTE";
 
-export type Modulo = "flota" | "conductores" | "pedidos" | "rutas" | "dashboard" | "usuarios" | "modo";
+export type Modulo = "flota" | "conductores" | "pedidos" | "rutas" | "dashboard" | "usuarios" | "modo" | "preferencias" | "catastro";
 
 const ETIQUETAS: Record<string, string> = {
   ADMIN: "Administrador",
@@ -8,6 +8,7 @@ const ETIQUETAS: Record<string, string> = {
   OPERADOR: "Operador",
   CONDUCTOR: "Conductor",
   AUDITOR: "Auditor",
+  CLIENTE: "Cliente",
   CAMIONETA: "Camioneta",
   FURGON: "Furgón",
   MOTO: "Moto",
@@ -66,11 +67,15 @@ export function puedeRegistrarPedido(rol: string): boolean {
 
 // US-009 / RF-009: Admin y Operador registran; Gerente solo lee; Auditor y Conductor sin acceso.
 export function puedeVerPreferencias(rol: string): boolean {
-  return rol === "ADMIN" || rol === "GERENTE" || rol === "OPERADOR";
+  return rol === "ADMIN" || rol === "GERENTE" || rol === "OPERADOR" || rol === "CLIENTE";
 }
 
 export function puedeEditarPreferencias(rol: string): boolean {
-  return rol === "ADMIN" || rol === "OPERADOR";
+  return rol === "ADMIN" || rol === "OPERADOR" || rol === "CLIENTE";
+}
+
+export function puedeImportarCatastro(rol: string): boolean {
+  return rol === "ADMIN";
 }
 
 export function puedeGestionarUsuarios(rol: string): boolean {
@@ -87,11 +92,12 @@ export function puedeReoptimizarRutas(rol: string): boolean {
 }
 
 export function modulosVisibles(rol: string): Modulo[] {
-  if (rol === "ADMIN") return ["flota", "conductores", "pedidos", "rutas", "dashboard", "usuarios"];
+  if (rol === "ADMIN") return ["flota", "conductores", "pedidos", "rutas", "dashboard", "usuarios", "catastro"];
   if (rol === "GERENTE") return ["flota", "conductores", "pedidos", "rutas", "dashboard", "usuarios"];
   if (rol === "OPERADOR" || rol === "AUDITOR") {
     return ["flota", "conductores", "pedidos", "rutas", "dashboard"];
   }
   if (rol === "CONDUCTOR") return ["flota", "modo"];
+  if (rol === "CLIENTE") return ["preferencias"];
   return ["flota"];
 }

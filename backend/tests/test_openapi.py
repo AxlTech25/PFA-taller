@@ -27,11 +27,15 @@ def test_openapi_y_swagger(client):
         "/indicadores/compensacion/anual",
         "/indicadores/gnv",
         "/clientes/{id_cliente}/preferencia",
+        "/clientes/mio/preferencia",
+        "/rutas/catastro-inei",
     ):
         assert ruta in paths
     assert "demostración" in paths["/clientes"]["get"]["description"].lower()
     assert "put" in paths["/vehiculos/{id_vehiculo}"]
     assert "put" in paths["/clientes/{id_cliente}/preferencia"]
+    assert "get" in paths["/clientes/mio/preferencia"]
+    assert "post" in paths["/rutas/catastro-inei"]
     assert "patch" in paths["/usuarios/{id_usuario}"]
     assert "423" in paths["/auth/login"]["post"]["responses"]
     docs = client.get("/docs")

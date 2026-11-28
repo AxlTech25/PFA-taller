@@ -13,6 +13,8 @@ const ENLACES: { to: string; etiqueta: string; modulo: Modulo }[] = [
   { to: "/dashboard", etiqueta: "Tablero", modulo: "dashboard" },
   { to: "/usuarios", etiqueta: "Usuarios", modulo: "usuarios" },
   { to: "/modo", etiqueta: "Modo conductor", modulo: "modo" },
+  { to: "/preferencias", etiqueta: "Preferencias", modulo: "preferencias" },
+  { to: "/catastro", etiqueta: "Catastro INEI", modulo: "catastro" },
 ];
 
 export function Shell() {

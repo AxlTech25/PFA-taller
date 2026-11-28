@@ -33,7 +33,7 @@ describe("DashboardPage", () => {
     expect(await screen.findByText("12.5")).toBeInTheDocument();
     expect(document.title).toBe("Tablero · EcoLogística Lima");
     expect(screen.getByText("80 %")).toBeInTheDocument();
-    expect(screen.getByText("Árboles equivalentes").closest("article")).toHaveTextContent("—");
+    expect(screen.getByText("Árboles equivalentes").closest("article")).toHaveTextContent("Pendiente");
     expect(screen.getByText("RN-018 pendiente")).toBeInTheDocument();
     expect(screen.getByText("S/ 10.00")).toBeInTheDocument();
     expect(screen.getByText("S/ 15.00")).toBeInTheDocument();

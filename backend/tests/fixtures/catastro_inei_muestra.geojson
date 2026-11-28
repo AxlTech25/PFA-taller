@@ -1,0 +1,52 @@
+{
+  "type": "FeatureCollection",
+  "name": "MUESTRA DE PRUEBA — no es el catastro oficial del INEI",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "UBIGEO": "159901",
+        "NOMBDIST": "MUESTRA PRUEBA NORTE",
+        "PROVINCIA": "MUESTRA",
+        "DEPARTAMENTO": "MUESTRA",
+        "ES_MUESTRA": true,
+        "ADVERTENCIA": "Polígono sintético para pruebas automatizadas. No representa un límite distrital del INEI ni debe cargarse en producción."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-76.9815, -12.0115],
+            [-76.9805, -12.0115],
+            [-76.9805, -12.0105],
+            [-76.9815, -12.0105],
+            [-76.9815, -12.0115]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "UBIGEO": "159902",
+        "NOMBDIST": "MUESTRA PRUEBA SUR",
+        "PROVINCIA": "MUESTRA",
+        "DEPARTAMENTO": "MUESTRA",
+        "ES_MUESTRA": true,
+        "ADVERTENCIA": "Polígono sintético para pruebas automatizadas. No representa un límite distrital del INEI ni debe cargarse en producción."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-76.9815, -12.0135],
+            [-76.9805, -12.0135],
+            [-76.9805, -12.0125],
+            [-76.9815, -12.0125],
+            [-76.9815, -12.0135]
+          ]
+        ]
+      }
+    }
+  ]
+}

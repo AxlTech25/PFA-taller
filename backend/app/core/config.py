@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     seed_gerente_password: str = ""
     seed_conductor_email: str = "conductor@distrirapido.example.com"
     seed_conductor_password: str = ""
+    seed_cliente_email: str = "cliente@distrirapido.example.com"
+    seed_cliente_password: str = ""
 
     @model_validator(mode="after")
     def resolver_database_url(self) -> Self:
