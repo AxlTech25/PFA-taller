@@ -6,6 +6,7 @@ import { Alerta, Exito, TablaDesplazable } from "../avisos";
 import { consultar } from "../consulta";
 import { comoPagina, rutaPagina } from "../listado";
 import { Paginador } from "../Paginador";
+import { Icono } from "../iconos";
 import { etiquetaRol, puedeGestionarUsuarios } from "../permissions";
 import type { Cliente, Usuario } from "../types";
 
@@ -126,7 +127,10 @@ export function UsuariosPage() {
       {exito ? <Exito>{exito}</Exito> : null}
       {gestionar ? (
         <section className="panel" aria-labelledby="titulo-registrar-usuario">
-          <h2 id="titulo-registrar-usuario">Registrar usuario</h2>
+          <h2 id="titulo-registrar-usuario" className="titulo-con-icono">
+            <Icono nombre="usuarios" />
+            <span>Registrar usuario</span>
+          </h2>
           <form className="grilla" aria-labelledby="titulo-registrar-usuario" onSubmit={enviar}>
             <label htmlFor="email-usuario">
               Correo{/*
@@ -200,7 +204,10 @@ export function UsuariosPage() {
         <p className="aviso">Su rol puede consultar usuarios, no modificarlos.</p>
       )}
       <section className="panel" aria-labelledby="titulo-cuentas">
-        <h2 id="titulo-cuentas">Cuentas</h2>
+        <h2 id="titulo-cuentas" className="titulo-con-icono">
+          <Icono nombre="usuarios" />
+          <span>Cuentas</span>
+        </h2>
         {gestionar ? (
           <p id="aviso-cambio-usuario" className="ayuda">
             Al cambiar el rol o pulsar Activar o Desactivar, el cambio se guarda enseguida.

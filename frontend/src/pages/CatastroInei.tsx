@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { ApiError } from "../api";
 import { useAuth } from "../auth";
 import { Alerta, Exito, TablaDesplazable } from "../avisos";
+import { Icono } from "../iconos";
 
 type DistritoCatastro = {
   ubigeo: string;
@@ -110,7 +111,10 @@ export function CatastroIneiPage() {
         {listado ? listado.advertencia : "Cargando catastro…"}
       </p>
       <section className="panel" aria-labelledby="titulo-importar-catastro">
-        <h2 id="titulo-importar-catastro">Importar archivo</h2>
+        <h2 id="titulo-importar-catastro" className="titulo-con-icono">
+          <Icono nombre="catastro" />
+          <span>Importar archivo</span>
+        </h2>
         <form className="grilla" aria-labelledby="titulo-importar-catastro" onSubmit={importar}>
           <label htmlFor="archivo-catastro">
             Archivo GeoJSON o CSV{/*
@@ -132,12 +136,16 @@ export function CatastroIneiPage() {
             />
           </label>
           <button type="submit" disabled={ocupado}>
-            {ocupado ? "Importando…" : "Importar archivo"}
+            <Icono nombre="catastro" tamano={18} />
+            <span>{ocupado ? "Importando…" : "Importar archivo"}</span>
           </button>
         </form>
       </section>
       <section className="panel" aria-labelledby="titulo-limites-cargados">
-        <h2 id="titulo-limites-cargados">Límites cargados</h2>
+        <h2 id="titulo-limites-cargados" className="titulo-con-icono">
+          <Icono nombre="catastro" />
+          <span>Límites cargados</span>
+        </h2>
         {items.length === 0 ? (
           <p className="estado-preferencia">No hay límites distritales cargados.</p>
         ) : (

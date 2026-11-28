@@ -2,7 +2,8 @@ import { FormEvent, useEffect, useState } from "react";
 
 import { ApiError } from "../api";
 import { useAuth } from "../auth";
-import { Alerta } from "../avisos";
+import { Alerta, TablaDesplazable } from "../avisos";
+import { Icono } from "../iconos";
 import { consultar } from "../consulta";
 import { fechaVisible, horaVisible } from "../fechas";
 import { etiqueta } from "../permissions";
@@ -118,8 +119,9 @@ export function PreferenciasPropiasPage() {
         </p>
       </header>
       <section className="panel" aria-labelledby="titulo-preferencias-propias">
-        <h2 id="titulo-preferencias-propias">
-          {ficha?.nombre_cliente ? `Ficha de ${ficha.nombre_cliente}` : "Ficha de entrega"}
+        <h2 id="titulo-preferencias-propias" className="titulo-con-icono">
+          <Icono nombre="preferencias" />
+          <span>{ficha?.nombre_cliente ? `Ficha de ${ficha.nombre_cliente}` : "Ficha de entrega"}</span>
         </h2>
         {error ? <Alerta id="alerta-preferencias">{error}</Alerta> : null}
         {exito ? (
@@ -177,12 +179,16 @@ export function PreferenciasPropiasPage() {
             />
           </label>
           <button type="submit" disabled={ocupado}>
-            {ocupado ? "Guardando…" : "Guardar preferencias"}
+            <Icono nombre="preferencias" tamano={18} />
+            <span>{ocupado ? "Guardando…" : "Guardar preferencias"}</span>
           </button>
         </form>
       </section>
       <section className="panel" aria-labelledby="titulo-mis-pedidos">
-        <h2 id="titulo-mis-pedidos">Estado de mis pedidos</h2>
+        <h2 id="titulo-mis-pedidos" className="titulo-con-icono">
+          <Icono nombre="pedidos" />
+          <span>Estado de mis pedidos</span>
+        </h2>
         <p className="ayuda">Consulta el estado de los pedidos de su comercio. No puede crear ni editar pedidos.</p>
         <div className="estado-preferencia">
           {pedidos === null ? (
@@ -190,6 +196,7 @@ export function PreferenciasPropiasPage() {
           ) : listaPedidos.length === 0 ? (
             <p>No hay pedidos registrados para su comercio.</p>
           ) : (
+            <TablaDesplazable etiqueta="Tabla de pedidos de su comercio. Si no cabe, desplácela en horizontal con el teclado.">
             <table>
               <caption className="muted">Pedidos de su comercio</caption>
               <thead>
@@ -212,6 +219,7 @@ export function PreferenciasPropiasPage() {
                 ))}
               </tbody>
             </table>
+            </TablaDesplazable>
           )}
         </div>
       </section>
