@@ -2,17 +2,18 @@ import { Suspense } from "react";
 import { NavLink, Navigate, Outlet } from "react-router-dom";
 
 import { useAuth } from "../auth";
+import { Icono, type NombreIcono } from "../iconos";
 import { Marca } from "../marca";
 import { etiquetaRol, modulosVisibles, type Modulo } from "../permissions";
 
-const ENLACES: { to: string; etiqueta: string; modulo: Modulo }[] = [
-  { to: "/flota", etiqueta: "Flota", modulo: "flota" },
-  { to: "/conductores", etiqueta: "Conductores", modulo: "conductores" },
-  { to: "/pedidos", etiqueta: "Pedidos", modulo: "pedidos" },
-  { to: "/rutas", etiqueta: "Rutas", modulo: "rutas" },
-  { to: "/dashboard", etiqueta: "Tablero", modulo: "dashboard" },
-  { to: "/usuarios", etiqueta: "Usuarios", modulo: "usuarios" },
-  { to: "/modo", etiqueta: "Modo conductor", modulo: "modo" },
+const ENLACES: { to: string; etiqueta: string; modulo: Modulo; icono: NombreIcono }[] = [
+  { to: "/flota", etiqueta: "Flota", modulo: "flota", icono: "flota" },
+  { to: "/conductores", etiqueta: "Conductores", modulo: "conductores", icono: "conductores" },
+  { to: "/pedidos", etiqueta: "Pedidos", modulo: "pedidos", icono: "pedidos" },
+  { to: "/rutas", etiqueta: "Rutas", modulo: "rutas", icono: "rutas" },
+  { to: "/dashboard", etiqueta: "Tablero", modulo: "dashboard", icono: "dashboard" },
+  { to: "/usuarios", etiqueta: "Usuarios", modulo: "usuarios", icono: "usuarios" },
+  { to: "/modo", etiqueta: "Modo conductor", modulo: "modo", icono: "modo" },
 ];
 
 export function Shell() {
@@ -28,21 +29,34 @@ export function Shell() {
       </a>
       <header className="barra">
         <div className="marca-nav">
-          <Marca tono="claro" />
+          <div className="marca-bloque">
+            <Marca tono="claro" tamano={36} />
+            <span className="marca-texto">
+              EcoLogística <span className="marca-sub">Lima</span>
+            </span>
+          </div>
           <nav className="nav" aria-label="Módulos">
             {enlaces.map((enlace) => (
               <NavLink key={enlace.to} to={enlace.to}>
-                {enlace.etiqueta}
+                <Icono nombre={enlace.icono} />
+                <span>{enlace.etiqueta}</span>
               </NavLink>
             ))}
           </nav>
         </div>
         <div className="sesion">
-          <span>
-            {sesion.email} · {etiquetaRol(sesion.rol)}
+          <span className="avatar" aria-hidden="true">
+            {sesion.email.charAt(0).toUpperCase()}
           </span>
-          <button type="button" className="secundario" onClick={cerrar}>
-            Cerrar sesión
+          <span className="sesion-datos">
+            <span className="sesion-email" title={sesion.email}>
+              {sesion.email}
+            </span>
+            <span className="sesion-rol">{etiquetaRol(sesion.rol)}</span>
+          </span>
+          <button type="button" className="secundario boton-salir" onClick={cerrar}>
+            <Icono nombre="salir" tamano={18} />
+            <span>Cerrar sesión</span>
           </button>
         </div>
       </header>
