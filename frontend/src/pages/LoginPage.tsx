@@ -4,6 +4,7 @@ import { Navigate } from "react-router-dom";
 import { ApiError } from "../api";
 import { useAuth } from "../auth";
 import { Alerta } from "../avisos";
+import { Icono } from "../iconos";
 import { Marca } from "../marca";
 
 export function LoginPage() {
@@ -41,9 +42,28 @@ export function LoginPage() {
 
   return (
     <main className="login">
+      <div className="login-hero">
+        <p className="login-lema">Reparto urbano con menos kilómetros y menos CO₂.</p>
+        <ul className="login-beneficios">
+          <li>
+            <Icono nombre="rutas" />
+            <span>Rutas optimizadas por ventana horaria y capacidad.</span>
+          </li>
+          <li>
+            <Icono nombre="hoja" />
+            <span>Huella de carbono por ruta y plan de compensación.</span>
+          </li>
+          <li>
+            <Icono nombre="dashboard" />
+            <span>Tablero de sostenibilidad y reporte PDF.</span>
+          </li>
+        </ul>
+      </div>
       <section className="tarjeta" aria-labelledby="titulo-login">
-        <Marca />
-        <p className="muted">DistriRápido S.A.C.</p>
+        <div className="login-marca">
+          <Marca tamano={44} />
+          <p className="muted">DistriRápido S.A.C.</p>
+        </div>
         <h1 id="titulo-login" className="marca">EcoLogística Lima</h1>
         <p className="subtitulo">Inicie sesión para gestionar la operación de reparto.</p>
         <form
