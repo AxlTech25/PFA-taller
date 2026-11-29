@@ -70,6 +70,9 @@ jobs:
     if: needs.decidir.outputs.desplegar == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
     environment:
       name: production
       url: https://api-production-b8dfa3c0.up.railway.app
@@ -77,7 +80,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
-          fetch-depth: 2
+          # Historia completa: el diff va contra el último SHA que sí se
+          # subió a Railway, no solo contra el padre del merge.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -86,16 +91,76 @@ jobs:
         env:
           EVENTO: ${{ github.event_name }}
           SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           subir=true
           if [ "$EVENTO" = "workflow_dispatch" ] || [ "$EVENTO" = "push" ]; then
             echo "Etiqueta o workflow_dispatch: Railway se despliega siempre."
-          elif git rev-parse --verify "${SHA}^" >/dev/null 2>&1 && ! git diff --name-only "${SHA}^" "$SHA" -- backend/ | grep -q .; then
-            subir=false
-            echo "Railway omitió el despliegue: sin cambios en backend"
           else
-            echo "Hay cambios en backend/, o no se pudo comparar con el padre. Railway se despliega."
+            ultima="$(python3 - << 'PY'
+          import json, os, urllib.request
+
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          actual = os.environ.get("GITHUB_RUN_ID", "")
+
+          def get(url):
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  },
+              )
+              with urllib.request.urlopen(req) as respuesta:
+                  return json.load(respuesta)
+
+          try:
+              datos = get(
+                  f"https://api.github.com/repos/{repo}/actions/workflows/"
+                  "deploy-production.yml/runs?status=success&per_page=50"
+              )
+          except Exception:
+              raise SystemExit(0)
+
+          for run in datos.get("workflow_runs") or []:
+              if str(run.get("id")) == str(actual):
+                  continue
+              if run.get("event") == "pull_request":
+                  continue
+              if run.get("conclusion") != "success":
+                  continue
+              try:
+                  trabajos = get(run["jobs_url"])
+              except Exception:
+                  continue
+              for job in trabajos.get("jobs") or []:
+                  if job.get("name") != "Railway api y worker":
+                      continue
+                  for paso in job.get("steps") or []:
+                      if (
+                          paso.get("name") == "Desplegar api y worker"
+                          and paso.get("conclusion") == "success"
+                      ):
+                          sha = run.get("head_sha") or ""
+                          if sha:
+                              print(sha)
+                          raise SystemExit(0)
+          raise SystemExit(0)
+          PY
+          )"
+            if [ -z "$ultima" ]; then
+              echo "No hay un despliegue Railway anterior conocido. Railway se despliega."
+            elif ! git cat-file -e "${ultima}^{commit}" 2>/dev/null; then
+              echo "No se pudo obtener el commit ${ultima}. Railway se despliega."
+            elif ! git diff --name-only "$ultima" "$SHA" -- backend/ | grep -q .; then
+              subir=false
+              echo "Railway omitió el despliegue: sin cambios en backend desde ${ultima}"
+            else
+              echo "Hay cambios en backend/ desde el último despliegue Railway (${ultima}). Railway se despliega."
+            fi
           fi
           echo "subir=$subir" >> "$GITHUB_OUTPUT"
       - name: Instalar Railway CLI
