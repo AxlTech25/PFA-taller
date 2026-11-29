@@ -52,10 +52,10 @@ test("el cliente registra su propio horario y no ve la flota (RF-09)", async ({ 
   await expect(page).toHaveURL(/\/preferencias$/);
   await expect(page.getByRole("heading", { level: 1, name: "Mis preferencias" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Módulos" }).getByRole("link", { name: "Flota" })).toHaveCount(0);
-  // "Ficha de entrega" aparece mientras carga; hay que esperar la ficha ya resuelta
-  // para no escribir sobre un formulario que aún va a vaciarse.
+  // "Ficha de entrega" aparece mientras carga. En Chromium la ficha puede estar vacía;
+  // en Firefox/WebKit ya puede estar registrada (p. ej. 06:00–21:00 del finally anterior).
   await expect(page.getByRole("heading", { name: "Ficha de Bodega El Ahorro" })).toBeVisible();
-  await expect(page.getByText("Sin preferencias registradas.")).toBeVisible();
+  await expect(page.getByLabel("Hora preferida desde")).toBeEnabled();
 
   try {
     await page.getByLabel("Hora preferida desde").fill("07:00");
