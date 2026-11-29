@@ -34,6 +34,43 @@ const vacio = {
   tipo_producto: "NO_PERECEDERO",
 };
 
+function ventanaCampo(iso: string): string {
+  if (!iso || iso.length < 16) return "";
+  return iso.slice(0, 16);
+}
+
+function cuerpoPedido(formulario: typeof vacio) {
+  return {
+    id_cliente: formulario.id_cliente,
+    direccion: formulario.direccion || null,
+    punto_referencia: formulario.punto_referencia || null,
+    latitud: Number(formulario.latitud),
+    longitud: Number(formulario.longitud),
+    peso_kg: Number(formulario.peso_kg),
+    volumen_m3: Number(formulario.volumen_m3),
+    ventana_inicio: formulario.ventana_inicio,
+    ventana_fin: formulario.ventana_fin,
+    prioridad: formulario.prioridad,
+    tipo_producto: formulario.tipo_producto,
+  };
+}
+
+function formularioDesde(pedido: Pedido) {
+  return {
+    id_cliente: pedido.id_cliente,
+    direccion: pedido.direccion ?? "",
+    punto_referencia: pedido.punto_referencia ?? "",
+    peso_kg: String(pedido.peso_kg),
+    volumen_m3: String(pedido.volumen_m3),
+    ventana_inicio: ventanaCampo(pedido.ventana_inicio),
+    ventana_fin: ventanaCampo(pedido.ventana_fin),
+    latitud: pedido.latitud == null ? "" : String(pedido.latitud),
+    longitud: pedido.longitud == null ? "" : String(pedido.longitud),
+    prioridad: pedido.prioridad,
+    tipo_producto: pedido.tipo_producto,
+  };
+}
+
 export function PedidosPage() {
   const { llamar, sesion } = useAuth();
   const registrar = sesion ? puedeRegistrarPedido(sesion.rol) : false;
@@ -46,6 +83,8 @@ export function PedidosPage() {
   const [formulario, setFormulario] = useState(vacio);
   const [error, setError] = useState("");
   const [exito, setExito] = useState("");
+  const [editando, setEditando] = useState<Pedido | null>(null);
+  const [cancelando, setCancelando] = useState<Pedido | null>(null);
 
   useEffect(() => {
     document.title = "Pedidos · EcoLogística Lima";
@@ -75,6 +114,20 @@ export function PedidosPage() {
 
   const clienteSeleccionado = clientes.find((cliente) => cliente.id_cliente === formulario.id_cliente);
 
+  function empezarEdicion(pedido: Pedido) {
+    setError("");
+    setExito("");
+    setCancelando(null);
+    setEditando(pedido);
+    setFormulario(formularioDesde(pedido));
+    document.getElementById("titulo-registrar-pedido")?.scrollIntoView?.({ block: "start" });
+  }
+
+  function cancelarEdicion() {
+    setEditando(null);
+    setFormulario((actual) => ({ ...vacio, id_cliente: actual.id_cliente || clientes[0]?.id_cliente || "" }));
+  }
+
   async function enviar(event: FormEvent) {
     event.preventDefault();
     setError("");
@@ -84,27 +137,54 @@ export function PedidosPage() {
       return;
     }
     try {
+      if (editando) {
+        const actualizado = await llamar<Pedido>(`/pedidos/${editando.id_pedido}`, {
+          method: "PUT",
+          body: JSON.stringify(cuerpoPedido(formulario)),
+        });
+        setPedidos((actual) =>
+          actual.map((item) => (item.id_pedido === actualizado.id_pedido ? actualizado : item)),
+        );
+        setEditando(null);
+        setFormulario((actual) => ({ ...vacio, id_cliente: actual.id_cliente }));
+        setExito(actualizado.mensaje ?? "Pedido actualizado correctamente");
+        return;
+      }
       const creado = await llamar<Pedido>("/pedidos", {
         method: "POST",
-        body: JSON.stringify({
-          id_cliente: formulario.id_cliente,
-          direccion: formulario.direccion || null,
-          punto_referencia: formulario.punto_referencia || null,
-          latitud: Number(formulario.latitud),
-          longitud: Number(formulario.longitud),
-          peso_kg: Number(formulario.peso_kg),
-          volumen_m3: Number(formulario.volumen_m3),
-          ventana_inicio: formulario.ventana_inicio,
-          ventana_fin: formulario.ventana_fin,
-          prioridad: formulario.prioridad,
-          tipo_producto: formulario.tipo_producto,
-        }),
+        body: JSON.stringify(cuerpoPedido(formulario)),
       });
       setPedidos((actual) => [creado, ...actual]);
       setFormulario((actual) => ({ ...vacio, id_cliente: actual.id_cliente }));
       setExito(creado.mensaje ?? "Pedido registrado correctamente");
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "No se pudo registrar el pedido.");
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : editando
+            ? "No se pudo actualizar el pedido."
+            : "No se pudo registrar el pedido.",
+      );
+    }
+  }
+
+  async function confirmarCancelacion() {
+    if (!cancelando) return;
+    setError("");
+    setExito("");
+    try {
+      const cancelado = await llamar<Pedido>(`/pedidos/${cancelando.id_pedido}/cancelar`, {
+        method: "POST",
+      });
+      setPedidos((actual) =>
+        actual.map((item) => (item.id_pedido === cancelado.id_pedido ? cancelado : item)),
+      );
+      if (editando?.id_pedido === cancelando.id_pedido) cancelarEdicion();
+      setCancelando(null);
+      setExito(cancelado.mensaje ?? "Pedido cancelado correctamente");
+    } catch (err) {
+      setCancelando(null);
+      setError(err instanceof ApiError ? err.message : "No se pudo cancelar el pedido.");
     }
   }
 
@@ -122,7 +202,7 @@ export function PedidosPage() {
       {exito ? <Exito>{exito}</Exito> : null}
       {registrar ? (
         <section className="panel" aria-labelledby="titulo-registrar-pedido">
-          <h2 id="titulo-registrar-pedido">Registrar pedido</h2>
+          <h2 id="titulo-registrar-pedido">{editando ? "Editar pedido pendiente" : "Registrar pedido"}</h2>
           <form className="grilla" aria-labelledby="titulo-registrar-pedido" onSubmit={enviar}>
             <label htmlFor="id_cliente">
               Cliente{/*
@@ -248,7 +328,12 @@ export function PedidosPage() {
                 onChange={(event) => actualizarCampo("punto_referencia", event.target.value)}
               />
             </label>
-            <button type="submit">Registrar pedido</button>
+            <button type="submit">{editando ? "Guardar cambios" : "Registrar pedido"}</button>
+            {editando ? (
+              <button type="button" className="secundario" onClick={cancelarEdicion}>
+                Cancelar edición
+              </button>
+            ) : null}
           </form>
           {clienteSeleccionado && !clienteSeleccionado.consentimiento_datos ? (
             <output className="aviso">
@@ -278,6 +363,7 @@ export function PedidosPage() {
                   <th scope="col">Ventana</th>
                   <th scope="col">Prioridad</th>
                   <th scope="col">Estado</th>
+                  {registrar ? <th scope="col">Acciones</th> : null}
                 </tr>
               </thead>
               <tbody>
@@ -300,6 +386,26 @@ export function PedidosPage() {
                     <td>
                       <span className={`insignia ${pedido.estado}`}>{etiqueta(pedido.estado)}</span>
                     </td>
+                    {registrar ? (
+                      <td>
+                        {pedido.estado === "PENDIENTE" ? (
+                          <div className="fila-acciones">
+                            <button
+                              type="button"
+                              className="secundario"
+                              onClick={() => empezarEdicion(pedido)}
+                            >
+                              Editar
+                            </button>
+                            <button type="button" className="secundario" onClick={() => setCancelando(pedido)}>
+                              Cancelar
+                            </button>
+                          </div>
+                        ) : (
+                          "—"
+                        )}
+                      </td>
+                    ) : null}
                   </tr>
                 ))}
               </tbody>
@@ -307,6 +413,29 @@ export function PedidosPage() {
           </TablaDesplazable>
         )}
         <Paginador page={pagina} totalPages={totalPaginas} onPage={setPagina} />
+        {cancelando ? (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-cancelar-pedido"
+            className="panel"
+          >
+            <h3 id="titulo-cancelar-pedido">Cancelar pedido</h3>
+            <p>
+              ¿Cancelar el pedido pendiente de {cancelando.nombre_cliente ?? "este cliente"}? El
+              pedido pasará a Cancelado. Si formaba parte de un plan en borrador, ese plan se
+              descartará.
+            </p>
+            <div className="fila-acciones">
+              <button type="button" className="secundario" onClick={() => setCancelando(null)}>
+                Volver
+              </button>
+              <button type="button" onClick={() => void confirmarCancelacion()}>
+                Sí, cancelar pedido
+              </button>
+            </div>
+          </div>
+        ) : null}
       </section>
     </>
   );

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MENSAJE_TILES, olvidarGeometrias } from "../mapa";
@@ -15,6 +15,7 @@ const estado = vi.hoisted(() => ({
   lineas: [] as [number, number][][],
   punteadas: [] as [number, number][][],
   poligonos: [] as [number, number][][],
+  limites: [] as [number, number][][],
 }));
 
 vi.mock("leaflet", () => ({
@@ -54,8 +55,9 @@ vi.mock("leaflet", () => ({
       bindPopup: () => ({ addTo: () => undefined }),
       addTo: () => undefined,
     }),
-    polygon: (anillo: [number, number][]) => {
+    polygon: (anillo: [number, number][], opciones?: { dashArray?: string }) => {
       estado.poligonos.push(anillo);
+      if (opciones?.dashArray) estado.limites.push(anillo);
       return { bindPopup: () => ({ addTo: () => undefined }) };
     },
   },
@@ -104,6 +106,7 @@ describe("MapaRutas", () => {
     estado.lineas = [];
     estado.punteadas = [];
     estado.poligonos = [];
+    estado.limites = [];
     olvidarGeometrias();
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("sin red")));
   });
@@ -309,5 +312,76 @@ describe("MapaRutas", () => {
     const vista = render(<MapaRutas rutas={[ruta()]} seleccionada={null} />);
     vista.unmount();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("reserva el bloque del catastro y avisa si no hay límites cargados", () => {
+    render(<MapaRutas rutas={[]} seleccionada={null} catastroPendiente />);
+    const seccion = screen.getByRole("region", { name: "Límites distritales INEI" });
+    expect(seccion).toHaveClass("catastro-mapa");
+    expect(seccion).toHaveTextContent("Cargando límites distritales.");
+    expect(screen.getByLabelText("Mostrar límites distritales (INEI)")).toBeDisabled();
+  });
+
+  it("pinta el catastro INEI al activar la capa, distinto de las zonas DEMO", async () => {
+    const limite = {
+      ubigeo: "150103",
+      nombre: "Ate",
+      geometria: {
+        type: "Polygon" as const,
+        coordinates: [
+          [
+            [-76.95, -12.05],
+            [-76.93, -12.05],
+            [-76.93, -12.03],
+            [-76.95, -12.05],
+          ],
+        ],
+      },
+      fuente: "IDE INEI",
+      es_muestra: false,
+      cargado_en: "2026-11-28T09:00:00-05:00",
+    };
+    const zona: ZonaRestriccion = {
+      id_zona: "z1",
+      nombre: "DEMO · riesgo ilustrativo",
+      tipo: "RIESGO_SEGURIDAD",
+      severidad: "ALTA",
+      es_demostracion: true,
+      geometria: {
+        type: "Polygon",
+        coordinates: [
+          [
+            [-76.99, -12.03],
+            [-76.97, -12.03],
+            [-76.97, -12.01],
+            [-76.99, -12.03],
+          ],
+        ],
+      },
+    };
+    render(
+      <MapaRutas
+        rutas={[]}
+        seleccionada={null}
+        zonas={[zona]}
+        catastro={[limite]}
+      />,
+    );
+    expect(screen.queryByText(/No hay coordenadas/)).not.toBeInTheDocument();
+    await waitFor(() => expect(estado.poligonos.length).toBe(1));
+    expect(estado.limites).toHaveLength(0);
+    const interruptor = screen.getByLabelText("Mostrar límites distritales (INEI)");
+    expect(interruptor).toBeEnabled();
+    fireEvent.click(interruptor);
+    await waitFor(() => expect(estado.limites.length).toBe(1));
+    expect(estado.limites[0]?.[0]).toEqual([-12.05, -76.95]);
+    expect(screen.getByText(/línea discontinua/)).toBeInTheDocument();
+    expect(screen.getByText(/1 límite cargado/)).toBeInTheDocument();
+  });
+
+  it("muestra el aviso de vacío cuando el catastro no está cargado", () => {
+    render(<MapaRutas rutas={[]} seleccionada={null} catastro={[]} />);
+    expect(screen.getByText(/No hay límites distritales cargados/)).toBeInTheDocument();
+    expect(screen.getByText(/envolventes operativas de cobertura/)).toBeInTheDocument();
   });
 });

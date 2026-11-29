@@ -100,3 +100,7 @@ class PedidoOut(BaseModel):
 
 class PedidoCreado(PedidoOut):
     mensaje: str
+
+
+class PedidoUpdate(PedidoCreate):
+    """Misma validación que el alta (RF-02)."""
