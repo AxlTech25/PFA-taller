@@ -5,9 +5,9 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, load_only
 
-from app.models.entities import Cliente, Pedido, Usuario
+from app.models.entities import Cliente, DetalleRuta, Pedido, Ruta, Usuario
 from app.optimizacion.cobertura import MENSAJE_FUERA_COBERTURA, distrito_en, distritos_en
-from app.schemas.pedido import PedidoCreate
+from app.schemas.pedido import PedidoCreate, PedidoUpdate
 from app.services.auditoria import registrar
 from app.services.integridad import mensaje_integridad
 from app.services.paginacion import normalizar, paginar_entidades, paginar_filas
@@ -138,17 +138,13 @@ def listar_pedidos(db: Session, actor: Usuario, page: int, limite: int) -> dict:
     filas, meta = paginar_filas(db, consulta, page, limite)
     anonimo = actor.rol == "AUDITOR"
     puntos = [
-        (float(pedido.latitud), float(pedido.longitud))
-        for pedido, _nombre in filas
-        if not anonimo
+        (float(pedido.latitud), float(pedido.longitud)) for pedido, _nombre in filas if not anonimo
     ]
     zonas = [] if anonimo else distritos_en(db, puntos)
     items = []
     for indice, (pedido, nombre) in enumerate(filas):
         zona = None if anonimo else zonas[indice]
-        items.append(
-            salida_pedido(db, pedido, actor.rol, nombre_cliente=nombre, distrito=zona)
-        )
+        items.append(salida_pedido(db, pedido, actor.rol, nombre_cliente=nombre, distrito=zona))
     meta["items"] = items
     return meta
 
@@ -235,3 +231,203 @@ def crear_pedido(db: Session, datos: PedidoCreate, actor: Usuario, ip: str | Non
     )
     db.commit()
     return pedido
+
+
+MENSAJE_SOLO_PENDIENTE = "Solo se pueden editar o cancelar pedidos en estado Pendiente."
+MENSAJE_RUTA_ACTIVA = (
+    "Este pedido forma parte de una ruta confirmada o en ejecución. "
+    "Para cambiarlo o cancelarlo, use la re-optimización de esa ruta."
+)
+MENSAJE_NO_ENCONTRADO = "Pedido no encontrado"
+RUTAS_ACTIVAS = ("CONFIRMADA", "EN_EJECUCION")
+
+
+def _foto(pedido: Pedido) -> dict:
+    return {
+        "id_cliente": str(pedido.id_cliente),
+        "direccion": pedido.direccion,
+        "punto_referencia": pedido.punto_referencia,
+        "latitud": _float(pedido.latitud),
+        "longitud": _float(pedido.longitud),
+        "peso_kg": float(pedido.peso_kg),
+        "volumen_m3": float(pedido.volumen_m3),
+        "ventana_inicio": pedido.ventana_inicio.isoformat() if pedido.ventana_inicio else None,
+        "ventana_fin": pedido.ventana_fin.isoformat() if pedido.ventana_fin else None,
+        "prioridad": pedido.prioridad,
+        "tipo_producto": pedido.tipo_producto,
+        "estado": pedido.estado,
+        "georreferencia_aproximada": pedido.georreferencia_aproximada,
+    }
+
+
+def _rutas_del_pedido(db: Session, id_pedido) -> list[Ruta]:
+    return list(
+        db.scalars(
+            select(Ruta)
+            .join(DetalleRuta, DetalleRuta.id_ruta == Ruta.id_ruta)
+            .where(DetalleRuta.id_pedido == id_pedido)
+        ).all()
+    )
+
+
+def _descartar_borradores(db: Session, borradores: list[Ruta]) -> int:
+    """Invalida el plan en borrador que incluye el pedido.
+
+    Un BORRADOR es un plan tentativo: si se edita o cancela un pedido que ya
+    está en ese plan, confirmarlo dejaría una secuencia, capacidad o ETA
+    obsoletas. Se cancelan todas las rutas BORRADOR del mismo job (el plan
+    entero), no solo la que contiene el pedido. Las rutas CONFIRMADA o
+    EN_EJECUCION no se tocan: esas exigen re-optimización (RF-07).
+    """
+    if not borradores:
+        return 0
+    trabajos = {ruta.id_job for ruta in borradores if ruta.id_job is not None}
+    identificadores = {ruta.id_ruta for ruta in borradores}
+    consulta = select(Ruta).where(Ruta.estado == "BORRADOR")
+    if trabajos:
+        consulta = consulta.where((Ruta.id_job.in_(trabajos)) | (Ruta.id_ruta.in_(identificadores)))
+    else:
+        consulta = consulta.where(Ruta.id_ruta.in_(identificadores))
+    afectadas = list(db.scalars(consulta).all())
+    for ruta in afectadas:
+        ruta.estado = "CANCELADA"
+    return len(afectadas)
+
+
+def _preparar_cambio(db: Session, id_pedido, actor: Usuario, ip: str | None) -> tuple[Pedido, int]:
+    pedido = db.get(Pedido, id_pedido)
+    if pedido is None:
+        raise HTTPException(status_code=404, detail=MENSAJE_NO_ENCONTRADO)
+    if pedido.estado != "PENDIENTE":
+        raise HTTPException(status_code=409, detail=MENSAJE_SOLO_PENDIENTE)
+    rutas = _rutas_del_pedido(db, id_pedido)
+    if any(ruta.estado in RUTAS_ACTIVAS for ruta in rutas):
+        raise HTTPException(status_code=409, detail=MENSAJE_RUTA_ACTIVA)
+    descartados = _descartar_borradores(db, [ruta for ruta in rutas if ruta.estado == "BORRADOR"])
+    return pedido, descartados
+
+
+def _mensaje_con_borrador(base: str, descartados: int) -> str:
+    if descartados <= 0:
+        return base
+    return (
+        f"{base} Se descartó el plan en borrador que lo incluía "
+        f"({descartados} ruta(s) cancelada(s)); genere de nuevo las rutas."
+    )
+
+
+def _validar_cliente_y_cobertura(
+    db: Session, datos: PedidoCreate, actor: Usuario, ip: str | None, registro_id=None
+) -> str:
+    exigir_textos_seguros(
+        db,
+        id_usuario=actor.id_usuario,
+        ip=ip,
+        tabla="pedido",
+        campos=[
+            (datos.direccion, "direccion"),
+            (datos.punto_referencia, "punto_referencia"),
+        ],
+    )
+    cliente = db.get(Cliente, datos.id_cliente)
+    if cliente is None:
+        raise HTTPException(status_code=404, detail="Cliente no encontrado")
+    if not cliente.consentimiento_datos:
+        registrar(
+            db,
+            id_usuario=actor.id_usuario,
+            accion="pedido_sin_consentimiento",
+            tabla="pedido",
+            registro_id=registro_id,
+            ip=ip,
+            nuevos={"id_cliente": str(cliente.id_cliente)},
+        )
+        db.commit()
+        raise HTTPException(status_code=422, detail=MENSAJE_CONSENTIMIENTO)
+
+    distrito = distrito_en(db, datos.latitud, datos.longitud)
+    if distrito is None:
+        registrar(
+            db,
+            id_usuario=actor.id_usuario,
+            accion="pedido_fuera_cobertura",
+            tabla="pedido",
+            registro_id=registro_id,
+            ip=ip,
+            nuevos={"latitud": datos.latitud, "longitud": datos.longitud},
+        )
+        db.commit()
+        raise HTTPException(status_code=422, detail=MENSAJE_FUERA_COBERTURA)
+    return distrito
+
+
+def _aplicar(pedido: Pedido, datos: PedidoCreate) -> None:
+    pedido.id_cliente = datos.id_cliente
+    pedido.direccion = datos.direccion
+    pedido.punto_referencia = datos.punto_referencia
+    pedido.latitud = _decimal(datos.latitud)
+    pedido.longitud = _decimal(datos.longitud)
+    pedido.peso_kg = _decimal(datos.peso_kg)
+    pedido.volumen_m3 = _decimal(datos.volumen_m3)
+    pedido.ventana_inicio = datos.ventana_inicio
+    pedido.ventana_fin = datos.ventana_fin
+    pedido.prioridad = datos.prioridad
+    pedido.tipo_producto = datos.tipo_producto
+    pedido.georreferencia_aproximada = datos.punto_referencia is not None
+
+
+def actualizar_pedido(
+    db: Session, id_pedido, datos: PedidoUpdate, actor: Usuario, ip: str | None
+) -> tuple[Pedido, str, int]:
+    pedido, descartados = _preparar_cambio(db, id_pedido, actor, ip)
+    anteriores = _foto(pedido)
+    distrito = _validar_cliente_y_cobertura(db, datos, actor, ip, registro_id=id_pedido)
+    _aplicar(pedido, datos)
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        mensaje = mensaje_integridad(exc) or "No se pudo actualizar el pedido"
+        raise HTTPException(status_code=409, detail=mensaje) from exc
+    db.refresh(pedido)
+    registrar(
+        db,
+        id_usuario=actor.id_usuario,
+        accion="actualizar_pedido",
+        tabla="pedido",
+        registro_id=pedido.id_pedido,
+        ip=ip,
+        anteriores=anteriores,
+        nuevos={**_foto(pedido), "distrito": distrito, "rutas_borrador_descartadas": descartados},
+    )
+    db.commit()
+    return (
+        pedido,
+        _mensaje_con_borrador("Pedido actualizado correctamente", descartados),
+        descartados,
+    )
+
+
+def cancelar_pedido(
+    db: Session, id_pedido, actor: Usuario, ip: str | None
+) -> tuple[Pedido, str, int]:
+    pedido, descartados = _preparar_cambio(db, id_pedido, actor, ip)
+    anteriores = _foto(pedido)
+    pedido.estado = "CANCELADO"
+    db.commit()
+    db.refresh(pedido)
+    registrar(
+        db,
+        id_usuario=actor.id_usuario,
+        accion="cancelar_pedido",
+        tabla="pedido",
+        registro_id=pedido.id_pedido,
+        ip=ip,
+        anteriores=anteriores,
+        nuevos={
+            "estado": pedido.estado,
+            "rutas_borrador_descartadas": descartados,
+        },
+    )
+    db.commit()
+    return pedido, _mensaje_con_borrador("Pedido cancelado correctamente", descartados), descartados

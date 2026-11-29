@@ -43,6 +43,12 @@ function pedido(parcial: Partial<Pedido> = {}): Pedido {
 
 function responder(lista: Pedido[] = [pedido()]) {
   return (path: string, init?: RequestInit) => {
+    if (init?.method === "PUT") {
+      return { body: pedido({ ...lista[0], peso_kg: 8, mensaje: "Pedido actualizado correctamente" }) };
+    }
+    if (init?.method === "POST" && String(path).includes("/cancelar")) {
+      return { body: pedido({ ...lista[0], estado: "CANCELADO", mensaje: "Pedido cancelado correctamente" }) };
+    }
     if (init?.method === "POST") {
       return { body: pedido({ id_pedido: "p2", mensaje: "Pedido registrado correctamente" }) };
     }
@@ -169,5 +175,44 @@ describe("PedidosPage", () => {
     montar(<PedidosPage />, "AUDITOR");
     expect(await screen.findByText("Bodega El Ahorro")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Preferencias de entrega del cliente" })).not.toBeInTheDocument();
+  });
+
+  it("edita un pedido pendiente y guarda los cambios (RF-02)", async () => {
+    const { llamadas } = instalarFetch(responder());
+    montar(<PedidosPage />);
+    expect(await screen.findByRole("button", { name: "Editar" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Editar" }));
+    expect(screen.getByRole("heading", { name: "Editar pedido pendiente" })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Peso (kg)"), { target: { value: "8" } });
+    fireEvent.submit(screen.getByRole("button", { name: "Guardar cambios" }).closest("form") as HTMLFormElement);
+    expect(await screen.findByText("Pedido actualizado correctamente")).toBeInTheDocument();
+    const edicion = llamadas.find((llamada) => llamada.init?.method === "PUT");
+    expect(edicion?.path).toBe("/pedidos/p1");
+    expect(cuerpoDe(edicion?.init)).toMatchObject({ peso_kg: 8, id_cliente: "cli-1" });
+  });
+
+  it("pide confirmación antes de cancelar un pedido pendiente (RF-02)", async () => {
+    const { llamadas } = instalarFetch(responder());
+    montar(<PedidosPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Cancelar" }));
+    expect(screen.getByRole("dialog", { name: "Cancelar pedido" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Volver" }));
+    expect(screen.queryByRole("dialog", { name: "Cancelar pedido" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sí, cancelar pedido" }));
+    expect(await screen.findByText("Pedido cancelado correctamente")).toBeInTheDocument();
+    const baja = llamadas.find((llamada) => String(llamada.path).includes("/cancelar"));
+    expect(baja?.path).toBe("/pedidos/p1/cancelar");
+    expect(baja?.init?.method).toBe("POST");
+    expect(screen.getByText("Cancelado")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Cancelar" })).not.toBeInTheDocument();
+  });
+
+  it("el gerente no edita ni cancela pedidos", async () => {
+    instalarFetch(responder());
+    montar(<PedidosPage />, "GERENTE");
+    expect(await screen.findByText("Bodega El Ahorro")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Editar" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Cancelar" })).not.toBeInTheDocument();
   });
 });

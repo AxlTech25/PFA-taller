@@ -10,6 +10,11 @@ import {
   trazadoPorCalles,
   type Trazado,
 } from "../mapa";
+import {
+  ADVERTENCIA_CATASTRO,
+  anillosCatastro,
+  type DistritoCatastro,
+} from "../catastro";
 import type { ParadaRuta, Ruta, ZonaRestriccion } from "../types";
 import { anilloZona, etiquetaZona } from "../zonas";
 
@@ -34,6 +39,11 @@ type Props = Readonly<{
   zonas?: ZonaRestriccion[];
   advertencia?: string;
   zonasPendientes?: boolean;
+  catastro?: DistritoCatastro[];
+  advertenciaCatastro?: string;
+  catastroPendiente?: boolean;
+  mostrarCatastro?: boolean;
+  onMostrarCatastro?: (valor: boolean) => void;
 }>;
 
 type Marcador = {
@@ -71,7 +81,13 @@ type LeafletApi = {
   ) => Marcador;
   polygon: (
     anillo: [number, number][],
-    estilo: { color: string; weight: number; fillColor: string; fillOpacity: number },
+    estilo: {
+      color: string;
+      weight: number;
+      fillColor: string;
+      fillOpacity: number;
+      dashArray?: string;
+    },
   ) => { bindPopup: (texto: string) => { addTo: (lienzo: Lienzo) => void } };
 };
 
@@ -105,6 +121,38 @@ function pintarZonas(L: LeafletApi, lienzo: Lienzo, zonas: ZonaRestriccion[], gr
       .bindPopup(`${escapar(zona.nombre)}<br/>${escapar(etiquetaZona(zona.tipo))}${demo}`)
       .addTo(lienzo);
     grupo.push(...anillo);
+  }
+}
+
+const ESTILO_CATASTRO = {
+  color: "#0b3a66",
+  weight: 2,
+  fillColor: "#c5d8ec",
+  fillOpacity: 0.12,
+  dashArray: "7 5",
+};
+
+function pintarCatastro(
+  L: LeafletApi,
+  lienzo: Lienzo,
+  limites: DistritoCatastro[],
+  grupo: [number, number][],
+  ampliar: boolean,
+) {
+  for (const distrito of limites) {
+    for (const anillo of anillosCatastro(distrito.geometria)) {
+      const muestra = distrito.es_muestra
+        ? "<br/>Muestra de prueba, no es el catastro oficial."
+        : "";
+      L.polygon(anillo, ESTILO_CATASTRO)
+        .bindPopup(
+          `${escapar(distrito.nombre)} (UBIGEO ${escapar(distrito.ubigeo)})` +
+            `<br/>Límite distrital INEI. No es una envolvente de cobertura ni una zona DEMO.` +
+            muestra,
+        )
+        .addTo(lienzo);
+      if (ampliar) grupo.push(...anillo);
+    }
   }
 }
 
@@ -204,6 +252,7 @@ function dibujar(
   activas: Ruta[],
   calles: Trazado[],
   zonas: ZonaRestriccion[],
+  limites: DistritoCatastro[],
   seleccionada: string | null,
   alFallarTesela: () => void,
 ) {
@@ -221,6 +270,8 @@ function dibujar(
   teselas.addTo(lienzo);
   const grupo: [number, number][] = [];
   pintarZonas(L, lienzo, zonas, grupo);
+  const ampliarLimites = grupo.length === 0 && activas.length === 0;
+  pintarCatastro(L, lienzo, limites, grupo, ampliarLimites);
   activas.forEach((ruta, indice) => {
     pintarRuta(L, lienzo, ruta, calles[indice], indice, seleccionada, grupo);
   });
@@ -295,6 +346,61 @@ function ListaZonas({
   );
 }
 
+function ListaCatastro({
+  items,
+  advertencia,
+  pendientes,
+  visible,
+  onVisible,
+}: {
+  items: DistritoCatastro[];
+  advertencia: string;
+  pendientes: boolean;
+  visible: boolean;
+  onVisible: (valor: boolean) => void;
+}) {
+  const hay = items.length > 0;
+  return (
+    <section
+      aria-labelledby="titulo-catastro-mapa"
+      className="catastro-mapa"
+      aria-busy={pendientes ? true : undefined}
+    >
+      <h3 id="titulo-catastro-mapa">Límites distritales INEI</h3>
+      <p>{advertencia || ADVERTENCIA_CATASTRO}</p>
+      <label htmlFor="mostrar-catastro">
+        <input
+          id="mostrar-catastro"
+          type="checkbox"
+          checked={visible}
+          disabled={!hay}
+          onChange={(event) => onVisible(event.target.checked)}
+        />
+        Mostrar límites distritales (INEI)
+      </label>
+      {pendientes ? (
+        <p>Cargando límites distritales.</p>
+      ) : hay ? (
+        <>
+          <ul className="leyenda-zonas">
+            <li>
+              <span className="muestra catastro" aria-hidden="true" />
+              Límite distrital INEI (línea discontinua), distinto de las zonas DEMO y de la cobertura operativa
+            </li>
+          </ul>
+          <p>
+            {items.length} límite{items.length === 1 ? "" : "s"} cargado{items.length === 1 ? "" : "s"}.
+          </p>
+        </>
+      ) : (
+        <p>
+          No hay límites distritales cargados. Un administrador puede importarlos en Catastro INEI.
+        </p>
+      )}
+    </section>
+  );
+}
+
 function ListaTextual({ rutas, seleccionada }: Props) {
   return (
     <section id="alternativa-mapa" className="alternativa-mapa" aria-labelledby="titulo-alternativa-mapa">
@@ -327,18 +433,30 @@ function ListaTextual({ rutas, seleccionada }: Props) {
   );
 }
 
+const CATASTRO_VACIO: DistritoCatastro[] = [];
+
 export function MapaRutas({
   rutas,
   seleccionada,
   zonas,
   advertencia = "",
   zonasPendientes = false,
+  catastro,
+  advertenciaCatastro = ADVERTENCIA_CATASTRO,
+  catastroPendiente = false,
+  mostrarCatastro = false,
+  onMostrarCatastro,
 }: Props) {
   const contenedor = useRef<HTMLElement>(null);
   const [tilesCaidos, setTilesCaidos] = useState(false);
+  const [mostrarLimites, setMostrarLimites] = useState(false);
   const capas = zonas ?? ZONAS_VACIAS;
+  const limites = catastro ?? CATASTRO_VACIO;
+  const visible = onMostrarCatastro ? mostrarCatastro : mostrarLimites;
+  const marcarVisible = onMostrarCatastro ?? setMostrarLimites;
+  const limitesVisibles = visible ? limites : CATASTRO_VACIO;
   const activas = rutas.filter(sePuedeDibujar);
-  const hayDibujo = activas.length > 0 || capas.length > 0;
+  const hayDibujo = activas.length > 0 || capas.length > 0 || limitesVisibles.length > 0;
 
   useEffect(() => {
     const nodo = contenedor.current;
@@ -358,6 +476,7 @@ export function MapaRutas({
           activas,
           geometrias,
           capas,
+          limitesVisibles,
           seleccionada,
           () => setTilesCaidos(true),
         );
@@ -373,7 +492,7 @@ export function MapaRutas({
       limpiar();
       mapa?.remove();
     };
-  }, [activas, capas, hayDibujo, seleccionada, tilesCaidos]);
+  }, [activas, capas, hayDibujo, limitesVisibles, seleccionada, tilesCaidos]);
 
   let cuerpo: ReactNode;
   if (!hayDibujo) {
@@ -398,6 +517,13 @@ export function MapaRutas({
   return (
     <div className="mapa-y-texto">
       <ListaZonas zonas={capas} advertencia={advertencia} pendientes={zonasPendientes} />
+      <ListaCatastro
+        items={limites}
+        advertencia={advertenciaCatastro}
+        pendientes={catastroPendiente}
+        visible={visible}
+        onVisible={marcarVisible}
+      />
       <ListaTextual rutas={rutas} seleccionada={seleccionada} />
       <div className="mapa-reserva">{cuerpo}</div>
     </div>

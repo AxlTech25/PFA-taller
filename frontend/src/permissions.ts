@@ -28,6 +28,7 @@ const ETIQUETAS: Record<string, string> = {
   EN_EJECUCION: "En ejecución",
   FINALIZADA: "Finalizada",
   CANCELADA: "Cancelada",
+  CANCELADO: "Cancelado",
   ASIGNADO: "Asignado",
   EN_TRANSITO: "En tránsito",
   ENTREGADO: "Entregado",

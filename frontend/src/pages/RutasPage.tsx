@@ -9,6 +9,7 @@ import { comoPagina, rutaPagina } from "../listado";
 import { etiquetaCongestion } from "../mapa";
 import { Paginador } from "../Paginador";
 import { etiqueta, puedeGenerarRutas, puedeReoptimizarRutas } from "../permissions";
+import { ADVERTENCIA_CATASTRO, comoListadoCatastro, type DistritoCatastro } from "../catastro";
 import type { ComparacionRuta, JobOptimizacion, Ruta, ZonaRestriccion } from "../types";
 import { ADVERTENCIA_ZONAS, comoZonas } from "../zonas";
 import { MapaRutas } from "./MapaRutas";
@@ -48,6 +49,10 @@ export function RutasPage() {
   const [zonas, setZonas] = useState<ZonaRestriccion[]>([]);
   const [zonasPendientes, setZonasPendientes] = useState(true);
   const [advertenciaZonas, setAdvertenciaZonas] = useState(ADVERTENCIA_ZONAS);
+  const [catastro, setCatastro] = useState<DistritoCatastro[]>([]);
+  const [catastroPendiente, setCatastroPendiente] = useState(true);
+  const [advertenciaCatastro, setAdvertenciaCatastro] = useState(ADVERTENCIA_CATASTRO);
+  const [mostrarCatastro, setMostrarCatastro] = useState(false);
 
   async function cargar(dia: string, numero = pagina, forzar = false) {
     // Al forzar también se salta la caché HTTP privada de 30 s: tras confirmar o re-optimizar
@@ -77,6 +82,19 @@ export function RutasPage() {
     }
   }
 
+  async function cargarCatastro(forzar = false) {
+    try {
+      const data = await consultar(llamar, "/rutas/catastro-inei", forzar);
+      const lista = comoListadoCatastro(data);
+      setCatastro(lista.items);
+      setAdvertenciaCatastro(lista.advertencia || ADVERTENCIA_CATASTRO);
+    } catch {
+      setCatastro([]);
+    } finally {
+      setCatastroPendiente(false);
+    }
+  }
+
   useEffect(() => {
     document.title = "Rutas · EcoLogística Lima";
     cargar(fecha).catch((err: unknown) =>
@@ -84,6 +102,9 @@ export function RutasPage() {
     );
     cargarZonas().catch(() => {
       setZonas([]);
+    });
+    cargarCatastro().catch(() => {
+      setCatastro([]);
     });
   }, [llamar, fecha, pagina]);
 
@@ -209,6 +230,11 @@ export function RutasPage() {
           zonas={zonas}
           advertencia={advertenciaZonas}
           zonasPendientes={zonasPendientes}
+          catastro={catastro}
+          advertenciaCatastro={advertenciaCatastro}
+          catastroPendiente={catastroPendiente}
+          mostrarCatastro={mostrarCatastro}
+          onMostrarCatastro={setMostrarCatastro}
         />
       </section>
       <section className="panel panel-plan" aria-labelledby="titulo-plan">
