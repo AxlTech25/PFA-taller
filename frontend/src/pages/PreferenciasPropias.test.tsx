@@ -98,4 +98,37 @@ describe("PreferenciasPropiasPage (RF-09)", () => {
     expect(llamadas.filter((item) => item.init?.method === "PUT")).toHaveLength(0);
     expect(llamadas.length).toBe(antes);
   });
+
+  it("no borra el horario escrito si el listado de pedidos llega después (RF-09)", async () => {
+    let liberarPedidos: (valor: { body: typeof PEDIDOS }) => void = () => {};
+    const demora = new Promise<{ body: typeof PEDIDOS }>((resolve) => {
+      liberarPedidos = resolve;
+    });
+    const { llamadas } = instalarFetch((_path, init) => {
+      if (String(_path).startsWith("/pedidos")) return demora;
+      if (init?.method === "PUT") {
+        return {
+          body: ficha({
+            registrada: true,
+            hora_inicio: "07:00:00",
+            hora_fin: "11:00:00",
+            mensaje: "Preferencia guardada.",
+          }),
+        };
+      }
+      return { body: ficha() };
+    });
+    montarCliente();
+    expect(await screen.findByText("Sin preferencias registradas.")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Hora preferida desde"), { target: { value: "07:00" } });
+    fireEvent.change(screen.getByLabelText("Hora preferida hasta"), { target: { value: "11:00" } });
+    liberarPedidos({ body: PEDIDOS });
+    expect(await screen.findByText("Jr. Los Olivos 123")).toBeInTheDocument();
+    expect(screen.getByLabelText("Hora preferida desde")).toHaveValue("07:00");
+    expect(screen.getByLabelText("Hora preferida hasta")).toHaveValue("11:00");
+    fireEvent.submit(screen.getByRole("button", { name: "Guardar preferencias" }).closest("form") as HTMLFormElement);
+    expect(await screen.findByText("Preferencia guardada.")).toBeInTheDocument();
+    const alta = llamadas.find((item) => item.init?.method === "PUT");
+    expect(cuerpoDe(alta?.init)).toMatchObject({ hora_inicio: "07:00", hora_fin: "11:00" });
+  });
 });

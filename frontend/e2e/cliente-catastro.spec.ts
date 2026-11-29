@@ -52,20 +52,32 @@ test("el cliente registra su propio horario y no ve la flota (RF-09)", async ({ 
   await expect(page).toHaveURL(/\/preferencias$/);
   await expect(page.getByRole("heading", { level: 1, name: "Mis preferencias" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Módulos" }).getByRole("link", { name: "Flota" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: /Bodega El Ahorro|Ficha de entrega/ })).toBeVisible();
+  // "Ficha de entrega" aparece mientras carga. En Chromium la ficha puede estar vacía;
+  // en Firefox/WebKit ya puede estar registrada (p. ej. 06:00–21:00 del finally anterior).
+  await expect(page.getByRole("heading", { name: "Ficha de Bodega El Ahorro" })).toBeVisible();
+  await expect(page.getByLabel("Hora preferida desde")).toBeEnabled();
 
-  await page.getByLabel("Hora preferida desde").fill("07:00");
-  await page.getByLabel("Hora preferida hasta").fill("11:00");
-  await page.getByLabel("Referencia habitual").fill("puerta lateral de la bodega");
-  await page.getByRole("button", { name: "Guardar preferencias" }).click();
-  await expect(page.locator("#exito-preferencias")).toContainText("Preferencia guardada");
+  try {
+    await page.getByLabel("Hora preferida desde").fill("07:00");
+    await page.getByLabel("Hora preferida hasta").fill("11:00");
+    await page.getByLabel("Referencia habitual").fill("puerta lateral de la bodega");
+    await page.getByRole("button", { name: "Guardar preferencias" }).click();
+    await expect(page.locator("#exito-preferencias")).toContainText("Preferencia guardada");
 
-  await page.getByLabel("Hora preferida desde").fill("14:00");
-  await page.getByLabel("Hora preferida hasta").fill("10:00");
-  await page.getByRole("button", { name: "Guardar preferencias" }).click();
-  await expect(page.locator("#alerta-preferencias")).toContainText(
-    "La hora de inicio debe ser anterior a la hora de fin",
-  );
+    await page.getByLabel("Hora preferida desde").fill("14:00");
+    await page.getByLabel("Hora preferida hasta").fill("10:00");
+    await page.getByRole("button", { name: "Guardar preferencias" }).click();
+    await expect(page.locator("#alerta-preferencias")).toContainText(
+      "La hora de inicio debe ser anterior a la hora de fin",
+    );
+  } finally {
+    // Horario amplio, como en preferencias.spec: no dejar 07:00–11:00 a las pruebas siguientes.
+    const restaurar = await request.put("/clientes/mio/preferencia", {
+      headers: await cabeceras(page),
+      data: { hora_inicio: "06:00", hora_fin: "21:00" },
+    });
+    expect(restaurar.status(), await restaurar.text()).toBe(200);
+  }
 });
 
 test("el administrador abre el catastro INEI e importa un recorte (IMP-11)", async ({ page }) => {

@@ -46,23 +46,31 @@ export function PreferenciasPropiasPage() {
     document.title = "Preferencias · EcoLogística Lima";
     let vigente = true;
     setCargando(true);
-    Promise.all([
-      llamar<PreferenciaCliente>("/clientes/mio/preferencia", { cache: "no-cache" }),
-      consultar(llamar, rutaPagina("/pedidos", 1)),
-    ])
-      .then(([datos, listado]) => {
+    // La ficha y los pedidos se cargan por separado: si se espera a ambos, un
+    // listado lento puede llegar después de que el cliente ya escribió el
+    // horario y vaciar el formulario (el e2e de RF-09 fallaba por esta carrera).
+    llamar<PreferenciaCliente>("/clientes/mio/preferencia", { cache: "no-cache" })
+      .then((datos) => {
         if (!vigente) return;
         setFicha(datos);
         setFormulario(datos?.registrada ? comoFormulario(datos) : vacio);
-        setPedidos(comoPagina<Pedido>(listado).items);
         setCargando(false);
       })
       .catch((err: unknown) => {
         if (!vigente) return;
         setFicha(null);
-        setPedidos([]);
         setCargando(false);
         setError(err instanceof ApiError ? err.message : "No se pudo cargar su ficha.");
+      });
+    consultar(llamar, rutaPagina("/pedidos", 1))
+      .then((listado) => {
+        if (!vigente) return;
+        setPedidos(comoPagina<Pedido>(listado).items);
+      })
+      .catch((err: unknown) => {
+        if (!vigente) return;
+        setPedidos([]);
+        setError((actual) => actual || (err instanceof ApiError ? err.message : "No se pudieron cargar los pedidos."));
       });
     return () => {
       vigente = false;
@@ -144,6 +152,7 @@ export function PreferenciasPropiasPage() {
               id="propia-hora-inicio"
               type="time"
               required
+              disabled={cargando}
               value={formulario.hora_inicio}
               aria-invalid={contradictorio}
               onChange={(event) => actualizar("hora_inicio", event.target.value)}
@@ -155,6 +164,7 @@ export function PreferenciasPropiasPage() {
               id="propia-hora-fin"
               type="time"
               required
+              disabled={cargando}
               value={formulario.hora_fin}
               aria-invalid={contradictorio}
               onChange={(event) => actualizar("hora_fin", event.target.value)}
@@ -165,6 +175,7 @@ export function PreferenciasPropiasPage() {
             */}<input
               id="propia-referencia"
               maxLength={255}
+              disabled={cargando}
               value={formulario.punto_referencia}
               onChange={(event) => actualizar("punto_referencia", event.target.value)}
             />
@@ -174,11 +185,12 @@ export function PreferenciasPropiasPage() {
             */}<textarea
               id="propia-restricciones"
               maxLength={500}
+              disabled={cargando}
               value={formulario.restricciones_acceso}
               onChange={(event) => actualizar("restricciones_acceso", event.target.value)}
             />
           </label>
-          <button type="submit" disabled={ocupado}>
+          <button type="submit" disabled={ocupado || cargando}>
             <Icono nombre="preferencias" tamano={18} />
             <span>{ocupado ? "Guardando…" : "Guardar preferencias"}</span>
           </button>
