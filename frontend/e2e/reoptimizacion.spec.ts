@@ -52,6 +52,62 @@ async function crearPedido(
   expect(respuesta.status(), await respuesta.text()).toBe(201);
 }
 
+type VehiculoFlota = {
+  id_vehiculo: string;
+  capacidad_kg: number;
+  capacidad_m3: number;
+  estado: string;
+};
+
+type RutaListada = {
+  id_ruta: string;
+  conductor?: string;
+  paradas?: { punto_referencia?: string | null }[];
+};
+
+async function listarVehiculos(request: APIRequestContext, headers: Cabeceras): Promise<VehiculoFlota[]> {
+  const items: VehiculoFlota[] = [];
+  for (let page = 1; page <= 20; page += 1) {
+    const respuesta = await request.get(`/vehiculos?page=${page}&limite=50`, { headers });
+    expect(respuesta.status()).toBe(200);
+    const cuerpo = (await respuesta.json()) as { items: VehiculoFlota[]; total_pages: number };
+    items.push(...cuerpo.items);
+    if (page >= cuerpo.total_pages) break;
+  }
+  return items;
+}
+
+async function dejarPendientesFueraDeFlotaEstrecha(
+  request: APIRequestContext,
+  headers: Cabeceras,
+): Promise<string[]> {
+  // rendimiento.spec crea motos de 0.2 m³ (y existe DMO-301 igual). El plan empareja
+  // vehículo y conductor por placa y nombre: dos paradas de 0.1 m³ caben, la tercera no.
+  const inactivados: string[] = [];
+  for (const vehiculo of await listarVehiculos(request, headers)) {
+    if (vehiculo.estado !== "ACTIVO") continue;
+    if (vehiculo.capacidad_m3 + 1e-6 >= 0.4 && vehiculo.capacidad_kg + 1e-6 >= 20) continue;
+    const cambio = await request.put(`/vehiculos/${vehiculo.id_vehiculo}`, {
+      headers,
+      data: { estado: "INACTIVO" },
+    });
+    expect(cambio.status(), await cambio.text()).toBe(200);
+    inactivados.push(vehiculo.id_vehiculo);
+  }
+  return inactivados;
+}
+
+async function restaurarVehiculos(
+  request: APIRequestContext,
+  headers: Cabeceras,
+  ids: string[],
+): Promise<void> {
+  for (const id of ids) {
+    const cambio = await request.put(`/vehiculos/${id}`, { headers, data: { estado: "ACTIVO" } });
+    expect(cambio.status(), await cambio.text()).toBe(200);
+  }
+}
+
 test("el operador re-optimiza una ruta confirmada con un pedido nuevo en 30 s o menos", async ({
   page,
   request,
@@ -65,6 +121,8 @@ test("el operador re-optimiza una ruta confirmada con un pedido nuevo en 30 s o 
   };
   const fecha = fechaDe(info.project.name);
   const sufijo = `${info.project.name.slice(0, 3)}-${Date.now() % 100000}`;
+  const inactivados = await dejarPendientesFueraDeFlotaEstrecha(request, headers);
+  try {
 
   const clientes = await request.get("/clientes?page=1&limite=50", { headers });
   expect(clientes.status()).toBe(200);
@@ -108,9 +166,14 @@ test("el operador re-optimiza una ruta confirmada con un pedido nuevo en 30 s o 
 
   const listado = await request.get(`/rutas?fecha=${fecha}&page=1&limite=50`, { headers });
   expect(listado.status()).toBe(200);
-  const rutas = ((await listado.json()) as { items: { id_ruta: string; estado: string }[] }).items;
+  const rutas = ((await listado.json()) as { items: RutaListada[] }).items;
   expect(rutas.length).toBeGreaterThan(0);
-  const idRuta = rutas[0].id_ruta;
+  const marca = `reopt-a-${sufijo}`;
+  const propia = rutas.find((ruta) =>
+    (ruta.paradas ?? []).some((parada) => parada.punto_referencia === marca),
+  );
+  expect(propia, `no apareció la ruta con ${marca}`).toBeTruthy();
+  const idRuta = propia?.id_ruta ?? "";
   const confirmada = await request.post(`/rutas/${idRuta}/confirmar`, { headers });
   expect(confirmada.status(), await confirmada.text()).toBe(200);
 
@@ -192,4 +255,7 @@ test("el operador re-optimiza una ruta confirmada con un pedido nuevo en 30 s o 
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
   expect(axeResultado.violations).toEqual([]);
+  } finally {
+    await restaurarVehiculos(request, headers, inactivados);
+  }
 });
