@@ -177,12 +177,12 @@ El video de ~5 minutos (Elevator Pitch + demostración) lo produce el equipo y, 
 
 | # | Artefacto | Archivo |
 |---|---|---|
-| 01 | Reporte de estado | [01 Reporte de Estado V_1_0_0.md](./docs/04%20Cierre/01%20Reporte%20de%20Estado%20V_1_0_0.md) |
-| 02 | Reporte de variación | [02 Reporte de Variación V_1_0_0.md](./docs/04%20Cierre/02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) |
-| 03 | Análisis de valor ganado (EVM) | [03 Reporte de Análisis de Valor Ganado - EVM V_1_0_0.md](./docs/04%20Cierre/03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) |
-| 04 | Tableros de control híbridos | [04 Tableros de Control - Híbridos V_1_0_0.md](./docs/04%20Cierre/04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) |
-| 05 | Radiadores de información | [05 Radiadores de Información V_1_0_0.md](./docs/04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md) |
-| 06 | Reporte final del proyecto | [06 Reporte Final del Proyecto V_1_0_0.md](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md) |
+| 01 | Reporte de estado | [01 Reporte de Estado V_1_0_6.md](./docs/04%20Cierre/01%20Reporte%20de%20Estado%20V_1_0_6.md) |
+| 02 | Reporte de variación | [02 Reporte de Variación V_1_0_6.md](./docs/04%20Cierre/02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_6.md) |
+| 03 | Análisis de valor ganado (EVM) | [03 Reporte de Análisis de Valor Ganado - EVM V_1_0_6.md](./docs/04%20Cierre/03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_6.md) |
+| 04 | Tableros de control híbridos | [04 Tableros de Control - Híbridos V_1_0_8.md](./docs/04%20Cierre/04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_8.md) |
+| 05 | Radiadores de información | [05 Radiadores de Información V_1_0_3.md](./docs/04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_3.md) |
+| 06 | Reporte final del proyecto | [06 Reporte Final del Proyecto V_1_0_6.md](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_6.md) |
 | 07 | Lecciones aprendidas | [07 Reporte Final de Lecciones Aprendidas V_1_0_0.md](./docs/04%20Cierre/07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
 
 ---
