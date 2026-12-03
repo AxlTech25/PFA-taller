@@ -2,14 +2,14 @@
 
 | 01 Estado | 02 Variación | 03 EVM | 04 Tableros | 05 Radiadores | 06 Reporte final | 07 Lecciones |
 |---|---|---|---|---|---|---|
-| [01](./01%20Reporte%20de%20Estado%20V_1_0_6.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_6.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_6.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_7.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_2.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_6.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
+| [01](./01%20Reporte%20de%20Estado%20V_1_0_6.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_6.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_6.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_8.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_3.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_6.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
 
 # UNIVERSIDAD CONTINENTAL
 ## Taller de Proyectos 2 — Escuela Profesional de Ingeniería de Sistemas e Informática
 
 # 04. Tableros de Control Híbridos (Hybrid Dashboards)
 
-- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Frecuencia de actualización:** quincenal según el Acta (CPI); este tablero refleja el corte del 03/12/2026 (America/Lima)  |  **Versión:** 1.0.7
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Frecuencia de actualización:** quincenal según el Acta (CPI); este tablero refleja el corte del 03/12/2026 (America/Lima)  |  **Versión:** 1.0.8
 
 ## 1. Justificación de Métricas (Principio Less is More)
 
@@ -123,7 +123,7 @@ timeline
     03/12/2026 : Correccion de la pestana Auditoria
 ```
 
-**Interpretación:** El trabajo adaptativo se concentró, en el producto, a partir de octubre y tuvo un lote denso del 20/11 al 29/11, ya dentro o junto a las ventanas de los sprints 5 y 6, más los incrementos del 02/12 y 03/12. El cierre predictivo (fecha objetivo 04/12/2026) todavía no aparece como entrega. El flujo de Jira se lee en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_2.md): la gráfica de trabajo pendiente del Sprint 6 baja de 26 SP a 0 el 3/12, en pocos escalones, porque los ítems se cerraron en bloque. Por eso la curva no es una evolución diaria. El tablero Kanban final del Sprint 6 no se capturó (**Pendiente**).
+**Interpretación:** El trabajo adaptativo se concentró, en el producto, a partir de octubre y tuvo un lote denso del 20/11 al 29/11, ya dentro o junto a las ventanas de los sprints 5 y 6, más los incrementos del 02/12 y 03/12. El cierre predictivo (fecha objetivo 04/12/2026) todavía no aparece como entrega. El flujo de Jira se lee en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_3.md): la gráfica de trabajo pendiente del Sprint 6 baja de 26 SP a 0 el 3/12, en pocos escalones, porque los ítems se cerraron en bloque. Por eso la curva no es una evolución diaria. El tablero Kanban del Sprint 6, ya cerrado, ya no se muestra; en su lugar, el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_3.md) incluye la vista de lista del Sprint 6 al 03/12/2026, con los 8 ítems en Finalizada.
 
 ### 3.4 Relación costo-cronograma (SPI frente a CPI)
 
@@ -169,7 +169,7 @@ xychart-beta
 | Sprint 6 | 0 | 26 |
 | **Promedio completado** | — | **26.5** |
 
-**Interpretación:** Jira estima 164 SP y 159 están en Finalizada (**97 %**). Sin ECO-38, duplicado de ECO-39 y cerrado por el equipo, el avance en SP es del **100 %**. La línea base documental dice 156 SP; Jira suma 8 más porque el Sprint 2 se cargó con 29 SP y se añadieron los ítems ECO-37, ECO-39, ECO-40 y ECO-41. Los sprints 4 y 6 muestran «confirmado 0» porque sus ítems se asignaron después de iniciar el sprint. El Sprint 2 se creó y cerró casi de inmediato, porque las tareas se cargaron tarde en Jira por dificultades con la herramienta, aunque el avance del sistema ya estaba hecho. El Sprint 3 se cerró fuera de su fecha. Detalle y gráficas en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_2.md).
+**Interpretación:** Jira estima 164 SP y 159 están en Finalizada (**97 %**). Sin ECO-38, duplicado de ECO-39 y cerrado por el equipo, el avance en SP es del **100 %**. La línea base documental dice 156 SP; Jira suma 8 más porque el Sprint 2 se cargó con 29 SP y se añadieron los ítems ECO-37, ECO-39, ECO-40 y ECO-41. Los sprints 4 y 6 muestran «confirmado 0» porque sus ítems se asignaron después de iniciar el sprint. El Sprint 2 se creó y cerró casi de inmediato, porque las tareas se cargaron tarde en Jira por dificultades con la herramienta, aunque el avance del sistema ya estaba hecho. El Sprint 3 se cerró fuera de su fecha. Detalle y gráficas en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_3.md).
 
 **Nota: 92 % frente a 97 %.** El 92 % de avance de los reportes es **valor ganado** (EV / BAC = S/ 11,960 / S/ 13,000), una medida en soles de costo asignado. El 97 % (o 100 %) es el avance **en story points** de Jira. Son medidas distintas y no se igualan.
 
@@ -182,3 +182,4 @@ xychart-beta
 | 1.0.5 | 03/12/2026 | Equipo EcoLogística Lima | Se incorporan los valores **estimados** del acumulado al 26/11/2026 (PV, AC, SV, CV, SPI y CPI) y se conserva el EV de esa fecha como dato del equipo. |
 | 1.0.6 | 03/12/2026 | Equipo EcoLogística Lima | Se actualiza la mención del flujo de Jira, se añade la tabla de story points por sprint (3.6) con la captura del informe de velocidad y la nota 92 % (valor ganado) frente a 97 % (story points), y se registran ECO-42 y ECO-43 en el semáforo con la captura del backlog. |
 | 1.0.7 | 03/12/2026 | Equipo EcoLogística Lima | Se reemplaza el gráfico de líneas planas de la sección 3.1 por un gráfico de barras al 03/12 y una serie del costo real acumulado en cuatro cortes (30/09, 31/10, 26/11 estimado y 03/12), con cálculo por componente y vista de dinero pagado. El AC estimado al 26/11 pasa de S/ 10,010 a S/ 10,119 (CV − S/ 369, CPI ≈ 0.96). |
+| 1.0.8 | 03/12/2026 | Equipo EcoLogística Lima | Se actualiza la mención del tablero del Sprint 6: en lugar del Kanban, que ya no muestra el sprint cerrado, se apunta a la vista de lista del 03/12/2026 en el radiador 05 (8 de 8 ítems en Finalizada). |

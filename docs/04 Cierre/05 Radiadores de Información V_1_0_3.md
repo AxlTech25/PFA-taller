@@ -2,17 +2,17 @@
 
 | 01 Estado | 02 Variación | 03 EVM | 04 Tableros | 05 Radiadores | 06 Reporte final | 07 Lecciones |
 |---|---|---|---|---|---|---|
-| [01](./01%20Reporte%20de%20Estado%20V_1_0_6.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_6.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_6.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_7.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_2.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_6.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
+| [01](./01%20Reporte%20de%20Estado%20V_1_0_6.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_6.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_6.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_8.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_3.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_6.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
 
 # UNIVERSIDAD CONTINENTAL
 ## Taller de Proyectos 2 — Escuela Profesional de Ingeniería de Sistemas e Informática
 
 # 05. Radiadores de Información (Information Radiators)
 
-- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Marco ágil utilizado:** Scrum híbrido (sprints de 2 semanas, backlog y tablero en Jira Software, key ECO, fecha objetivo de cierre **04/12/2026** registrada en Jira para el Sprint 6; la línea base documental del Acta situaba el Hito 4 el 13/12/2026) combinado con hitos predictivos del Acta  |  **Versión:** 1.0.2
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Marco ágil utilizado:** Scrum híbrido (sprints de 2 semanas, backlog y tablero en Jira Software, key ECO, fecha objetivo de cierre **04/12/2026** registrada en Jira para el Sprint 6; la línea base documental del Acta situaba el Hito 4 el 13/12/2026) combinado con hitos predictivos del Acta  |  **Versión:** 1.0.3
 - **Fecha de corte:** 03/12/2026 (America/Lima)
 
-> Este documento reúne los radiadores de información del proyecto. Con lectura de Jira del 03/12/2026 (solo lectura) se incorporan la gráfica de trabajo pendiente (burndown) del Sprint 6, la gráfica de trabajo hecho (burnup) del Sprint 6, el informe de velocidad de los seis sprints y el estado del backlog. El tablero Kanban final del Sprint 6 no se capturó (**Pendiente**), y el Mood Chart sigue sin datos porque no hubo un pulso de ánimo del equipo. No se asignan estados de ánimo por integrante.
+> Este documento reúne los radiadores de información del proyecto. Con lectura de Jira del 03/12/2026 (solo lectura) se incorporan la gráfica de trabajo pendiente (burndown) del Sprint 6, la gráfica de trabajo hecho (burnup) del Sprint 6, el informe de velocidad de los seis sprints y el estado del backlog. El Sprint 6, ya cerrado, se documenta con la vista de lista de Jira al 03/12/2026 (el tablero Kanban ya no muestra ese sprint). El Mood Chart sigue sin datos porque no hubo un pulso de ánimo del equipo. No se asignan estados de ánimo por integrante.
 
 ## 1. Burndown Chart (Trabajo restante)
 
@@ -107,11 +107,23 @@ El alcance de compromiso (156 SP) y el BAC (S/ 13,000) no se incrementaron por u
 
 ## 3. Task Board / Tablero Kanban
 
-Captura real del tablero Jira (columnas To Do, In Progress, In Review / QA, Done), recortada para las evidencias de planificación. Es una fotografía de configuración y flujo **al momento de esas evidencias**, no el tablero del 03/12/2026. El tablero Kanban final del Sprint 6 no fue capturado y queda **Pendiente**.
+Captura real del tablero Jira (columnas To Do, In Progress, In Review / QA, Done), recortada para las evidencias de planificación. Es una fotografía de configuración y flujo **al momento de esas evidencias**, no el tablero del 03/12/2026.
 
 ![Task Board](../02%20Planificaci%C3%B3n/evidencias/evidencia-04-tablero.png)
 
-### 3.1 Backlog del tablero ECO al 03/12/2026
+### 3.1 Vista de lista del Sprint 6 al 03/12/2026
+
+Vista de lista del Sprint 6 al 03/12/2026 (el tablero Kanban ya no muestra el sprint cerrado).
+
+![Vista de lista del ECO Sprint 6 en Jira, con 8 de 8 ítems en Finalizada](./imagenes/jira-sprint6-lista-8-items-finalizada.png)
+
+*Fuente: Vista Lista de Jira, ECO Sprint 6, 03/12/2026.*
+
+**Análisis:** la lista muestra **8 de 8** ítems en estado **Finalizada**. No hay ítems en curso ni en revisión. Los ocho son ECO-35 (US-018 Confirmar entrega), ECO-29 (US-015 Modo conductor), ECO-41 (US-014 B Factor de árboles), ECO-36 (US-017 Compensación de carbono), ECO-34 (US-016 Reporte PDF), ECO-30 (ENB-005 WCAG 2.2 AA), ECO-31 (ENB-008 Payload 2G/3G) y ECO-28 (US-014 A Dashboard sostenibilidad).
+
+**Nota sobre la columna Resolución:** todos aparecen como «Sin resolver». Eso ocurre porque el flujo de Jira no rellena el campo Resolución al pasar un ítem a Finalizada. No es un error del trabajo ni significa que las historias hayan quedado abiertas: el estado de los ocho es Finalizada.
+
+### 3.2 Backlog del tablero ECO al 03/12/2026
 
 ![Backlog del tablero ECO en Jira con ECO-42 y ECO-43 y el ECO Sprint 7 vacío](./imagenes/jira-backlog-eco42-eco43.png)
 
@@ -126,7 +138,7 @@ Captura real del tablero Jira (columnas To Do, In Progress, In Review / QA, Done
 
 El tráfico en vivo real y el correo al conductor ahora existen como tickets en el backlog, fuera de todo sprint. No se envían correos ni se usan datos de tráfico sin la credencial. Los seis epics figuran cerrados en Jira **según el equipo**; la vista de backlog usada aquí no permite comprobarlo por sí sola.
 
-### 3.2 Evidencias de planificación del mismo juego de radiadores Jira
+### 3.3 Evidencias de planificación del mismo juego de radiadores Jira
 
 Capturas tomadas durante la planificación (no son el estado del 03/12/2026):
 
@@ -137,7 +149,7 @@ Capturas tomadas durante la planificación (no son el estado del 03/12/2026):
 | Sprint 1 + Sprint Goal | ![Sprint 1](../02%20Planificaci%C3%B3n/evidencias/evidencia-03-sprint-1.png) | Cabecera del primer sprint. |
 | Release | ![Release](../02%20Planificaci%C3%B3n/evidencias/evidencia-05-release.png) | La evidencia nombra `v1.0.0-MVP`; el cronograma V_1_0_6 y las evidencias de planificación aún documentan el 13/12/2026. La fecha objetivo de cierre/entrega vigente es el **04/12/2026** (Jira, Sprint 6). |
 
-**Análisis de flujo y cuellos de botella identificados:** El tablero de cuatro columnas cumple el diseño de la consigna de planificación. Cuellos ya documentados: (1) arranque tardío y trabajo en bloque al final del Sprint 1 (no se partió ENB-003 en subtareas visibles); (2) acciones de retrospectiva que «se caen» si no entran al sprint con SP (CodeQL/Staging en S2); (3) en noviembre, la prueba e2e y el despliegue a producción se volvieron el cuello más que el desarrollo de historias; (4) el 02/12–03/12, la pestaña de Auditoría en blanco en producción, ya corregida. Además, los cierres masivos de ítems (Sprint 2 y Sprint 6) muestran que parte del flujo se registró en Jira al final y no día a día. El tablero Kanban final del Sprint 6 es **Pendiente** (captura nueva del PM).
+**Análisis de flujo y cuellos de botella identificados:** El tablero de cuatro columnas cumple el diseño de la consigna de planificación. Cuellos ya documentados: (1) arranque tardío y trabajo en bloque al final del Sprint 1 (no se partió ENB-003 en subtareas visibles); (2) acciones de retrospectiva que «se caen» si no entran al sprint con SP (CodeQL/Staging en S2); (3) en noviembre, la prueba e2e y el despliegue a producción se volvieron el cuello más que el desarrollo de historias; (4) el 02/12–03/12, la pestaña de Auditoría en blanco en producción, ya corregida. Además, los cierres masivos de ítems (Sprint 2 y Sprint 6) muestran que parte del flujo se registró en Jira al final y no día a día. El tablero Kanban del Sprint 6, ya cerrado, ya no se muestra; en su lugar, la vista de lista del 03/12/2026 confirma que los 8 ítems del sprint están en Finalizada, sin trabajo en curso ni en revisión.
 
 ## 4. Mood Chart (Estado de Ánimo del Equipo)
 
@@ -172,10 +184,11 @@ El Sprint 5 no tiene retrospectiva en su carpeta (solo mediciones de rendimiento
 - **Oportunidades de mejora:** Inspeccionar el burndown en el Daily (S1); no dejar acciones de retrospectiva fuera del sprint sin SP (S2, IMP-04); generar reportes de cobertura antes de SonarQube (S3); no dar por cerrado un ambiente de nube solo porque está «descrito» (S4, Railway aún pendiente el 20/11 en aquella acta, resuelto el mismo día en código).
 - **Acciones implementadas (con evidencia posterior):** Puerto 5433 y aviso CRLF/LF en el README (A6, S1). CodeQL y producción: cerrados el 20/11/2026 (IMP-04 y cronograma V_1_0_6), aunque el registro de impedimentos del Sprint 1 no se re-versionó. Playwright y acta SUS: existentes en la carpeta del Sprint 4 (las acciones del 20/11 que las daban por no hechas se cumplieron el mismo día o inmediatamente después). El detalle consolidado pasa al [reporte 07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md).
 
-**Fuentes:** evidencias Jira de planificación, lectura de Jira del 03/12/2026 (gráfica de trabajo pendiente, gráfica de trabajo hecho, informe de velocidad y backlog del tablero ECO; solo lectura), retrospectivas S1–S4, cronograma V_1_0_6, impedimentos S1, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+**Fuentes:** evidencias Jira de planificación, lectura de Jira del 03/12/2026 (gráfica de trabajo pendiente, gráfica de trabajo hecho, informe de velocidad, backlog del tablero ECO y vista de lista del Sprint 6; solo lectura), retrospectivas S1–S4, cronograma V_1_0_6, impedimentos S1, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
 
 ## Historial de control de cambios
 
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.2 | 03/12/2026 | Equipo EcoLogística Lima | Se incorporan las capturas de Jira con su análisis: gráfica de trabajo pendiente (burndown) y gráfica de trabajo hecho (burnup) del Sprint 6, informe de velocidad de los sprints 1 a 6 y backlog con ECO-42 y ECO-43. Se explica la diferencia entre el 92 % de valor ganado y el 97 % en story points, y entre 156 y 164 SP. |
+| 1.0.3 | 03/12/2026 | Equipo EcoLogística Lima | Se incorpora la vista de lista del Sprint 6 al 03/12/2026 (8 de 8 ítems en Finalizada) en lugar del tablero Kanban, que ya no muestra el sprint cerrado, y se explica que la columna Resolución aparece «Sin resolver» por el flujo de Jira, no por un error del trabajo. |
