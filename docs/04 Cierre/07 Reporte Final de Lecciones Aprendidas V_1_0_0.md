@@ -1,0 +1,43 @@
+[← Volver al README Principal](../../README.md)
+
+| 01 Estado | 02 Variación | 03 EVM | 04 Tableros | 05 Radiadores | 06 Reporte final | 07 Lecciones |
+|---|---|---|---|---|---|---|
+| [01](./01%20Reporte%20de%20Estado%20V_1_0_0.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
+
+# UNIVERSIDAD CONTINENTAL
+## Taller de Proyectos 2 — Escuela Profesional de Ingeniería de Sistemas e Informática
+
+# 07. Reporte Final de Lecciones Aprendidas (Final Lessons Learned Report)
+
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Fecha de reunión de cierre:** Pendiente (el equipo la convoca en la ventana 11/12/2026 – 13/12/2026, Hito 4; no se anticipa esa fecha)  |  **Versión:** 1.0.0
+- **Fecha de corte de esta consolidación:** 02/12/2026 (America/Lima)
+
+> La matriz de la sección 1 consolida **únicamente** lo ya escrito en las retrospectivas de Sprints 1–4, en los registros de impedimentos y en el historial de `main`. No reemplaza el acta de la retrospectiva de cierre. La sección 2 queda Pendiente hasta esa reunión. No se inventan métricas de ánimo, costo o velocidad.
+
+Fuentes de retrospectiva:
+
+- [Sprint 1](../03%20Implementaci%C3%B3n/Sprint%201/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md) (02/10/2026)
+- [Sprint 2](../03%20Implementaci%C3%B3n/Sprint%202/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
+- [Sprint 3](../03%20Implementaci%C3%B3n/Sprint%203/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
+- [Sprint 4](../03%20Implementaci%C3%B3n/Sprint%204/02%20Retrospectiva%20del%20Sprint%20V_1_0_1.md) (acciones fechadas dentro del Sprint 5)
+
+No hay retrospectiva versionada del Sprint 5 ni del Sprint 6 en `docs/03 Implementación`.
+
+## 1. Matriz Consolidada de Aprendizajes
+
+| Categoría de gestión | Prácticas efectivas (qué mantener) | Oportunidades de mejora (qué evitar/ajustar) | Recomendación para futuros equipos |
+|---|---|---|---|
+| Desempeño del equipo (dinámica ágil y general) | Equipo estable de cinco roles desde el Acta. CI desde el Sprint 1 como lenguaje común. Acciones de retrospectiva con dueño (A1–A6 en S1; plan de S4 con criterio de «hecho»). | El Sprint 1 se trabajó en un bloque al final, sin Daily con inspección de avance. En S2 no se revisó el plan de acción de S1 al planning, y varias acciones se cayeron. | Timebox de arranque el día 1 de cada sprint. Toda acción de retrospectiva entra al backlog del sprint siguiente con SP o no se considera comprometida. Reservar una retrospectiva también en S5 y S6, no solo al inicio. |
+| Evolución y control del alcance (predictivo vs. adaptativo) | El Acta congeló el MVP (RF/RNF) y el backlog se partió en 26 SP por sprint. Las historias Could (US-009, US-016, US-017) se planearon al Sprint 6 para no romper el tope, y aun así se entregaron. | Se añadieron en producción (CLIENTE, catastro, edición de pedidos, indicadores anuales) **sin** un change request versionado en el Acta. El seguimiento real del cronograma V_1_0_6 no se actualizó tras S5–S6. | Toda adición que llegue a producción lleva una línea en el historial del Acta o del cronograma (nueva versión). Separar con claridad el alcance Must de lo que se demuestra «además». |
+| Desempeño e integración del cronograma híbrido | El rebaseline del 16/10/2026 (Hito 4 = 13/12/2026) evitó fingir que el calendario original seguía vigente. S3 y S4 cerraron en código dentro o antes de su ventana. | S1 +15 días (IMP-03) comprimió S2. El Hito 3 midió integración, pero la producción llegó el 20/11 (+8 días). Un hito predictivo sin ambiente en la nube se da por cerrado demasiado pronto. | Definir para cada hito el criterio «en código» vs. «en el ambiente acordado». No mover la fecha del hito de entrega final sin un rebaseline explícito; si el software llega antes, adelantar UAT y el video, no abrir alcance nuevo en los últimos días. |
+| Gestión del presupuesto y costos | Línea base académica clara: S/ 13,000, con reserva de S/ 1,500 y techo de referencia S/ 500,000 separado. El monto de RR. HH. se acordó por integrante, no se improvisó una tarifa de mercado. | El Acta pidió CPI quincenal y no quedó un libro de PV/EV/AC en `docs/`. Sin AC no hay EVM evaluable en el cierre. Los soles del tablero DEMO no son costo del proyecto. | Desde el Sprint 1, un registro mínimo de AC (horas o comprobantes de nube) y una curva de PV, aunque sea académica. Nunca usar costos simulados de la operación como ejecutado del PFA. El PM cierra las celdas Pendiente del [EVM](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) antes de la sustentación. |
+| Técnicas de estimación (velocidad, duración, recursos) | Fibonacci y tope de 26 SP por sprint, con partición de ítems grandes (13 → 8+5). US recortables identificadas por si faltaba capacidad. | La estimación del Sprint 1 no resistió la carga académica concurrente. No hay velocidad real (SP Done) exportada de Jira, así que no se puede calibrar la de S2–S6 con un número. | Medir velocidad al cierre de cada sprint (SP aceptados, no solo comprometidos) y usarla en el planning siguiente. No estimar ambientes de nube como «documentar»: estimar el deploy como historia. |
+| Procesos de aseguramiento de calidad | Quality Gate, OWASP, WCAG 2.2 AA y, más adelante, Playwright, Lighthouse y CodeQL en el pipeline. Se corrigió en S3 la forma de generar y leer coberturas **antes** de SonarQube. El audit de npm se llevó a cero en S4. Los incidentes de e2e y de deploy (PRs #49 y #50) se resolvieron en `main` sin relajar umbrales. | El primer análisis de calidad de S3 salió incompleto por los reportes de cobertura. En S4, Railway, Playwright y SUS figuraban como no hechos en la retrospectiva del 20/11 y se cerraron ese mismo día o justo después: el acta quedó desfasada en horas. El SUS (68.33) se hizo solo con estudiantes y con aquiescencia en ítems pares. | Generar coberturas y Lighthouse en el mismo flujo de CI, no como un informe posterior. Hacer UAT con roles de operación, no solo una pasada SUS de estudiantes. Re-versionar el acta de retrospectiva si las acciones se cierran el mismo día. |
+| Involucramiento de interesados (stakeholders) | El README y la producción pública permiten mostrar el producto al docente y a DistriRápido sin un ambiente local. El SUS del 20/11 dejó una cifra y un acta, no solo una impresión. | No hay encuesta de satisfacción del patrocinador ni de perfiles Gerente/Operador. El Mood Chart no se usó. El backlog incompleto del S1 (IMP-05) restó visibilidad temprana a los interesados del curso. | Planear una demo corta al final de cada sprint, no solo en el Hito 4. Incluir al menos un perfil operativo en usabilidad. Completar el pulso de equipo del [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md). |
+| Gestión de riesgos, incidentes e impedimentos | Impedimentos numerados (IMP-01 a IMP-06) con dueño, fecha y estado. Riesgos del registro V_1_0_4 alimentaron la reserva (13 % del subtotal). Incidentes de noviembre se resolvieron con PRs, no con workarounds en silencio. | IMP-04 se mantuvo «en curso» en el registro del Sprint 1 después de haberse cerrado en producción. El riesgo de cierre (video, UAT, EVM) se visibiliza tarde, cuando el software ya está listo. | Un único registro de impedimentos vivo (no solo por carpeta de sprint) y una revisión en cada planning. Tratar el paquete de cierre (docs, video, UAT, EVM) como riesgo de calendario con dueño desde el Sprint 5, no desde el 11/12. |
+
+## 2. Conclusiones de la Retrospectiva de Cierre
+
+**Pendiente.** El equipo aún no registra el acta de la retrospectiva de cierre (ventana planificada 11/12/2026 – 13/12/2026, Hito 4). En esa reunión corresponde: (1) validar o corregir la matriz de la sección 1; (2) completar el Mood Chart y la satisfacción del equipo y de los interesados; (3) decidir el EAC cuando existan CPI y SPI; (4) listar las acciones que quedan después del Hito 4 (si el curso lo permite), sin inventar fechas. Esta sección se actualizará a V_1_0_1 cuando exista esa acta. Hasta entonces, las lecciones accionables ya documentadas son las de la sección 1.
+
+**Fuentes:** retrospectivas S1–S4, registro de impedimentos del Sprint 1, registro de riesgos V_1_0_4, cronograma V_1_0_6, presupuesto V_1_0_2, Acta V_1_0_7, PRs #32, #49, #50 y #51, acta SUS V_1_0_1.
