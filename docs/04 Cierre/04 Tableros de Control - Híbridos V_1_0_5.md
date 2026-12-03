@@ -2,14 +2,14 @@
 
 | 01 Estado | 02 Variación | 03 EVM | 04 Tableros | 05 Radiadores | 06 Reporte final | 07 Lecciones |
 |---|---|---|---|---|---|---|
-| [01](./01%20Reporte%20de%20Estado%20V_1_0_0.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
+| [01](./01%20Reporte%20de%20Estado%20V_1_0_5.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_5.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_5.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_5.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_5.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
 
 # UNIVERSIDAD CONTINENTAL
 ## Taller de Proyectos 2 — Escuela Profesional de Ingeniería de Sistemas e Informática
 
 # 04. Tableros de Control Híbridos (Hybrid Dashboards)
 
-- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Frecuencia de actualización:** quincenal según el Acta (CPI); este tablero refleja el corte del 03/12/2026 (America/Lima)  |  **Versión:** 1.0.4
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Frecuencia de actualización:** quincenal según el Acta (CPI); este tablero refleja el corte del 03/12/2026 (America/Lima)  |  **Versión:** 1.0.5
 
 ## 1. Justificación de Métricas (Principio Less is More)
 
@@ -25,11 +25,11 @@ Umbral de lectura: 🟢 entregable cumplido con evidencia en el repositorio o en
 | Línea base de alcance (Acta, requisitos, backlog 156 SP) | Predictivo + adaptativo | 🟢 Verde | Acta V_1_0_7, transformación a ágil V_1_0_10 y cronograma V_1_0_6. El software previsto para los sprints 1 a 6 está en producción, con adiciones posteriores (rol de cliente, catastro, edición de pedidos, restricción diésel con zona SIMULADA, avisos en la aplicación, consulta de auditoría, uso mínimo sin conexión) ya desplegadas. |
 | Hitos 1–3 | Predictivo | 🟡 Ámbar | Hitos 1 y 2 ocurrieron con desfase de trabajo en el Sprint 1 (+15 d) y en el Sprint 2 (+2 d). Hito 3 (12/11): desarrollo adelantado (18/10), producción el 20/11 (+8 d). |
 | Cierre / entrega (fecha objetivo 04/12/2026) | Predictivo | 🟡 Ámbar | Fecha no vencida (un día después de este corte). La línea base documental situaba el Hito 4 el 13/12/2026. El software está listo. El tráfico en vivo y el correo al conductor siguen **Pendiente de credencial**. |
-| Presupuesto y desempeño de costo (BAC S/ 13,000, CPI ≥ 0.9) | Predictivo | 🟢 Verde | PV = S/ 13,000.00 (100 % del BAC, según el cronograma del equipo: a la fecha de corte todo lo planificado debería estar hecho; el tráfico en vivo y el correo al conductor, Pendiente de credencial, no reducen el PV). EV al 03/12 = S/ 11,960.00 (avance 92 %); al 26/11 = S/ 9,750.00 (75 %). AC al 03/12 = S/ 10,880.00 (83.69 % del BAC; el AC al 26/11 no se informó). SV = − S/ 1,040.00. SPI = 0.92. CV = + S/ 1,080.00. CPI = 1.10 (1.0993; mayor que 0.9; el objetivo del Acta se cumple). EAC (BAC / CPI) = S/ 11,826. Reserva usada: S/ 0.00 de S/ 1,500. Los S/ 10,000 de recursos humanos son un costo asignado (devengado), no desembolsado a la fecha de corte; el valor ganado mide costo asignado, no flujo de caja. Fuente del AC y del avance: información del equipo (sin comprobantes en el repositorio). |
+| Presupuesto y desempeño de costo (BAC S/ 13,000, CPI ≥ 0.9) | Predictivo | 🟢 Verde | PV = S/ 13,000.00 (100 % del BAC, según el cronograma del equipo: a la fecha de corte todo lo planificado debería estar hecho; el tráfico en vivo y el correo al conductor, Pendiente de credencial, no reducen el PV). EV al 03/12 = S/ 11,960.00 (avance 92 %); al 26/11 = S/ 9,750.00 (75 %, dato del equipo). AC al 03/12 = S/ 10,880.00 (83.69 % del BAC). Al 26/11, PV y AC son **estimados** (PV = S/ 11,960, 85 de 92 días ≈ 92 % del BAC; AC = S/ 10,010, 92 % de S/ 10,880), no una medición: SV = − S/ 2,210, CV = − S/ 260, SPI ≈ 0.82 y CPI ≈ 0.97. En la última semana el equipo trabajó más, y el SPI pasó de 0.82 a 0.92 y el CPI de 0.97 a 1.10. Al 03/12: SV = − S/ 1,040.00, SPI = 0.92, CV = + S/ 1,080.00, CPI = 1.10 (1.0993; mayor que 0.9; el objetivo del Acta se cumple). EAC (BAC / CPI) = S/ 11,826. Reserva usada: S/ 0.00 de S/ 1,500. Los S/ 10,000 de recursos humanos son un costo asignado (devengado), no desembolsado a la fecha de corte; el valor ganado mide costo asignado, no flujo de caja. Fuente del AC y del avance: información del equipo (sin comprobantes en el repositorio). |
 | Producto en producción | Adaptativo | 🟢 Verde | Sitio y servicio públicos desde el 20/11/2026. Catastro oficial de cuatro distritos cargado el 02/12/2026 a las 18:50 (America/Lima). |
 | Calidad de pruebas automáticas y Lighthouse | Adaptativo | 🟢 Verde | Las correcciones de finales de noviembre y del 02/12 y 03/12 quedaron verificadas al incorporarse. Umbral CLS del flujo: 0.02 (no se modifica en este cierre). |
 | Usabilidad (SUS) | Adaptativo | 🟡 Ámbar | Media oficial 68.33 (umbral 68) el 20/11, nueve estudiantes, con salvedades del acta. No hay una pasada con roles de operación. |
-| Alcance parcial (tráfico en vivo real, correo al conductor, disponibilidad 99,5 %) | Predictivo (requisitos de producto) | 🟡 Ámbar | Tráfico en vivo real y correo al conductor: **Pendiente de credencial**, alcance parcial (la interfaz y la bandeja de avisos sí están; no se inventan datos de tráfico ni se envía correo sin credencial). Disponibilidad 99,5 %: no medida. Los pendientes de producto del corte 02/12 ya resueltos (diésel en Centro Histórico con zona SIMULADA, avisos, consulta de auditoría, uso mínimo sin conexión) se detallan en el [reporte final](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md). |
+| Alcance parcial (tráfico en vivo real, correo al conductor, disponibilidad 99,5 %) | Predictivo (requisitos de producto) | 🟡 Ámbar | Tráfico en vivo real y correo al conductor: **Pendiente de credencial**, alcance parcial (la interfaz y la bandeja de avisos sí están; no se inventan datos de tráfico ni se envía correo sin credencial). Disponibilidad 99,5 %: no medida. Los pendientes de producto del corte 02/12 ya resueltos (diésel en Centro Histórico con zona SIMULADA, avisos, consulta de auditoría, uso mínimo sin conexión) se detallan en el [reporte final](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_5.md). |
 
 ## 3. Gráficos de Desempeño Predictivo y Ágil
 
@@ -113,3 +113,9 @@ xychart-beta
 **Interpretación:** Hay cuatro componentes en verde (línea de alcance, presupuesto y CPI, producción, pruebas), cuatro en ámbar (hitos 1–3, cierre 04/12 aún no vencido, SUS, requisitos parciales de tráfico, correo y disponibilidad) y ninguno en rojo. El medidor de presupuesto muestra S/ 10,880 asignados y S/ 2,120 no usados respecto del BAC (83.69 % del presupuesto). El CPI es 1.10 y el SPI es 0.92. El PV al corte es S/ 13,000 (100 % del BAC).
 
 **Fuentes:** presupuesto V_1_0_2, Acta V_1_0_7, cronograma V_1_0_6, acta SUS, carga del catastro del 02/12/2026, información del equipo sobre costos y avance (sin comprobantes en el repositorio), cronograma del equipo para el PV al 100 % del BAC al corte, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+
+## Historial de control de cambios
+
+| Versión | Fecha | Autor | Descripción |
+|---|---|---|---|
+| 1.0.5 | 03/12/2026 | Equipo EcoLogística Lima | Se incorporan los valores **estimados** del acumulado al 26/11/2026 (PV, AC, SV, CV, SPI y CPI) y se conserva el EV de esa fecha como dato del equipo. |
