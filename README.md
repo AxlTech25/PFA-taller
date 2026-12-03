@@ -169,6 +169,24 @@ Carpeta: [`docs/03 Implementación/Sprint 1/`](./docs/03%20Implementaci%C3%B3n/S
 
 ---
 
+## Fase 04: Cierre del Proyecto
+
+Reportes de estado, variación, valor ganado, tableros híbridos, radiadores ágiles, reporte final y lecciones aprendidas, según la consigna final de Taller de Proyectos 2. Carpeta: [`docs/04 Cierre/`](./docs/04%20Cierre/). Corte de esta versión: 02/12/2026. El Hito 4 sigue planificado el **13/12/2026**.
+
+El video de ~5 minutos (Elevator Pitch + demostración) lo produce el equipo y, cuando exista, debe quedar en la ruta exigida por la consigna (`docs/05 Video proyecto/`). Esa carpeta y el MP4 no forman parte de esta entrega; no se enlazan aquí mientras el archivo no esté versionado.
+
+| # | Artefacto | Archivo |
+|---|---|---|
+| 01 | Reporte de estado | [01 Reporte de Estado V_1_0_0.md](./docs/04%20Cierre/01%20Reporte%20de%20Estado%20V_1_0_0.md) |
+| 02 | Reporte de variación | [02 Reporte de Variación V_1_0_0.md](./docs/04%20Cierre/02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) |
+| 03 | Análisis de valor ganado (EVM) | [03 Reporte de Análisis de Valor Ganado - EVM V_1_0_0.md](./docs/04%20Cierre/03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) |
+| 04 | Tableros de control híbridos | [04 Tableros de Control - Híbridos V_1_0_0.md](./docs/04%20Cierre/04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_0.md) |
+| 05 | Radiadores de información | [05 Radiadores de Información V_1_0_0.md](./docs/04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_0.md) |
+| 06 | Reporte final del proyecto | [06 Reporte Final del Proyecto V_1_0_0.md](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md) |
+| 07 | Lecciones aprendidas | [07 Reporte Final de Lecciones Aprendidas V_1_0_0.md](./docs/04%20Cierre/07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
+
+---
+
 ## Stack del MVP
 
 | Capa | Tecnología |
