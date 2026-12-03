@@ -9,19 +9,20 @@
 
 # 03. Reporte de Análisis de Valor Ganado - EVM (Earned Value Analysis Report)
 
-- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Presupuesto hasta la conclusión (BAC):** S/ 13,000.00  |  **Estado general:** se informan PV, EV, AC, SV, CV, SPI, CPI y la EAC de la fórmula BAC / CPI  |  **Versión:** 1.0.3
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Presupuesto hasta la conclusión (BAC):** S/ 13,000.00  |  **Estado general:** se informan PV, EV, AC, SV, CV, SPI, CPI y la EAC de la fórmula BAC / CPI al corte del 03/12/2026  |  **Versión:** 1.0.4
 - **Fecha de corte:** 03/12/2026 (America/Lima)
-- **Periodo actual:** 27/11/2026 – 03/12/2026 (inicio del Sprint 6 hasta el corte)
-- **Periodo anterior (acumulado de referencia):** hasta el 26/11/2026 (cierre del Sprint 5)
+- **Acumulado de referencia anterior:** 26/11/2026 (cierre del Sprint 5)
 - **Fecha objetivo de cierre:** 04/12/2026 (registrada en Jira para el Sprint 6; la línea base documental del Acta y del cronograma V_1_0_6 situaba el Hito 4 el 13/12/2026)
 
 **Fuente del BAC:** [04 Presupuesto del proyecto V_1_0_2](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_2.md) e [Acta de constitución V_1_0_7](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_7.md). Desglose de la línea base: recursos humanos S/ 10,000 + hardware y software S/ 1,000 + servicios externos S/ 500 + contingencia S/ 1,500. Subtotal sin reserva: S/ 11,500. Moneda: PEN. El techo de S/ 500,000 de una consigna genérica **no** se usa como BAC.
 
-**Fuente del costo real (AC) y del avance:** información del equipo (sin comprobantes en el repositorio). El equipo indica un 92 % de avance o completitud al corte, de modo que el valor ganado es S/ 11,960.00.
+**Fuente del costo y del avance:** información del equipo (sin comprobantes en el repositorio). El equipo indica un 92 % de avance o completitud al 03/12/2026 (EV = S/ 11,960.00) y un 75 % al 26/11/2026 (EV = S/ 9,750.00).
 
-**Nota sobre el valor planificado:** el PV al corte se toma como el **100 % del BAC (S/ 13,000.00)**, según el cronograma del equipo. A la fecha de corte, todo el trabajo planificado debería estar hecho. Los dos ítems que siguen abiertos (tráfico en vivo real y correo al conductor) se declaran **Pendiente de credencial** y no se usan para reducir el PV.
+**Nota sobre el valor planificado:** el PV al 03/12 se toma como el **100 % del BAC (S/ 13,000.00)**, según el cronograma del equipo. A la fecha de corte, todo el trabajo planificado debería estar hecho. Los dos ítems que siguen abiertos (tráfico en vivo real y correo al conductor) se declaran **Pendiente de credencial** y no se usan para reducir el PV. El PV al 26/11 no fue informado, así que no se calcula.
 
-**Unidad:** soles de la línea base académica. No se mezcla con story points (26 SP por sprint son control de alcance y cronograma, no valor ganado) ni con los soles simulados de combustible de la demostración.
+**Nota sobre el costo de recursos humanos:** El costo de recursos humanos (S/ 10,000) es un **costo asignado (devengado), no desembolsado a la fecha de corte**. Es la compensación académica asignada al PFA; los pagos a los desarrolladores no se han hecho. El valor ganado mide costo asignado, no flujo de caja.
+
+**Unidad:** soles de la línea base académica (costo asignado). No se mezcla con story points (26 SP por sprint son control de alcance y cronograma, no valor ganado), ni con los soles simulados de combustible de la demostración, ni con el flujo de caja.
 
 ## 1. Métricas de Desempeño EVM
 
@@ -32,51 +33,53 @@ Fórmulas utilizadas:
 - SPI = EV / PV
 - CPI = EV / AC
 
-| Métrica / Indicador | Periodo actual | Acumulado al 03/12/2026 | Acumulado al 26/11/2026 |
-|---|---|---|---|
-| Valor planificado (PV) | Pendiente (no se informó un desglose del periodo) | S/ 13,000.00 (100 % del BAC; véase la nota) | Pendiente (no se informó el acumulado al 26/11) |
-| Valor ganado (EV) | Pendiente (no se informó un desglose del periodo) | S/ 11,960.00 (92 % × S/ 13,000.00) | Pendiente (no se informó el acumulado al 26/11) |
-| Costo real (AC) | Pendiente (no se informó un desglose del periodo) | S/ 10,940.00 | Pendiente (no se informó el acumulado al 26/11) |
-| Variación del cronograma (SV = EV − PV) | Pendiente (requiere el PV y el EV del periodo) | − S/ 1,040.00 (11,960 − 13,000) | Pendiente |
-| Variación del costo (CV = EV − AC) | Pendiente (requiere el EV y el AC del periodo) | + S/ 1,020.00 (11,960 − 10,940) | Pendiente |
-| Índice de desempeño del cronograma (SPI = EV / PV) | Pendiente (requiere datos del periodo) | 0.92 (11,960 / 13,000) | Pendiente |
-| Índice de desempeño del costo (CPI = EV / AC) | Pendiente (requiere datos del periodo) | 1.09 (11,960 / 10,940 ≈ 1.0932) | Pendiente |
+No hay un desglose del periodo 27/11–03/12, así que la tabla muestra solo los acumulados. El PV y el AC al 26/11 no se informaron; por eso SV, SPI, CV y CPI de esa fecha quedan Pendiente.
 
-El objetivo del Acta (CPI de al menos 0.9) se **cumple** en el acumulado al corte: 1.09 ≥ 0.9.
+| Métrica / Indicador | Acumulado al 03/12/2026 | Acumulado al 26/11/2026 |
+|---|---|---|
+| Valor planificado (PV) | S/ 13,000.00 (100 % del BAC; véase la nota) | Pendiente (no se informó el valor planificado al 26/11) |
+| Valor ganado (EV) | S/ 11,960.00 (92 % × S/ 13,000.00) | S/ 9,750.00 (75 % × S/ 13,000.00; dato del equipo) |
+| Costo real (AC) | S/ 10,880.00 | Pendiente (no se informó el costo acumulado al 26/11) |
+| Variación del cronograma (SV = EV − PV) | − S/ 1,040.00 (11,960 − 13,000) | Pendiente (falta el PV al 26/11) |
+| Variación del costo (CV = EV − AC) | + S/ 1,080.00 (11,960 − 10,880) | Pendiente (falta el AC al 26/11) |
+| Índice de desempeño del cronograma (SPI = EV / PV) | 0.92 (11,960 / 13,000) | Pendiente (falta el PV al 26/11) |
+| Índice de desempeño del costo (CPI = EV / AC) | 1.10 (11,960 / 10,880 ≈ 1.0993) | Pendiente (falta el AC al 26/11) |
+
+El objetivo del Acta (CPI de al menos 0.9) se **cumple** en el acumulado al 03/12: 1.10 ≥ 0.9.
 
 ## 2. Costo real por categoría y diferencia frente al presupuesto
 
 | Categoría | Presupuesto | Costo real (AC) | Diferencia (presupuesto − AC) |
 |---|---:|---:|---:|
-| Recursos humanos | S/ 10,000.00 | S/ 10,000.00 | S/ 0.00 |
-| Hardware y software | S/ 1,000.00 | S/ 500.00 (dominio S/ 200 + herramienta de IA Cursor S/ 300) | S/ 500.00 |
+| Recursos humanos | S/ 10,000.00 | S/ 10,000.00 (asignado / devengado, no desembolsado) | S/ 0.00 |
+| Hardware y software | S/ 1,000.00 | S/ 440.00 (dominio S/ 200 + herramienta de IA Cursor S/ 240) | S/ 560.00 |
 | Servicios en la nube (servicios externos) | S/ 500.00 | ≈ S/ 440.00 (Railway ≈ S/ 200 + Vercel S/ 240) | ≈ S/ 60.00 |
 | Reserva de contingencia | S/ 1,500.00 | S/ 0.00 (no se usó) | S/ 1,500.00 |
-| **Total (BAC)** | **S/ 13,000.00** | **S/ 10,940.00** | **S/ 2,060.00** |
-| Subtotal sin reserva | S/ 11,500.00 | S/ 10,940.00 | S/ 560.00 |
+| **Total (BAC)** | **S/ 13,000.00** | **S/ 10,880.00** | **S/ 2,120.00** |
+| Subtotal sin reserva | S/ 11,500.00 | S/ 10,880.00 | S/ 620.00 |
 
-Los recursos humanos se consideran pagados por completo a los cinco integrantes porque el proyecto está por finalizar. En Railway y en el total de nube se usa «≈» porque la cifra de Railway es aproximada. Fuente de estos montos: información del equipo (sin comprobantes en el repositorio).
+El costo de recursos humanos (S/ 10,000) es un **costo asignado (devengado), no desembolsado a la fecha de corte**. Es la compensación académica asignada al PFA; los pagos a los desarrolladores no se han hecho. El valor ganado mide costo asignado, no flujo de caja. En Railway y en el total de nube se usa «≈» porque la cifra de Railway es aproximada. Fuente de estos montos: información del equipo (sin comprobantes en el repositorio).
 
 ## 3. Porcentajes de Avance Acumulado (Respecto al BAC)
 
-- **Porcentaje planificado (PV / BAC):** 100 % (S/ 13,000.00 / S/ 13,000.00), según el cronograma del equipo (véase la nota sobre el PV).
-- **Porcentaje ganado (EV / BAC):** 92 % (S/ 11,960.00 / S/ 13,000.00), según el avance informado por el equipo.
-- **Porcentaje gastado (AC / BAC):** 84.15 % (S/ 10,940.00 / S/ 13,000.00).
+- **Porcentaje planificado (PV / BAC):** 100 % al 03/12 (S/ 13,000.00 / S/ 13,000.00), según el cronograma del equipo (véase la nota sobre el PV). Al 26/11: Pendiente (falta el PV).
+- **Porcentaje ganado (EV / BAC):** 92 % al 03/12 (S/ 11,960.00 / S/ 13,000.00). Al 26/11: 75 % (S/ 9,750.00 / S/ 13,000.00), según el avance informado por el equipo.
+- **Porcentaje gastado (AC / BAC):** 83.69 % al 03/12 (S/ 10,880.00 / S/ 13,000.00). Al 26/11: Pendiente (falta el AC).
 
 ## 4. Análisis de Desviaciones
 
-- **Causa raíz de la variación del cronograma:** La variación **en días** está documentada en el [reporte de variación](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) (Sprint 1 +15 días, Sprint 2 +2 días, producción +8 días respecto del Hito 3; fecha objetivo de cierre adelantada 9 días, de 13/12 a 04/12). En soles, SV = 11,960 − 13,000 = **− S/ 1,040.00** y SPI = 11,960 / 13,000 = **0.92**: el valor ganado al corte (92 %) queda por debajo del valor planificado (100 % del BAC). El desfase se explica porque el avance informado por el equipo es del 92 %, mientras que, según el cronograma, a esta fecha ya debería estar hecho todo lo planificado. Causas históricas ya registradas: carga académica y arranque tardío del Sprint 1, y puesta en producción el 20/11. El adelanto de la fecha de cierre corresponde a lo registrado en Jira para el Sprint 6.
-- **Impacto en el cronograma:** La fecha objetivo de cierre vigente es el **04/12/2026**. El software previsto para los sprints 5 y 6 ya está en producción. Lo que queda abierto en producto (tráfico en vivo real y correo al conductor) se declara como alcance parcial, **Pendiente de credencial**, y no reduce el PV. El SPI de 0.92 indica que el valor ganado está por debajo de lo planificado al corte.
-- **Causa raíz de la variación del costo:** En el acumulado, el valor ganado (S/ 11,960.00) supera al costo real (S/ 10,940.00), con una variación de costo favorable de **+ S/ 1,020.00**. Frente al presupuesto, los recursos humanos coinciden con lo planificado (S/ 10,000); hardware y software gastó S/ 500 menos (solo dominio e herramienta de IA); la nube gastó ≈ S/ 60 menos (Railway es cifra aproximada); la reserva de S/ 1,500 no se utilizó. Frente al BAC hay una diferencia de S/ 2,060; frente al subtotal sin reserva, de S/ 560.
-- **Impacto en el presupuesto:** El techo autorizado se mantiene en S/ 13,000. El costo real acumulado (S/ 10,940.00) está por debajo de ese techo. El objetivo del Acta de un CPI de al menos 0.9 se cumple (CPI = 1.09).
+- **Causa raíz de la variación del cronograma:** La variación **en días** está documentada en el [reporte de variación](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) (Sprint 1 +15 días, Sprint 2 +2 días, producción +8 días respecto del Hito 3; fecha objetivo de cierre adelantada 9 días, de 13/12 a 04/12). En soles, al 03/12, SV = 11,960 − 13,000 = **− S/ 1,040.00** y SPI = 11,960 / 13,000 = **0.92**: el valor ganado al corte (92 %) queda por debajo del valor planificado (100 % del BAC). El desfase se explica porque el avance informado por el equipo es del 92 %, mientras que, según el cronograma, a esta fecha ya debería estar hecho todo lo planificado. Al 26/11 el EV era S/ 9,750 (75 %); SV y SPI de esa fecha quedan Pendiente porque no se informó el PV. Causas históricas ya registradas: carga académica y arranque tardío del Sprint 1, y puesta en producción el 20/11. El adelanto de la fecha de cierre corresponde a lo registrado en Jira para el Sprint 6.
+- **Impacto en el cronograma:** La fecha objetivo de cierre vigente es el **04/12/2026**. El software previsto para los sprints 5 y 6 ya está en producción. Lo que queda abierto en producto (tráfico en vivo real y correo al conductor) se declara como alcance parcial, **Pendiente de credencial**, y no reduce el PV. El SPI de 0.92 al 03/12 indica que el valor ganado está por debajo de lo planificado al corte.
+- **Causa raíz de la variación del costo:** En el acumulado al 03/12, el valor ganado (S/ 11,960.00) supera al costo asignado (S/ 10,880.00), con una variación de costo favorable de **+ S/ 1,080.00**. Frente al presupuesto, los recursos humanos coinciden con lo planificado en monto (S/ 10,000), aunque ese monto es asignado y no desembolsado; hardware y software gastó S/ 560 menos (dominio e herramienta de IA); la nube gastó ≈ S/ 60 menos (Railway es cifra aproximada); la reserva de S/ 1,500 no se utilizó. Frente al BAC hay una diferencia de S/ 2,120; frente al subtotal sin reserva, de S/ 620. Al 26/11, CV y CPI quedan Pendiente porque no se informó el AC.
+- **Impacto en el presupuesto:** El techo autorizado se mantiene en S/ 13,000. El costo asignado acumulado al 03/12 (S/ 10,880.00) está por debajo de ese techo. El objetivo del Acta de un CPI de al menos 0.9 se cumple (CPI = 1.10). Esta lectura es de costo asignado, no de caja: los S/ 10,000 de recursos humanos aún no se han desembolsado.
 
 ## 5. Estimaciones a la Conclusión (EAC)
 
-BAC = S/ 13,000.00. CPI acumulado = 11,960 / 10,940 ≈ 1.0932 (1.09 si se redondea a dos decimales).
+BAC = S/ 13,000.00. CPI acumulado al 03/12 = 11,960 / 10,880 ≈ 1.0993 (1.10 si se redondea a dos decimales).
 
-- **Fórmula 1 (EAC = BAC / CPI):** S/ 11,891. Cálculo: 13,000 / 1.0932, o de forma exacta 13,000 × 10,940 / 11,960 = S/ 11,891.30, redondeado al sol. Hipótesis: el desempeño de costo actual se mantiene hasta el cierre.
-- **Fórmula 2 (EAC = BAC / (CPI × SPI)):** S/ 12,925. Cálculo exacto: 13,000 / (1.0932 × 0.92) = 13,000² × 10,940 / 11,960² = S/ 12,925.33, redondeado al sol. Hipótesis: el desempeño conjunto de costo y cronograma se mantiene.
-- **Fórmula 3 (EAC = AC + [(BAC − EV) / (CPI × SPI)]):** S/ 11,974. Cálculo: 10,940 + (13,000 − 11,960) / (1.0932 × 0.92) = S/ 11,974.03, redondeado al sol. Hipótesis: el costo ya incurrido se conserva y el trabajo restante se ejecuta con el desempeño conjunto actual.
-- **EAC informado:** la **fórmula 1 (EAC = BAC / CPI), S/ 11,891**, bajo la hipótesis de que el desempeño de costo actual se mantiene hasta el cierre. Las fórmulas 2 y 3 se calculan para dejar constancia (S/ 12,925 y S/ 11,974) y no se promedian.
+- **Fórmula 1 (EAC = BAC / CPI):** S/ 11,826. Cálculo: 13,000 / 1.0993, o de forma exacta 13,000 × 10,880 / 11,960 = S/ 11,826.09, redondeado al sol. Hipótesis: el desempeño de costo actual se mantiene hasta el cierre.
+- **Fórmula 2 (EAC = BAC / (CPI × SPI)):** S/ 12,854. Cálculo exacto: 13,000² × 10,880 / 11,960² = S/ 12,854.44, redondeado al sol. Hipótesis: el desempeño conjunto de costo y cronograma se mantiene.
+- **Fórmula 3 (EAC = AC + [(BAC − EV) / (CPI × SPI)]):** S/ 11,908. Cálculo: 10,880 + (13,000 − 11,960) / (1.0993 × 0.92) = S/ 11,908.36, redondeado al sol. Hipótesis: el costo ya incurrido se conserva y el trabajo restante se ejecuta con el desempeño conjunto actual.
+- **EAC informado:** la **fórmula 1 (EAC = BAC / CPI), S/ 11,826**, bajo la hipótesis de que el desempeño de costo actual se mantiene hasta el cierre. Las fórmulas 2 y 3 se calculan para dejar constancia (S/ 12,854 y S/ 11,908) y no se promedian.
 
-**Comprobación aritmética de lo informado:** PV = 13,000 (100 % del BAC); EV = 0.92 × 13,000 = 11,960; AC = 10,000 + 500 + 440 + 0 = 10,940; SV = 11,960 − 13,000 = −1,040; SPI = 11,960 / 13,000 = 0.92; CV = 11,960 − 10,940 = 1,020; CPI = 11,960 / 10,940 ≈ 1.0932; PV / BAC = 100 %; EV / BAC = 92 %; AC / BAC = 84.15 %; diferencia frente al BAC = 13,000 − 10,940 = 2,060; frente al subtotal = 11,500 − 10,940 = 560; EAC fórmula 1 = 13,000 × 10,940 / 11,960 ≈ 11,891; EAC fórmula 2 ≈ 12,925; EAC fórmula 3 ≈ 11,974.
+**Comprobación aritmética de lo informado:** PV al 03/12 = 13,000 (100 % del BAC); EV al 03/12 = 0.92 × 13,000 = 11,960; EV al 26/11 = 0.75 × 13,000 = 9,750; AC al 03/12 = 10,000 + 440 + 440 + 0 = 10,880; SV = 11,960 − 13,000 = −1,040; SPI = 11,960 / 13,000 = 0.92; CV = 11,960 − 10,880 = 1,080; CPI = 11,960 / 10,880 ≈ 1.0993; PV / BAC = 100 %; EV / BAC al 03/12 = 92 % y al 26/11 = 75 %; AC / BAC = 10,880 / 13,000 = 83.69 %; diferencia frente al BAC = 13,000 − 10,880 = 2,120; frente al subtotal = 11,500 − 10,880 = 620; EAC fórmula 1 = 13,000 × 10,880 / 11,960 ≈ 11,826; EAC fórmula 2 ≈ 12,854; EAC fórmula 3 ≈ 11,908.

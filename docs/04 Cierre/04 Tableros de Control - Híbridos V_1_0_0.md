@@ -9,7 +9,7 @@
 
 # 04. Tableros de Control Híbridos (Hybrid Dashboards)
 
-- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Frecuencia de actualización:** quincenal según el Acta (CPI); este tablero refleja el corte del 03/12/2026 (America/Lima)  |  **Versión:** 1.0.3
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Frecuencia de actualización:** quincenal según el Acta (CPI); este tablero refleja el corte del 03/12/2026 (America/Lima)  |  **Versión:** 1.0.4
 
 ## 1. Justificación de Métricas (Principio Less is More)
 
@@ -25,7 +25,7 @@ Umbral de lectura: 🟢 entregable cumplido con evidencia en el repositorio o en
 | Línea base de alcance (Acta, requisitos, backlog 156 SP) | Predictivo + adaptativo | 🟢 Verde | Acta V_1_0_7, transformación a ágil V_1_0_10 y cronograma V_1_0_6. El software previsto para los sprints 1 a 6 está en producción, con adiciones posteriores (rol de cliente, catastro, edición de pedidos, restricción diésel con zona SIMULADA, avisos en la aplicación, consulta de auditoría, uso mínimo sin conexión) ya desplegadas. |
 | Hitos 1–3 | Predictivo | 🟡 Ámbar | Hitos 1 y 2 ocurrieron con desfase de trabajo en el Sprint 1 (+15 d) y en el Sprint 2 (+2 d). Hito 3 (12/11): desarrollo adelantado (18/10), producción el 20/11 (+8 d). |
 | Cierre / entrega (fecha objetivo 04/12/2026) | Predictivo | 🟡 Ámbar | Fecha no vencida (un día después de este corte). La línea base documental situaba el Hito 4 el 13/12/2026. El software está listo. El tráfico en vivo y el correo al conductor siguen **Pendiente de credencial**. |
-| Presupuesto y desempeño de costo (BAC S/ 13,000, CPI ≥ 0.9) | Predictivo | 🟢 Verde | PV = S/ 13,000.00 (100 % del BAC, según el cronograma del equipo: a la fecha de corte todo lo planificado debería estar hecho; el tráfico en vivo y el correo al conductor, Pendiente de credencial, no reducen el PV). EV = S/ 11,960.00 (avance 92 %). AC = S/ 10,940.00 (84.15 % del BAC). SV = − S/ 1,040.00. SPI = 0.92. CV = + S/ 1,020.00. CPI = 1.09 (mayor que 0.9; el objetivo del Acta se cumple). EAC (BAC / CPI) = S/ 11,891. Reserva usada: S/ 0.00 de S/ 1,500. Fuente del AC y del avance: información del equipo (sin comprobantes en el repositorio). |
+| Presupuesto y desempeño de costo (BAC S/ 13,000, CPI ≥ 0.9) | Predictivo | 🟢 Verde | PV = S/ 13,000.00 (100 % del BAC, según el cronograma del equipo: a la fecha de corte todo lo planificado debería estar hecho; el tráfico en vivo y el correo al conductor, Pendiente de credencial, no reducen el PV). EV al 03/12 = S/ 11,960.00 (avance 92 %); al 26/11 = S/ 9,750.00 (75 %). AC al 03/12 = S/ 10,880.00 (83.69 % del BAC; el AC al 26/11 no se informó). SV = − S/ 1,040.00. SPI = 0.92. CV = + S/ 1,080.00. CPI = 1.10 (1.0993; mayor que 0.9; el objetivo del Acta se cumple). EAC (BAC / CPI) = S/ 11,826. Reserva usada: S/ 0.00 de S/ 1,500. Los S/ 10,000 de recursos humanos son un costo asignado (devengado), no desembolsado a la fecha de corte; el valor ganado mide costo asignado, no flujo de caja. Fuente del AC y del avance: información del equipo (sin comprobantes en el repositorio). |
 | Producto en producción | Adaptativo | 🟢 Verde | Sitio y servicio públicos desde el 20/11/2026. Catastro oficial de cuatro distritos cargado el 02/12/2026 a las 18:50 (America/Lima). |
 | Calidad de pruebas automáticas y Lighthouse | Adaptativo | 🟢 Verde | Las correcciones de finales de noviembre y del 02/12 y 03/12 quedaron verificadas al incorporarse. Umbral CLS del flujo: 0.02 (no se modifica en este cierre). |
 | Usabilidad (SUS) | Adaptativo | 🟡 Ámbar | Media oficial 68.33 (umbral 68) el 20/11, nueve estudiantes, con salvedades del acta. No hay una pasada con roles de operación. |
@@ -44,10 +44,10 @@ xychart-beta
     y-axis "Soles (PEN)" 0 --> 13000
     line "BAC y PV al corte" [13000, 13000, 13000, 13000, 13000]
     line "EV al corte" [11960, 11960, 11960, 11960, 11960]
-    line "AC al corte" [10940, 10940, 10940, 10940, 10940]
+    line "AC al corte" [10880, 10880, 10880, 10880, 10880]
 ```
 
-**Interpretación:** La línea superior es el BAC de S/ 13,000, que al corte coincide con el PV (100 % del BAC, según el cronograma del equipo). Las líneas de EV (S/ 11,960) y de AC (S/ 10,940) son el valor al 03/12; no representan una trayectoria mes a mes, porque no hay un libro histórico por hito. Las fechas del eje son las de los hitos 1–3, este corte y la fecha objetivo de cierre vigente (04/12/2026).
+**Interpretación:** La línea superior es el BAC de S/ 13,000, que al corte coincide con el PV (100 % del BAC, según el cronograma del equipo). Las líneas de EV (S/ 11,960) y de AC (S/ 10,880) son el valor al 03/12; no representan una trayectoria mes a mes, porque no hay un libro histórico por hito. Las fechas del eje son las de los hitos 1–3, este corte y la fecha objetivo de cierre vigente (04/12/2026).
 
 ### 3.2 Presupuesto y costo real por categoría
 
@@ -57,10 +57,10 @@ xychart-beta
     x-axis ["RR.HH.", "Hardware/Software", "Nube", "Reserva"]
     y-axis "Soles (PEN)" 0 --> 10000
     bar "Presupuesto" [10000, 1000, 500, 1500]
-    bar "Costo real" [10000, 500, 440, 0]
+    bar "Costo asignado" [10000, 440, 440, 0]
 ```
 
-**Interpretación:** Los recursos humanos se ejecutaron según lo presupuestado (S/ 10,000). Hardware y software gastó S/ 500 de S/ 1,000 (dominio e herramienta de IA). La nube se informa en ≈ S/ 440 de S/ 500 (Railway es aproximado; en la barra se usa 440). La reserva no se usó. El total ejecutado es S/ 10,940, un 84.15 % del BAC, con una diferencia de S/ 2,060 frente al techo y de S/ 560 frente al subtotal sin reserva. Fuente: información del equipo (sin comprobantes en el repositorio).
+**Interpretación:** Los recursos humanos se registran por S/ 10,000 como costo asignado (devengado), no desembolsado. Hardware y software gastó S/ 440 de S/ 1,000 (dominio S/ 200 e herramienta de IA Cursor S/ 240). La nube se informa en ≈ S/ 440 de S/ 500 (Railway es aproximado; en la barra se usa 440). La reserva no se usó. El total asignado es S/ 10,880, un 83.69 % del BAC, con una diferencia de S/ 2,120 frente al techo y de S/ 620 frente al subtotal sin reserva. El costo de recursos humanos (S/ 10,000) es un **costo asignado (devengado), no desembolsado a la fecha de corte**. Es la compensación académica asignada al PFA; los pagos a los desarrolladores no se han hecho. El valor ganado mide costo asignado, no flujo de caja. Fuente: información del equipo (sin comprobantes en el repositorio).
 
 ### 3.3 Flujo acumulado de entregas
 
@@ -88,7 +88,7 @@ timeline
 
 **Imagen:** no se genera un gráfico de burbujas; el punto se describe con los dos índices ya calculados.
 
-**Interpretación:** El punto al corte es SPI = 0.92 y CPI = 1.09. El desempeño de costo cumple el umbral del Acta (al menos 0.9) y queda por encima de 1 (se ha gastado menos que el valor ganado). El desempeño de cronograma queda por debajo de 1: el valor ganado (92 %) es inferior al valor planificado (100 % del BAC).
+**Interpretación:** El punto al corte del 03/12 es SPI = 0.92 y CPI = 1.10. El desempeño de costo cumple el umbral del Acta (al menos 0.9) y queda por encima de 1 (el costo asignado es menor que el valor ganado). El desempeño de cronograma queda por debajo de 1: el valor ganado (92 %) es inferior al valor planificado (100 % del BAC). Esta lectura es de costo asignado, no de caja.
 
 ### 3.5 Medidores de estado (conteo del semáforo y presupuesto consumido)
 
@@ -107,9 +107,9 @@ xychart-beta
     title "Presupuesto consumido al 03/12/2026 (AC frente a lo no usado del BAC)"
     x-axis ["Consumido (AC)", "No usado"]
     y-axis "Soles (PEN)" 0 --> 13000
-    bar [10940, 2060]
+    bar [10880, 2120]
 ```
 
-**Interpretación:** Hay cuatro componentes en verde (línea de alcance, presupuesto y CPI, producción, pruebas), cuatro en ámbar (hitos 1–3, cierre 04/12 aún no vencido, SUS, requisitos parciales de tráfico, correo y disponibilidad) y ninguno en rojo. El medidor de presupuesto muestra S/ 10,940 consumidos y S/ 2,060 no usados respecto del BAC (84.15 % gastado). El CPI es 1.09 y el SPI es 0.92. El PV al corte es S/ 13,000 (100 % del BAC).
+**Interpretación:** Hay cuatro componentes en verde (línea de alcance, presupuesto y CPI, producción, pruebas), cuatro en ámbar (hitos 1–3, cierre 04/12 aún no vencido, SUS, requisitos parciales de tráfico, correo y disponibilidad) y ninguno en rojo. El medidor de presupuesto muestra S/ 10,880 asignados y S/ 2,120 no usados respecto del BAC (83.69 % del presupuesto). El CPI es 1.10 y el SPI es 0.92. El PV al corte es S/ 13,000 (100 % del BAC).
 
 **Fuentes:** presupuesto V_1_0_2, Acta V_1_0_7, cronograma V_1_0_6, acta SUS, carga del catastro del 02/12/2026, información del equipo sobre costos y avance (sin comprobantes en el repositorio), cronograma del equipo para el PV al 100 % del BAC al corte, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
