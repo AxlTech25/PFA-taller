@@ -31,6 +31,12 @@ Umbral de lectura: 🟢 entregable cumplido con evidencia en el repositorio o en
 | Usabilidad (SUS) | Adaptativo | 🟡 Ámbar | Media oficial 68.33 (umbral 68) el 20/11, nueve estudiantes, con salvedades del acta. No hay una pasada con roles de operación. |
 | Alcance parcial (tráfico en vivo real, correo al conductor, disponibilidad 99,5 %) | Predictivo (requisitos de producto) | 🟡 Ámbar | Tráfico en vivo real y correo al conductor: **Pendiente de credencial**, alcance parcial (la interfaz y la bandeja de avisos sí están; no se inventan datos de tráfico ni se envía correo sin credencial). Disponibilidad 99,5 %: no medida. Los pendientes de producto del corte 02/12 ya resueltos (diésel en Centro Histórico con zona SIMULADA, avisos, consulta de auditoría, uso mínimo sin conexión) se detallan en el [reporte final](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_5.md). |
 
+**Pendientes de credencial en Jira:** el tráfico en vivo real y el correo al conductor figuran como tickets ECO-42 y ECO-43 en el backlog, en «Tareas por hacer», sin sprint ni estimación. El ECO Sprint 7 está vacío.
+
+![Backlog del tablero ECO en Jira con ECO-42 y ECO-43 y el ECO Sprint 7 vacío](./imagenes/jira-backlog-eco42-eco43.png)
+
+*Fuente: Backlog del tablero ECO en Jira, 03/12/2026.*
+
 ## 3. Gráficos de Desempeño Predictivo y Ágil
 
 ### 3.1 Tendencias de Variación y Valor Ganado (Líneas)
@@ -114,6 +120,8 @@ xychart-beta
 
 ### 3.6 Story points por sprint en Jira
 
+![Informe de velocidad de Jira, ECO Sprint 1 a ECO Sprint 6](./imagenes/jira-informe-velocidad-sprints-1-a-6.png)
+
 *Fuente: Informe de velocidad de Jira (sprints 1 a 6) y lectura del proyecto ECO, 03/12/2026, solo lectura.*
 
 | Sprint | Confirmado (SP) | Completado (SP) |
@@ -137,4 +145,4 @@ xychart-beta
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.5 | 03/12/2026 | Equipo EcoLogística Lima | Se incorporan los valores **estimados** del acumulado al 26/11/2026 (PV, AC, SV, CV, SPI y CPI) y se conserva el EV de esa fecha como dato del equipo. |
-| 1.0.6 | 03/12/2026 | Equipo EcoLogística Lima | Se actualiza la mención del flujo de Jira, se añade la tabla de story points por sprint (3.6) y la nota 92 % (valor ganado) frente a 97 % (story points), y se registran ECO-42 y ECO-43 en el semáforo. |
+| 1.0.6 | 03/12/2026 | Equipo EcoLogística Lima | Se actualiza la mención del flujo de Jira, se añade la tabla de story points por sprint (3.6) con la captura del informe de velocidad y la nota 92 % (valor ganado) frente a 97 % (story points), y se registran ECO-42 y ECO-43 en el semáforo con la captura del backlog. |

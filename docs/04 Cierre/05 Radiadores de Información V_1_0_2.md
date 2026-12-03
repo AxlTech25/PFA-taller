@@ -12,7 +12,7 @@
 - **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Marco ágil utilizado:** Scrum híbrido (sprints de 2 semanas, backlog y tablero en Jira Software, key ECO, fecha objetivo de cierre **04/12/2026** registrada en Jira para el Sprint 6; la línea base documental del Acta situaba el Hito 4 el 13/12/2026) combinado con hitos predictivos del Acta  |  **Versión:** 1.0.2
 - **Fecha de corte:** 03/12/2026 (America/Lima)
 
-> Este documento reúne los radiadores de información del proyecto. Con lectura de Jira del 03/12/2026 (solo lectura) se incorporan la gráfica de trabajo pendiente (burndown) del Sprint 6, el resumen de la gráfica de trabajo hecho (burnup) del Sprint 6, el informe de velocidad de los seis sprints y el estado del backlog. El tablero Kanban final del Sprint 6 no se capturó (**Pendiente**), y el Mood Chart sigue sin datos porque no hubo un pulso de ánimo del equipo. No se asignan estados de ánimo por integrante.
+> Este documento reúne los radiadores de información del proyecto. Con lectura de Jira del 03/12/2026 (solo lectura) se incorporan la gráfica de trabajo pendiente (burndown) del Sprint 6, la gráfica de trabajo hecho (burnup) del Sprint 6, el informe de velocidad de los seis sprints y el estado del backlog. El tablero Kanban final del Sprint 6 no se capturó (**Pendiente**), y el Mood Chart sigue sin datos porque no hubo un pulso de ánimo del equipo. No se asignan estados de ánimo por integrante.
 
 ## 1. Burndown Chart (Trabajo restante)
 
@@ -38,7 +38,9 @@ xychart-beta
 
 ### 1.1 Velocidad real por sprint (Informe de velocidad de Jira)
 
-*Fuente: Informe de velocidad de Jira, sprints 1 a 6, 03/12/2026. «Confirmado» son los SP con que Jira registró el sprint al iniciar; «Completado» son los SP terminados al cerrarlo.*
+![Informe de velocidad de Jira, ECO Sprint 1 a ECO Sprint 6](./imagenes/jira-informe-velocidad-sprints-1-a-6.png)
+
+*Fuente: Informe de velocidad de Jira, sprints 1 a 6, 03/12/2026. «Confirmado» es el trabajo del sprint al comenzar; «Completado» es el trabajo realizado durante el sprint. La línea negra marca el promedio de 26.5 SP.*
 
 | Sprint | Confirmado (SP) | Completado (SP) | Compromiso del plan (SP) |
 |---|---|---|---|
@@ -86,7 +88,9 @@ Esta lectura es de Jira: es una velocidad **administrativa** (cuándo se cerraro
 
 ## 2. Burnup Chart (Trabajo completado y cambios de alcance)
 
-*Fuente: Gráfica de trabajo hecho (burnup) de Jira, ECO Sprint 6, 03/12/2026.*
+![Gráfica de trabajo hecho (burnup) del ECO Sprint 6 en Jira](./imagenes/jira-eco-sprint6-grafica-trabajo-hecho-burnup.png)
+
+*Fuente: Gráfica de trabajo hecho (burnup) de Jira, ECO Sprint 6, 03/12/2026. La línea roja es el alcance del trabajo, la verde es el trabajo terminado y la gris es la línea guía.*
 
 | Elemento de la gráfica | Lectura |
 |---|---|
@@ -94,8 +98,8 @@ Esta lectura es de Jira: es una velocidad **administrativa** (cuándo se cerraro
 | Composición del alcance | 26 SP propios del Sprint 6 + 16 SP arrastrados del Sprint 5, que ya estaban hechos. |
 | Trabajo terminado al inicio | 16 SP (los arrastrados del Sprint 5). |
 | Trabajo terminado al final | 42 SP, igual al alcance. |
-| Forma de la curva | Pocos escalones, concentrados el 3/12. |
-| Línea guía | De 0 a 42 SP. |
+| Forma de la curva | El trabajo terminado se mantiene en 16 SP hasta la tarde del 2/12, sube en dos escalones pequeños y el 3/12 sube en pocos escalones más hasta 42 SP. |
+| Línea guía | Parte de 0 SP el 29/11 y llega a 42 SP al final del sprint. |
 
 **Análisis de crecimiento de alcance vs. trabajo aceptado:** el alcance del Sprint 6 sube una sola vez, al inicio, porque se suman 16 SP que venían del Sprint 5 y que ya estaban terminados. No hubo crecimiento de alcance durante el resto del sprint. Al final, el trabajo terminado (42 SP) iguala al alcance (42 SP). Igual que en el burndown, los escalones muestran cuándo se cerraron los ítems en Jira, no el avance real de cada día.
 
@@ -108,6 +112,8 @@ Captura real del tablero Jira (columnas To Do, In Progress, In Review / QA, Done
 ![Task Board](../02%20Planificaci%C3%B3n/evidencias/evidencia-04-tablero.png)
 
 ### 3.1 Backlog del tablero ECO al 03/12/2026
+
+![Backlog del tablero ECO en Jira con ECO-42 y ECO-43 y el ECO Sprint 7 vacío](./imagenes/jira-backlog-eco42-eco43.png)
 
 *Fuente: Backlog del tablero ECO en Jira, 03/12/2026. Es la vista de backlog, no el tablero Kanban del Sprint 6.*
 
@@ -172,4 +178,4 @@ El Sprint 5 no tiene retrospectiva en su carpeta (solo mediciones de rendimiento
 
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
-| 1.0.2 | 03/12/2026 | Equipo EcoLogística Lima | Se incorporan la gráfica de trabajo pendiente (burndown) del Sprint 6, el resumen de la gráfica de trabajo hecho (burnup), el informe de velocidad de los sprints 1 a 6 y el estado del backlog (ECO-42 y ECO-43). Se explica la diferencia entre el 92 % de valor ganado y el 97 % en story points, y entre 156 y 164 SP. |
+| 1.0.2 | 03/12/2026 | Equipo EcoLogística Lima | Se incorporan las capturas de Jira con su análisis: gráfica de trabajo pendiente (burndown) y gráfica de trabajo hecho (burnup) del Sprint 6, informe de velocidad de los sprints 1 a 6 y backlog con ECO-42 y ECO-43. Se explica la diferencia entre el 92 % de valor ganado y el 97 % en story points, y entre 156 y 164 SP. |
