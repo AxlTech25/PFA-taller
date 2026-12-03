@@ -31,6 +31,7 @@ from app.optimizacion.heuristica import _origen, _parametro, pedidos_del_dia
 from app.optimizacion.reoptimizacion import presupuesto, reoptimizar
 from app.optimizacion.zonas import RESERVA, cargar_poligonos, linea_de_puntos
 from app.services.auditoria import registrar
+from app.services.notificaciones import avisar_conductor
 from app.services.preferencias import horarios_por_pedido
 from app.services.rutas import salida_ruta
 from app.services.sanitizacion import exigir_textos_seguros
@@ -101,6 +102,7 @@ def _recurso(db: Session, ruta: Ruta, asignacion: AsignacionRuta) -> Recurso:
         origen_lon=lon,
         inicio=datetime.combine(ruta.fecha, conductor.disponibilidad_inicio, tzinfo=UTC),
         fin=datetime.combine(ruta.fecha, conductor.disponibilidad_fin, tzinfo=UTC),
+        tipo_combustible=getattr(vehiculo, "tipo_combustible", "DIESEL") or "DIESEL",
     )
 
 
@@ -367,6 +369,17 @@ def reoptimizar_ruta(
             "presupuesto_s": tope,
             "cortado": resultado.cortado,
         },
+    )
+    avisar_conductor(
+        db,
+        id_conductor=asignacion.id_conductor,
+        tipo="RUTA_REOPTIMIZADA",
+        titulo="Ruta re-optimizada",
+        cuerpo=(
+            f"Su ruta del {ruta.fecha.isoformat()} fue re-optimizada. "
+            "Revise la nueva secuencia en Modo conductor; la anterior puede haber cambiado."
+        ),
+        id_ruta=ruta.id_ruta,
     )
     db.commit()
     db.refresh(ruta)

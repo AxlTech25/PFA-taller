@@ -8,12 +8,37 @@ import { fechaHoy } from "../fechas";
 import { comoPagina, rutaPagina } from "../listado";
 import { etiquetaCongestion } from "../mapa";
 import { Paginador } from "../Paginador";
-import { etiqueta, puedeGenerarRutas, puedeReoptimizarRutas } from "../permissions";
+import { etiqueta, puedeConfigurarCentroHistorico, puedeGenerarRutas, puedeReoptimizarRutas } from "../permissions";
 import { ADVERTENCIA_CATASTRO, comoListadoCatastro, type DistritoCatastro } from "../catastro";
-import type { ComparacionRuta, JobOptimizacion, Ruta, ZonaRestriccion } from "../types";
+import type { ComparacionRuta, EstadoRestricciones, JobOptimizacion, Ruta, ZonaRestriccion } from "../types";
 import { ADVERTENCIA_ZONAS, comoZonas } from "../zonas";
 import { MapaRutas } from "./MapaRutas";
 import { ESTADOS_REOPTIMIZABLES, ReoptimizarRuta } from "./ReoptimizarRuta";
+
+
+const ESTADO_RESTRICCIONES_VACIO: EstadoRestricciones = {
+  centro_historico: {
+    configurada: false,
+    oficial: false,
+    nombre: null,
+    aviso:
+      "No hay una zona Centro Histórico configurada. La restricción de vehículos diésel queda inactiva hasta registrar un polígono configurable (no es un límite oficial).",
+  },
+  trafico: {
+    proveedor: "ninguno",
+    estado: "DESACTIVADO",
+    fallback: "factor_congestion y semáforo de hora punta",
+    aviso:
+      "Tráfico en vivo desactivado. Se usa el factor de congestión configurado y el semáforo de hora punta como respaldo.",
+  },
+};
+
+function comoEstadoRestricciones(data: unknown): EstadoRestricciones | null {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  const cuerpo = data as EstadoRestricciones;
+  if (!cuerpo.centro_historico || !cuerpo.trafico) return null;
+  return cuerpo;
+}
 
 function nombreRuta(ruta: Ruta): string {
   return `${ruta.placa ?? "Vehículo"} · ${ruta.conductor ?? "Conductor"}`;
@@ -36,6 +61,7 @@ function fueraDePreferencia(comparacion: ComparacionRuta): string {
 export function RutasPage() {
   const { llamar, sesion } = useAuth();
   const generar = sesion ? puedeGenerarRutas(sesion.rol) : false;
+  const configurarCentro = sesion ? puedeConfigurarCentroHistorico(sesion.rol) : false;
   const reoptimizar = sesion ? puedeReoptimizarRutas(sesion.rol) : false;
   const [fecha, setFecha] = useState(fechaHoy);
   const [pagina, setPagina] = useState(1);
@@ -53,6 +79,9 @@ export function RutasPage() {
   const [catastroPendiente, setCatastroPendiente] = useState(true);
   const [advertenciaCatastro, setAdvertenciaCatastro] = useState(ADVERTENCIA_CATASTRO);
   const [mostrarCatastro, setMostrarCatastro] = useState(false);
+  const [restricciones, setRestricciones] = useState<EstadoRestricciones>(ESTADO_RESTRICCIONES_VACIO);
+  const [geoCentro, setGeoCentro] = useState("");
+  const [nombreCentro, setNombreCentro] = useState("");
 
   async function cargar(dia: string, numero = pagina, forzar = false) {
     // Al forzar también se salta la caché HTTP privada de 30 s: tras confirmar o re-optimizar
@@ -82,6 +111,16 @@ export function RutasPage() {
     }
   }
 
+  async function cargarRestricciones(forzar = false) {
+    try {
+      const data = await consultar(llamar, "/rutas/estado-restricciones", forzar);
+      const estado = comoEstadoRestricciones(data);
+      if (estado) setRestricciones(estado);
+    } catch {
+      // Se conserva el aviso por defecto; no se inventan datos de tráfico.
+    }
+  }
+
   async function cargarCatastro(forzar = false) {
     try {
       const data = await consultar(llamar, "/rutas/catastro-inei", forzar);
@@ -106,6 +145,7 @@ export function RutasPage() {
     cargarCatastro().catch(() => {
       setCatastro([]);
     });
+    cargarRestricciones().catch(() => undefined);
   }, [llamar, fecha, pagina]);
 
   async function solicitar(event: FormEvent) {
@@ -169,6 +209,32 @@ export function RutasPage() {
     }
   }
 
+  async function registrarCentro(event: FormEvent) {
+    event.preventDefault();
+    setError("");
+    setAviso("");
+    let geometria: unknown;
+    try {
+      geometria = JSON.parse(geoCentro);
+    } catch {
+      setError("El polígono debe ser un GeoJSON válido.");
+      return;
+    }
+    try {
+      const estado = await llamar<EstadoRestricciones>("/rutas/zonas-restriccion/centro-historico", {
+        method: "POST",
+        body: JSON.stringify({ geometria, nombre: nombreCentro || undefined }),
+      });
+      const leido = comoEstadoRestricciones(estado);
+      if (leido) setRestricciones(leido);
+      setAviso(leido?.centro_historico.aviso ?? "Zona Centro Histórico actualizada (configurable, no oficial).");
+      setGeoCentro("");
+      await cargarZonas(true);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "No se pudo registrar la zona Centro Histórico.");
+    }
+  }
+
   return (
     <>
       <header>
@@ -178,6 +244,8 @@ export function RutasPage() {
           (VRPTW + Green VRP) y lo compara con el vecino más cercano. La confirmación rechaza
           jornadas de más de 8 horas e inserta un descanso de 1 hora cada 4 horas de conducción
           (Ley N.º 30224). Los vehículos con el último dígito restringido ese día no entran al plan.
+          Los vehículos diésel no atraviesan la zona Centro Histórico si está configurada
+          (el polígono es configurable, no es un límite oficial).
           El mapa usa OpenStreetMap y marca las zonas de restricción. La reserva ecológica es una
           restricción dura: una ruta que la atraviesa no se confirma (RN-013). La acción «ruta
           alternativa más segura» rodea las zonas de riesgo. Si cambia algo durante la jornada, una
@@ -189,6 +257,42 @@ export function RutasPage() {
       </header>
       {error ? <Alerta id="alerta-rutas">{error}</Alerta> : null}
       {aviso ? <Exito>{aviso}</Exito> : null}
+      <section className="panel estado-restricciones" aria-labelledby="titulo-restricciones">
+        <h2 id="titulo-restricciones">Restricciones operativas</h2>
+        <p>{restricciones.centro_historico.aviso}</p>
+        <p>{restricciones.trafico.aviso}</p>
+        {configurarCentro ? (
+          <form className="grilla" onSubmit={registrarCentro} aria-labelledby="titulo-centro-historico">
+            <h3 id="titulo-centro-historico">Zona Centro Histórico (configurable)</h3>
+            <label htmlFor="nombre-centro">
+              Nombre{/*
+              */}<input
+                id="nombre-centro"
+                value={nombreCentro}
+                onChange={(event) => setNombreCentro(event.target.value)}
+                maxLength={150}
+              />
+            </label>
+            <label htmlFor="geo-centro">
+              Polígono GeoJSON{/*
+              */}<textarea
+                id="geo-centro"
+                rows={6}
+                required
+                value={geoCentro}
+                onChange={(event) => setGeoCentro(event.target.value)}
+                aria-describedby="ayuda-centro"
+              />
+            </label>
+            <p id="ayuda-centro" className="ayuda">
+              Pegue un Polygon o Feature. No se incluye un trazado oficial en el sistema:
+              marque siempre que es configurable y no oficial. Los datos de demostración
+              deben identificarse como simulados.
+            </p>
+            <button type="submit">Guardar zona configurable</button>
+          </form>
+        ) : null}
+      </section>
       {generar ? (
         <section className="panel" aria-labelledby="titulo-generar">
           <h2 id="titulo-generar">Generar plan del día</h2>

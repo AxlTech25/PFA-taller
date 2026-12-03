@@ -25,8 +25,15 @@ from app.optimizacion.evaluacion import DEPOSITO_SJL, distancia_km
 from app.optimizacion.heuristica import _parametro
 from app.optimizacion.jornada import MENSAJE_JORNADA, descansos_requeridos
 from app.services.auditoria import registrar
+from app.services.notificaciones import avisar_conductor
 from app.services.paginacion import paginar_entidades
-from app.services.zonas import asegurar_sin_reserva, puntos_de_ruta, resumen, solicitar_alternativa
+from app.services.zonas import (
+    asegurar_diesel_centro,
+    asegurar_sin_reserva,
+    puntos_de_ruta,
+    resumen,
+    solicitar_alternativa,
+)
 
 MENSAJE_ENCOLADO = (
     "La optimización quedó en cola. Consulte el resultado con el identificador del trabajo."
@@ -281,6 +288,7 @@ def confirmar(db: Session, id_ruta: uuid.UUID, actor: Usuario, ip: str | None) -
         raise HTTPException(status_code=409, detail="La ruta no tiene conductor asignado")
 
     asegurar_sin_reserva(db, ruta, actor, ip)
+    asegurar_diesel_centro(db, ruta, actor, ip)
 
     minutos = float(ruta.minutos_conduccion or 0)
     otros = db.scalar(
@@ -339,6 +347,17 @@ def confirmar(db: Session, id_ruta: uuid.UUID, actor: Usuario, ip: str | None) -
         registro_id=ruta.id_ruta,
         ip=ip,
         nuevos={"estado": "CONFIRMADA", "descansos_insertados": max(faltan, 0)},
+    )
+    avisar_conductor(
+        db,
+        id_conductor=asignacion.id_conductor,
+        tipo="RUTA_CONFIRMADA",
+        titulo="Ruta confirmada",
+        cuerpo=(
+            f"Se le confirmó una ruta para el {ruta.fecha.isoformat()}. "
+            "Revise la secuencia y el mapa en Modo conductor."
+        ),
+        id_ruta=ruta.id_ruta,
     )
     db.commit()
     db.refresh(ruta)

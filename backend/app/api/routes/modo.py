@@ -1,19 +1,21 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Query, Request, status
 from sqlalchemy.orm import Session
 
 from app.core.deps import ip_de, require_roles
 from app.db.session import get_db
-from app.models.entities import Usuario
+from app.models.entities import Notificacion, Usuario
 from app.schemas.modo import (
     ConfirmacionEntregaIn,
     ConfirmacionEntregaOut,
     JornadaModo,
     MapaModo,
 )
+from app.schemas.notificacion import BandejaNotificaciones, NotificacionOut
 from app.services import modo as servicio
+from app.services import notificaciones as avisos
 
 router = APIRouter(prefix="/modo", tags=["Modo conductor"])
 
@@ -84,3 +86,37 @@ def confirmar_parada(
     return servicio.confirmar_parada(
         db, actor, id_detalle, datos.resultado, datos.motivo, ip_de(request)
     )
+
+
+@router.get(
+    "/notificaciones",
+    response_model=BandejaNotificaciones,
+    summary="Bandeja de avisos del conductor",
+    description=(
+        "Avisos in-app del conductor autenticado cuando se le confirma o se "
+        "re-optimiza una ruta. Incluye leídas y no leídas. El canal externo "
+        "(correo) solo se usa si hay credenciales SMTP; si faltan, el aviso "
+        "queda en esta bandeja con estado OMITIDO_SIN_CREDENCIAL."
+    ),
+)
+def listar_notificaciones(
+    db: Annotated[Session, Depends(get_db)],
+    actor: Annotated[Usuario, Depends(require_roles("CONDUCTOR"))],
+    page: Annotated[int, Query(ge=1)] = 1,
+    limite: Annotated[int, Query(ge=1, le=50)] = 12,
+) -> dict:
+    return avisos.listar_propias(db, actor, page, limite)
+
+
+@router.post(
+    "/notificaciones/{id_notificacion}/leer",
+    response_model=NotificacionOut,
+    status_code=status.HTTP_200_OK,
+    summary="Marcar un aviso como leído",
+)
+def leer_notificacion(
+    id_notificacion: UUID,
+    db: Annotated[Session, Depends(get_db)],
+    actor: Annotated[Usuario, Depends(require_roles("CONDUCTOR"))],
+) -> Notificacion:
+    return avisos.marcar_leida(db, actor, id_notificacion)

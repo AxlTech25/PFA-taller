@@ -1,6 +1,6 @@
 export type Rol = "ADMIN" | "GERENTE" | "OPERADOR" | "CONDUCTOR" | "AUDITOR" | "CLIENTE";
 
-export type Modulo = "flota" | "conductores" | "pedidos" | "rutas" | "dashboard" | "usuarios" | "modo" | "preferencias" | "catastro";
+export type Modulo = "flota" | "conductores" | "pedidos" | "rutas" | "dashboard" | "usuarios" | "modo" | "preferencias" | "catastro" | "auditoria";
 
 const ETIQUETAS: Record<string, string> = {
   ADMIN: "Administrador",
@@ -12,6 +12,10 @@ const ETIQUETAS: Record<string, string> = {
   CAMIONETA: "Camioneta",
   FURGON: "Furgón",
   MOTO: "Moto",
+  DIESEL: "Diésel",
+  GNV: "GNV",
+  GASOLINA: "Gasolina",
+  ELECTRICO: "Eléctrico",
   ACTIVO: "Activo",
   INACTIVO: "Inactivo",
   BLOQUEADO: "Bloqueado",
@@ -79,6 +83,14 @@ export function puedeImportarCatastro(rol: string): boolean {
   return rol === "ADMIN";
 }
 
+export function puedeVerAuditoria(rol: string): boolean {
+  return rol === "ADMIN" || rol === "AUDITOR";
+}
+
+export function puedeConfigurarCentroHistorico(rol: string): boolean {
+  return rol === "ADMIN";
+}
+
 export function puedeGestionarUsuarios(rol: string): boolean {
   return rol === "ADMIN";
 }
@@ -93,10 +105,13 @@ export function puedeReoptimizarRutas(rol: string): boolean {
 }
 
 export function modulosVisibles(rol: string): Modulo[] {
-  if (rol === "ADMIN") return ["flota", "conductores", "pedidos", "rutas", "dashboard", "usuarios", "catastro"];
+  if (rol === "ADMIN") return ["flota", "conductores", "pedidos", "rutas", "dashboard", "usuarios", "auditoria", "catastro"];
   if (rol === "GERENTE") return ["flota", "conductores", "pedidos", "rutas", "dashboard", "usuarios"];
-  if (rol === "OPERADOR" || rol === "AUDITOR") {
+  if (rol === "OPERADOR") {
     return ["flota", "conductores", "pedidos", "rutas", "dashboard"];
+  }
+  if (rol === "AUDITOR") {
+    return ["flota", "conductores", "pedidos", "rutas", "dashboard", "auditoria"];
   }
   if (rol === "CONDUCTOR") return ["flota", "modo"];
   if (rol === "CLIENTE") return ["preferencias"];

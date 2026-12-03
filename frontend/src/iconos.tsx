@@ -21,6 +21,7 @@ const TRAZOS = {
   escudo: "M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM9 12l2 2 4-4",
   preferencias: "M9 3h6v3H9zM8 5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1M8 5h8M9 12h6M9 16h4",
   catastro: "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15",
+  auditoria: "M7 3h10v18H7zM9 8h6M9 12h6M9 16h4",
 } as const;
 
 export type NombreIcono = keyof typeof TRAZOS;

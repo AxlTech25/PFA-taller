@@ -46,6 +46,7 @@ describe("permisos de Sprint 2", () => {
       "rutas",
       "dashboard",
       "usuarios",
+      "auditoria",
       "catastro",
     ]);
     expect(modulosVisibles("OPERADOR")).toEqual([
@@ -75,6 +76,7 @@ describe("permisos de Sprint 2", () => {
       "pedidos",
       "rutas",
       "dashboard",
+      "auditoria",
     ]);
     expect(modulosVisibles("DESCONOCIDO")).toEqual(["flota"]);
     expect(modulosVisibles("CLIENTE")).toEqual(["preferencias"]);

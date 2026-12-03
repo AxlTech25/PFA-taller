@@ -1,12 +1,13 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./ModoMapa", () => ({
   ModoMapa: () => <p role="region" aria-label="Mapa diferido">Mapa diferido</p>,
 }));
 
 import type { JornadaModo } from "../types";
+import { CLAVE_CACHE_JORNADA } from "../cacheModo";
 import { instalarFetch, montar } from "../test/pagina";
 import { ModoConductorPage } from "./ModoConductorPage";
 
@@ -53,6 +54,10 @@ const jornada: JornadaModo = {
 };
 
 describe("modo conductor", () => {
+  afterEach(() => {
+    localStorage.removeItem(CLAVE_CACHE_JORNADA);
+  });
+
   it("muestra la secuencia, la hora, las alertas y la acción de confirmar", async () => {
     const usuario = userEvent.setup();
     const { llamadas } = instalarFetch((path) => {
@@ -287,5 +292,49 @@ describe("modo conductor", () => {
     );
     montar(<ModoConductorPage />, "CONDUCTOR", "/modo");
     expect(await screen.findByRole("alert")).toHaveTextContent("No se pudo cargar su ruta.");
+  });
+
+  it("muestra la bandeja de avisos y marca uno como leído", async () => {
+    const aviso = {
+      id_notificacion: "n1",
+      tipo: "RUTA_CONFIRMADA",
+      titulo: "Ruta confirmada",
+      cuerpo: "Se le confirmó una ruta para el 2026-11-21.",
+      id_ruta: "ruta-1",
+      leida: false,
+      leida_en: null,
+      estado_envio: "OMITIDO_SIN_CREDENCIAL",
+      creado_en: "2026-11-21T08:00:00+00:00",
+    };
+    instalarFetch((path, init) => {
+      if (path.includes("/modo/notificaciones/n1/leer") && init?.method === "POST") {
+        return { body: { ...aviso, leida: true, leida_en: "2026-11-21T08:05:00+00:00" } };
+      }
+      if (path.includes("/modo/notificaciones")) {
+        return {
+          body: { items: [aviso], total: 1, page: 1, page_size: 12, total_pages: 1, no_leidas: 1 },
+        };
+      }
+      return { body: jornada };
+    });
+    montar(<ModoConductorPage />, "CONDUCTOR", "/modo");
+    expect(await screen.findByText("Ruta confirmada")).toBeInTheDocument();
+    expect(screen.getByText(/Tiene 1 sin leer/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Marcar como leído" }));
+    expect(await screen.findByText("Ruta confirmada")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Marcar como leído" })).not.toBeInTheDocument();
+  });
+
+  it("usa la última ruta en caché si la red falla", async () => {
+    localStorage.setItem(
+      CLAVE_CACHE_JORNADA,
+      JSON.stringify({ guardado_en: "2026-11-21T08:00:00.000Z", jornada }),
+    );
+    instalarFetch(() => ({ status: 500, body: { detail: "Fallo de jornada" } }));
+    montar(<ModoConductorPage />, "CONDUCTOR", "/modo");
+    expect(await screen.findByText(/última ruta conocida/)).toBeInTheDocument();
+    expect(screen.getByText("Unidad DMO-101")).toBeInTheDocument();
+    expect(screen.queryByText("Fallo de jornada")).not.toBeInTheDocument();
+    localStorage.removeItem(CLAVE_CACHE_JORNADA);
   });
 });

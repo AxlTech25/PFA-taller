@@ -3,7 +3,8 @@
 La usa la heurística del vecino más cercano (Sprint 3) y el algoritmo
 genético (Sprint 4). Las restricciones duras son las mismas: capacidad,
 ventana, punto de partida, pico y placa (ya filtrado al armar la flota),
-jornada de 8 h, descanso de la Ley N.º 30224 y reserva ecológica (RN-013).
+jornada de 8 h, descanso de la Ley N.º 30224, reserva ecológica (RN-013)
+y la restricción de diésel en Centro Histórico (RES-N4), si hay zona configurada.
 Una zona de riesgo se penaliza, no se prohíbe (RN-012).
 El horario preferido del cliente (US-009 / RF-009) es restricción suave: no
 descarta ninguna parada, solo suma una penalización por minuto de atención
@@ -23,6 +24,7 @@ from app.optimizacion.zonas import (
     PENALIZACION_RIESGO,
     Poligono,
     cruces_riesgo,
+    diesel_bloquea,
     reserva_bloquea,
 )
 
@@ -108,6 +110,7 @@ class Recurso:
     origen_lon: float
     inicio: datetime
     fin: datetime
+    tipo_combustible: str = "DIESEL"
 
 
 @dataclass
@@ -162,6 +165,15 @@ def _cabe(cursor: _Cursor, pedido: PedidoNodo, recurso: Recurso, inst: Instancia
     if llegada > pedido.ventana_fin or llegada > recurso.fin:
         return None
     if inst.zonas and reserva_bloquea(cursor.lat, cursor.lon, pedido.lat, pedido.lon, inst.zonas):
+        return None
+    if inst.zonas and diesel_bloquea(
+        cursor.lat,
+        cursor.lon,
+        pedido.lat,
+        pedido.lon,
+        inst.zonas,
+        recurso.tipo_combustible == "DIESEL",
+    ):
         return None
     espera = 0.0
     if llegada < pedido.ventana_inicio:

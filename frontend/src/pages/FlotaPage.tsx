@@ -15,6 +15,13 @@ const TIPOS = [
   { valor: "MOTO", etiqueta: "Moto" },
 ] as const;
 
+const COMBUSTIBLES = [
+  { valor: "DIESEL", etiqueta: "Diésel" },
+  { valor: "GNV", etiqueta: "GNV" },
+  { valor: "GASOLINA", etiqueta: "Gasolina" },
+  { valor: "ELECTRICO", etiqueta: "Eléctrico" },
+] as const;
+
 const ESTADOS = [
   { valor: "ACTIVO", etiqueta: "Activo" },
   { valor: "MANTENIMIENTO", etiqueta: "Mantenimiento" },
@@ -29,9 +36,10 @@ const vacio = {
   consumo_km_l: "",
   factor_emision_co2: "",
   anio_fabricacion: String(new Date().getFullYear()),
+  tipo_combustible: "DIESEL",
 };
 
-type Edicion = { estado: string; factor: string };
+type Edicion = { estado: string; factor: string; combustible: string };
 
 export function FlotaPage() {
   const { llamar, sesion } = useAuth();
@@ -50,7 +58,7 @@ export function FlotaPage() {
       Object.fromEntries(
         lista.map((vehiculo) => [
           vehiculo.id_vehiculo,
-          { estado: vehiculo.estado, factor: String(vehiculo.factor_emision_co2) },
+          { estado: vehiculo.estado, factor: String(vehiculo.factor_emision_co2), combustible: vehiculo.tipo_combustible ?? "DIESEL" },
         ]),
       ),
     );
@@ -89,6 +97,7 @@ export function FlotaPage() {
           consumo_km_l: Number(formulario.consumo_km_l),
           factor_emision_co2: Number(formulario.factor_emision_co2),
           anio_fabricacion: Number(formulario.anio_fabricacion),
+          tipo_combustible: formulario.tipo_combustible,
         }),
       });
       setVehiculos((actual) => {
@@ -114,6 +123,7 @@ export function FlotaPage() {
         body: JSON.stringify({
           estado: cambio.estado,
           factor_emision_co2: Number(cambio.factor),
+          tipo_combustible: cambio.combustible,
         }),
       });
       setVehiculos((actual) =>
@@ -121,7 +131,7 @@ export function FlotaPage() {
       );
       setEdicion((actual) => ({
         ...actual,
-        [id]: { estado: actualizado.estado, factor: String(actualizado.factor_emision_co2) },
+        [id]: { estado: actualizado.estado, factor: String(actualizado.factor_emision_co2), combustible: actualizado.tipo_combustible ?? "DIESEL" },
       }));
       setExito("Vehículo actualizado correctamente");
     } catch (err) {
@@ -135,6 +145,8 @@ export function FlotaPage() {
         <h1>Flota</h1>
         <p className="ayuda">
           Consulte la flota, retire unidades a mantenimiento y actualice el factor de emisión de CO₂.
+          El tipo de combustible alimenta la restricción de diésel en la zona Centro Histórico
+          (configurable, no es un límite oficial).
         </p>
       </header>
       {error ? <Alerta id="alerta-flota">{error}</Alerta> : null}
@@ -163,6 +175,20 @@ export function FlotaPage() {
                 {TIPOS.map((tipo) => (
                   <option key={tipo.valor} value={tipo.valor}>
                     {tipo.etiqueta}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label htmlFor="tipo_combustible">
+              Combustible{/*
+              */}<select
+                id="tipo_combustible"
+                value={formulario.tipo_combustible}
+                onChange={(event) => actualizarCampo("tipo_combustible", event.target.value)}
+              >
+                {COMBUSTIBLES.map((item) => (
+                  <option key={item.valor} value={item.valor}>
+                    {item.etiqueta}
                   </option>
                 ))}
               </select>
@@ -243,6 +269,7 @@ export function FlotaPage() {
                 <tr>
                   <th scope="col">Placa</th>
                   <th scope="col">Tipo</th>
+                  <th scope="col">Combustible</th>
                   <th scope="col">Capacidad</th>
                   <th scope="col">Consumo</th>
                   <th scope="col">Año</th>
@@ -258,6 +285,28 @@ export function FlotaPage() {
                     <tr key={vehiculo.id_vehiculo}>
                       <td>{vehiculo.placa}</td>
                       <td>{etiqueta(vehiculo.tipo)}</td>
+                      <td>
+                        {editar && cambio ? (
+                          <select
+                            aria-label={`Combustible de ${vehiculo.placa}`}
+                            value={cambio.combustible}
+                            onChange={(event) =>
+                              setEdicion((actual) => ({
+                                ...actual,
+                                [vehiculo.id_vehiculo]: { ...cambio, combustible: event.target.value },
+                              }))
+                            }
+                          >
+                            {COMBUSTIBLES.map((item) => (
+                              <option key={item.valor} value={item.valor}>
+                                {item.etiqueta}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          etiqueta(vehiculo.tipo_combustible ?? "DIESEL")
+                        )}
+                      </td>
                       <td>
                         {vehiculo.capacidad_kg} kg / {vehiculo.capacidad_m3} m³
                       </td>

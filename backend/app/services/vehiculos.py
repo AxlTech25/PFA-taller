@@ -24,6 +24,7 @@ def _foto(vehiculo: Vehiculo) -> dict:
         "estado": vehiculo.estado,
         "factor_emision_co2": float(vehiculo.factor_emision_co2),
         "capacidad_kg": float(vehiculo.capacidad_kg),
+        "tipo_combustible": vehiculo.tipo_combustible,
     }
 
 
@@ -40,6 +41,7 @@ def listar_vehiculos(db: Session, page: int, limite: int) -> dict:
                 Vehiculo.consumo_km_l,
                 Vehiculo.factor_emision_co2,
                 Vehiculo.anio_fabricacion,
+                Vehiculo.tipo_combustible,
                 Vehiculo.estado,
             )
         )
@@ -71,6 +73,7 @@ def crear_vehiculo(
         consumo_km_l=_numero(datos.consumo_km_l),
         factor_emision_co2=_numero(datos.factor_emision_co2),
         anio_fabricacion=datos.anio_fabricacion,
+        tipo_combustible=datos.tipo_combustible,
         estado=datos.estado,
     )
     db.add(vehiculo)
@@ -99,7 +102,8 @@ def actualizar_vehiculo(
 ) -> Vehiculo:
     if not datos.hay_cambios():
         raise HTTPException(
-            status_code=422, detail="Debe indicar el estado o el factor de emisión"
+            status_code=422,
+            detail="Debe indicar el estado, el factor de emisión o el tipo de combustible",
         )
     vehiculo = obtener_vehiculo(db, id_vehiculo)
     anteriores = _foto(vehiculo)
@@ -107,6 +111,8 @@ def actualizar_vehiculo(
         vehiculo.estado = datos.estado
     if datos.factor_emision_co2 is not None:
         vehiculo.factor_emision_co2 = _numero(datos.factor_emision_co2)
+    if datos.tipo_combustible is not None:
+        vehiculo.tipo_combustible = datos.tipo_combustible
     db.commit()
     db.refresh(vehiculo)
     registrar(
