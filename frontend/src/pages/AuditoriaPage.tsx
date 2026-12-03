@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { Component, FormEvent, type ReactNode, useEffect, useState } from "react";
 
 import { ApiError } from "../api";
 import { useAuth } from "../auth";
@@ -9,8 +9,44 @@ import { comoPagina, rutaPagina } from "../listado";
 import { Paginador } from "../Paginador";
 import type { EventoAuditoria } from "../types";
 
-function marca(iso: string): string {
+const ERROR_FORMATO =
+  "No se pudo leer el log de auditoría. La respuesta no tiene el formato esperado.";
+
+export function comoListaEventos(data: unknown) {
+  if (data == null || typeof data !== "object") {
+    throw new Error(ERROR_FORMATO);
+  }
+  const lista = comoPagina<EventoAuditoria>(data);
+  if (!Array.isArray(lista.items)) {
+    throw new Error(ERROR_FORMATO);
+  }
+  return lista;
+}
+
+function textoOpcional(valor: unknown, vacio: string): string {
+  if (valor == null || valor === "") return vacio;
+  if (typeof valor === "string" || typeof valor === "number") return String(valor);
+  return vacio;
+}
+
+export function marca(iso: unknown): string {
+  if (typeof iso !== "string" || !iso) return "Sin fecha";
   return `${fechaVisible(iso)} ${horaVisible(iso)}`;
+}
+
+class ErrorDeVista extends Component<{ children: ReactNode }, { aviso: string }> {
+  state = { aviso: "" };
+
+  static getDerivedStateFromError(): { aviso: string } {
+    return { aviso: "No se pudo mostrar el log de auditoría." };
+  }
+
+  render() {
+    if (this.state.aviso) {
+      return <Alerta id="alerta-auditoria-render">{this.state.aviso}</Alerta>;
+    }
+    return this.props.children;
+  }
 }
 
 export function AuditoriaPage() {
@@ -35,14 +71,16 @@ export function AuditoriaPage() {
     const base = `/auditoria${params.size ? `?${params.toString()}` : ""}`;
     consultar(llamar, rutaPagina(base, pagina))
       .then((data) => {
-        const lista = comoPagina<EventoAuditoria>(data);
+        const lista = comoListaEventos(data);
         setEventos(lista.items);
         setTotalPaginas(lista.total_pages);
         setError("");
       })
-      .catch((err: unknown) =>
-        setError(err instanceof ApiError ? err.message : "No se pudo cargar el log de auditoría."),
-      );
+      .catch((err: unknown) => {
+        if (err instanceof ApiError) setError(err.message);
+        else if (err instanceof Error && err.message === ERROR_FORMATO) setError(ERROR_FORMATO);
+        else setError("No se pudo cargar el log de auditoría.");
+      });
   }, [llamar, pagina, aplicado]);
 
   function aplicar(evento: FormEvent) {
@@ -52,7 +90,7 @@ export function AuditoriaPage() {
   }
 
   return (
-    <>
+    <ErrorDeVista>
       <header>
         <h1>Auditoría</h1>
         <p className="ayuda">
@@ -122,12 +160,12 @@ export function AuditoriaPage() {
               </thead>
               <tbody>
                 {eventos.map((evento) => (
-                  <tr key={evento.id_log}>
+                  <tr key={textoOpcional(evento.id_log, "evento")}>
                     <td>{marca(evento.creado_en)}</td>
-                    <td>{evento.email ?? "Sistema"}</td>
-                    <td>{evento.accion}</td>
-                    <td>{evento.tabla_afectada ?? "—"}</td>
-                    <td>{evento.ip_origen ?? "—"}</td>
+                    <td>{textoOpcional(evento.email, "Sistema")}</td>
+                    <td>{textoOpcional(evento.accion, "—")}</td>
+                    <td>{textoOpcional(evento.tabla_afectada, "—")}</td>
+                    <td>{textoOpcional(evento.ip_origen, "—")}</td>
                   </tr>
                 ))}
               </tbody>
@@ -136,6 +174,6 @@ export function AuditoriaPage() {
         )}
         <Paginador page={pagina} totalPages={totalPaginas} onPage={setPagina} />
       </section>
-    </>
+    </ErrorDeVista>
   );
 }

@@ -63,6 +63,16 @@
       "destination": "/index.html"
     },
     {
+      "source": "/auditoria",
+      "has": [{ "type": "header", "key": "accept", "value": ".*text/html.*" }],
+      "destination": "/index.html"
+    },
+    {
+      "source": "/auditoria/:path*",
+      "has": [{ "type": "header", "key": "accept", "value": ".*text/html.*" }],
+      "destination": "/index.html"
+    },
+    {
       "source": "/auth",
       "destination": "https://api-production-b8dfa3c0.up.railway.app/auth"
     },
@@ -141,6 +151,14 @@
     {
       "source": "/indicadores/:path*",
       "destination": "https://api-production-b8dfa3c0.up.railway.app/indicadores/:path*"
+    },
+    {
+      "source": "/auditoria",
+      "destination": "https://api-production-b8dfa3c0.up.railway.app/auditoria"
+    },
+    {
+      "source": "/auditoria/:path*",
+      "destination": "https://api-production-b8dfa3c0.up.railway.app/auditoria/:path*"
     },
     {
       "source": "/health",

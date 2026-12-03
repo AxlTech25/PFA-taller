@@ -33,6 +33,7 @@ const proxy = {
   "/rutas": api(),
   "/modo": api(),
   "/indicadores": api(),
+  "/auditoria": api(),
   "/health": api(),
   "/docs": destino,
   "/openapi.json": destino,
@@ -123,7 +124,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+    include: ["src/**/*.test.ts", "src/**/*.test.tsx", "enrutado.test.ts"],
     setupFiles: ["./src/test/setup.ts"],
     coverage: {
       provider: "v8",
