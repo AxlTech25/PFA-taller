@@ -24,7 +24,7 @@ from app.optimizacion.evaluacion import (
     vecino_mas_cercano,
 )
 from app.optimizacion.pico_placa import placa_restringida
-from app.optimizacion.zonas import cargar_poligonos
+from app.optimizacion.zonas import CENTRO, cargar_poligonos
 from app.services.preferencias import horarios_por_pedido
 
 MENSAJE_SIN_PEDIDOS = (
@@ -124,12 +124,22 @@ def _semilla(fecha: date, identificadores: list[UUID]) -> int:
     return int(hashlib.sha256(texto.encode()).hexdigest()[:8], 16)
 
 
-def _mensaje_base(excluidos: int, sin_asignar: list[UUID], cortado: bool) -> str:
+def _mensaje_base(
+    excluidos: int,
+    sin_asignar: list[UUID],
+    cortado: bool,
+    zonas: list | None = None,
+) -> str:
     mensaje = MENSAJE_PLAN
     if excluidos:
         mensaje += (
             f" Se excluyeron {excluidos} vehículo(s) por restricción de placa "
             "(D.S. N.º 033-2012-MTC)."
+        )
+    if zonas and any(getattr(zona, "tipo", None) == CENTRO for zona in zonas):
+        mensaje += (
+            " Se aplicó la restricción de vehículos diésel en la zona Centro Histórico "
+            "(polígono configurable, no es un límite oficial)."
         )
     if sin_asignar:
         mensaje += f" Quedaron {len(sin_asignar)} pedido(s) sin asignar."
@@ -199,6 +209,7 @@ def preparar(db: Session, fecha: date) -> Instancia | Plan:
                 origen_lon=lon,
                 inicio=datetime.combine(fecha, conductor.disponibilidad_inicio, tzinfo=UTC),
                 fin=datetime.combine(fecha, conductor.disponibilidad_fin, tzinfo=UTC),
+                tipo_combustible=getattr(vehiculo, "tipo_combustible", "DIESEL") or "DIESEL",
             )
         )
     return Instancia(
@@ -224,7 +235,7 @@ def plan_desde_vecino(inst: Instancia) -> Plan:
         return Plan(False, MENSAJE_SIN_FACTIBLE, sin_asignar=sin_asignar)
     return Plan(
         True,
-        _mensaje_base(inst.excluidos, sin_asignar, cortado),
+        _mensaje_base(inst.excluidos, sin_asignar, cortado, inst.zonas),
         rutas,
         sin_asignar,
         algoritmo="vecino_mas_cercano",

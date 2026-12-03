@@ -15,8 +15,56 @@ export type Vehiculo = {
   consumo_km_l: number;
   factor_emision_co2: number;
   anio_fabricacion: number;
+  tipo_combustible?: "DIESEL" | "GNV" | "GASOLINA" | "ELECTRICO";
   estado: "ACTIVO" | "MANTENIMIENTO" | "INACTIVO";
   mensaje?: string;
+};
+
+export type NotificacionConductor = {
+  id_notificacion: string;
+  tipo: string;
+  titulo: string;
+  cuerpo: string;
+  id_ruta: string | null;
+  leida: boolean;
+  leida_en: string | null;
+  estado_envio: string;
+  creado_en: string;
+};
+
+export type BandejaNotificaciones = {
+  items: NotificacionConductor[];
+  total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+  no_leidas: number;
+};
+
+export type EstadoRestricciones = {
+  centro_historico: {
+    configurada: boolean;
+    oficial: boolean;
+    nombre: string | null;
+    aviso: string;
+  };
+  trafico: {
+    proveedor: string;
+    estado: string;
+    fallback: string;
+    aviso: string;
+  };
+};
+
+export type EventoAuditoria = {
+  id_log: string;
+  id_usuario: string | null;
+  email: string | null;
+  accion: string;
+  tabla_afectada: string | null;
+  registro_id: string | null;
+  ip_origen: string | null;
+  creado_en: string;
 };
 
 export type Usuario = {

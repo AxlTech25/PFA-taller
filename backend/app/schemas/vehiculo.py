@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, field_validator
 from app.schemas.comun import validar_anio
 
 TipoVehiculo = Literal["CAMIONETA", "FURGON", "MOTO"]
+TipoCombustible = Literal["DIESEL", "GNV", "GASOLINA", "ELECTRICO"]
 EstadoVehiculo = Literal["ACTIVO", "MANTENIMIENTO", "INACTIVO"]
 
 
@@ -17,6 +18,7 @@ class VehiculoCreate(BaseModel):
     consumo_km_l: float
     factor_emision_co2: float
     anio_fabricacion: int
+    tipo_combustible: TipoCombustible = "DIESEL"
     estado: EstadoVehiculo = "ACTIVO"
 
     @field_validator("placa")
@@ -67,12 +69,14 @@ class VehiculoOut(BaseModel):
     consumo_km_l: float
     factor_emision_co2: float
     anio_fabricacion: int
+    tipo_combustible: str
     estado: str
 
 
 class VehiculoUpdate(BaseModel):
     estado: EstadoVehiculo | None = None
     factor_emision_co2: float | None = None
+    tipo_combustible: TipoCombustible | None = None
 
     @field_validator("factor_emision_co2")
     @classmethod
@@ -82,7 +86,11 @@ class VehiculoUpdate(BaseModel):
         return valor
 
     def hay_cambios(self) -> bool:
-        return self.estado is not None or self.factor_emision_co2 is not None
+        return (
+            self.estado is not None
+            or self.factor_emision_co2 is not None
+            or self.tipo_combustible is not None
+        )
 
 
 class VehiculoCreado(VehiculoOut):

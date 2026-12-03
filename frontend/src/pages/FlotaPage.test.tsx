@@ -15,6 +15,7 @@ function vehiculo(parcial: Partial<Vehiculo> = {}): Vehiculo {
     consumo_km_l: 10,
     factor_emision_co2: 0.2,
     anio_fabricacion: 2020,
+    tipo_combustible: "DIESEL",
     estado: "ACTIVO",
     ...parcial,
   };

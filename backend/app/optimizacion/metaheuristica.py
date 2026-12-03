@@ -24,6 +24,7 @@ from app.optimizacion.evaluacion import (
     mejorar_orden_local,
 )
 from app.optimizacion.heuristica import plan_desde_vecino, preparar
+from app.optimizacion.zonas import CENTRO
 
 POBLACION = 16
 GENERACIONES_TOPE = 40
@@ -54,6 +55,11 @@ def _mensaje(inst: Instancia, mejora: float, cortado: bool, sin_asignar: int) ->
         texto += (
             f" Se excluyeron {inst.excluidos} vehículo(s) por restricción de placa "
             "(D.S. N.º 033-2012-MTC)."
+        )
+    if getattr(inst, "zonas", None) and any(zona.tipo == CENTRO for zona in inst.zonas):
+        texto += (
+            " Se aplicó la restricción de vehículos diésel en la zona Centro Histórico "
+            "(polígono configurable, no es un límite oficial)."
         )
     if sin_asignar:
         texto += f" Quedaron {sin_asignar} pedido(s) sin asignar."

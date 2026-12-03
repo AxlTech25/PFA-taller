@@ -2,6 +2,8 @@
 
 La reserva ecológica es una restricción dura: un segmento que la intersecta
 no es factible. La zona de riesgo se penaliza y la ruta alternativa la rodea.
+CENTRO_HISTORICO es restricción dura solo para vehículos diésel (RES-N4);
+el polígono es configurable y no se presenta como límite oficial.
 La geometría de trabajo es el anillo exterior en (latitud, longitud).
 """
 
@@ -14,6 +16,7 @@ from sqlalchemy import text
 
 RESERVA = "RESERVA_ECOLOGICA"
 RIESGO = "RIESGO_SEGURIDAD"
+CENTRO = "CENTRO_HISTORICO"
 # Kilómetros ficticios que el vecino más cercano suma por cada zona de riesgo
 # cruzada, para preferir un tramo más largo que no la atraviese (RN-012).
 PENALIZACION_KM = 12.0
@@ -121,6 +124,34 @@ def reserva_bloquea(
     return any(
         zona.tipo == RESERVA and segmento_intersecta(a, b, zona.anillo) for zona in zonas
     )
+
+
+
+def diesel_bloquea(
+    lat1: float,
+    lon1: float,
+    lat2: float,
+    lon2: float,
+    zonas: list[Poligono],
+    es_diesel: bool = True,
+) -> bool:
+    """True si un vehículo diésel atraviesa o entra a una zona CENTRO_HISTORICO.
+
+    El polígono es configurable; no se asume un límite oficial. Sin zona
+    cargada, la restricción no aplica. Un vehículo que no es diésel puede
+    circular por ese ámbito.
+    """
+    if not es_diesel or not zonas:
+        return False
+    a, b = (lat1, lon1), (lat2, lon2)
+    for zona in zonas:
+        if zona.tipo != CENTRO:
+            continue
+        if punto_en_anillo(a, zona.anillo) or punto_en_anillo(b, zona.anillo):
+            return True
+        if segmento_intersecta(a, b, zona.anillo):
+            return True
+    return False
 
 
 def cruces_riesgo(

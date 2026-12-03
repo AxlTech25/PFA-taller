@@ -19,7 +19,9 @@ from app.models.entities import (
 )
 from app.optimizacion.evaluacion import DEPOSITO_SJL, distancia_km
 from app.optimizacion.heuristica import _parametro
+from app.optimizacion.trafico import estado_trafico
 from app.optimizacion.zonas import (
+    CENTRO,
     RESERVA,
     RIESGO,
     Resultado,
@@ -43,6 +45,23 @@ MENSAJE_PARADA_RESERVA = (
 MENSAJE_SIN_SALIDA = (
     "No hay un trazado que evite las zonas de riesgo y las reservas ecológicas (RN-012 y RN-013)."
 )
+AVISO_CENTRO_AUSENTE = (
+    "No hay una zona Centro Histórico configurada. La restricción de vehículos "
+    "diésel (RES-N4) queda inactiva hasta que un administrador registre un "
+    "polígono. Ese polígono es configurable y no se presenta como un límite oficial."
+)
+AVISO_CENTRO_ACTIVA = (
+    "Hay una zona Centro Histórico configurada. Los vehículos diésel no pueden "
+    "tener paradas ni tramos en ese ámbito. El polígono es configurable: no es "
+    "un límite oficial del Centro Histórico de Lima."
+)
+MENSAJE_DIESEL_CENTRO = (
+    "La ruta de un vehículo diésel atraviesa la zona Centro Histórico "
+    "configurada y no puede confirmarse (RES-N4). El polígono no es un "
+    "límite oficial. Asigne un vehículo de otro combustible o ajuste la zona."
+)
+_PERU = {"oeste": -81.4, "este": -68.6, "sur": -18.5, "norte": 0.1}
+_MAX_GEO = 200_000
 MENSAJE_DESVIO = (
     "Ruta alternativa más segura calculada. El trazado rodea las zonas de riesgo "
     "y no atraviesa reservas ecológicas (RN-012 y RN-013). "
@@ -302,4 +321,191 @@ def asegurar_sin_reserva(db: Session, ruta: Ruta, actor: Usuario, ip: str | None
             f"La ruta atraviesa la reserva ecológica {citados} "
             "y no puede confirmarse (RN-013)."
         ),
+    )
+
+
+def estado_centro(db: Session) -> dict:
+    fila = db.execute(
+        text(
+            """
+            SELECT nombre
+            FROM zona_restriccion
+            WHERE activo AND tipo = :tipo
+            ORDER BY nombre
+            LIMIT 1
+            """
+        ),
+        {"tipo": CENTRO},
+    ).first()
+    if fila is None:
+        return {
+            "configurada": False,
+            "oficial": False,
+            "nombre": None,
+            "aviso": AVISO_CENTRO_AUSENTE,
+        }
+    return {
+        "configurada": True,
+        "oficial": False,
+        "nombre": fila.nombre,
+        "aviso": AVISO_CENTRO_ACTIVA,
+    }
+
+
+def estado_restricciones(db: Session) -> dict:
+    trafico = estado_trafico()
+    return {
+        "centro_historico": estado_centro(db),
+        "trafico": {
+            "proveedor": trafico.proveedor,
+            "estado": trafico.estado,
+            "fallback": trafico.fallback,
+            "aviso": trafico.aviso,
+        },
+    }
+
+
+def _recorrer_coords(nodo) -> list[tuple[float, float]]:
+    puntos: list[tuple[float, float]] = []
+    if isinstance(nodo, list | tuple):
+        if len(nodo) >= 2 and all(isinstance(valor, int | float) for valor in nodo[:2]):
+            puntos.append((float(nodo[0]), float(nodo[1])))
+        else:
+            for hijo in nodo:
+                puntos.extend(_recorrer_coords(hijo))
+    return puntos
+
+
+def _geometria_poligono(crudo: dict) -> dict:
+    if not isinstance(crudo, dict):
+        raise HTTPException(status_code=422, detail="La geometría debe ser un objeto GeoJSON")
+    dato = crudo
+    if dato.get("type") == "Feature" and isinstance(dato.get("geometry"), dict):
+        dato = dato["geometry"]
+    if dato.get("type") == "FeatureCollection":
+        feats = dato.get("features") or []
+        if len(feats) != 1 or not isinstance(feats[0], dict):
+            raise HTTPException(
+                status_code=422,
+                detail="Envíe un único polígono (un Feature o un Polygon)",
+            )
+        dato = feats[0].get("geometry") or {}
+    tipo = dato.get("type")
+    if tipo not in {"Polygon", "MultiPolygon"}:
+        raise HTTPException(status_code=422, detail="La geometría debe ser Polygon o MultiPolygon")
+    texto = json.dumps(dato)
+    if len(texto) > _MAX_GEO:
+        raise HTTPException(status_code=422, detail="La geometría es demasiado grande")
+    puntos = _recorrer_coords(dato.get("coordinates"))
+    if len(puntos) < 4:
+        raise HTTPException(status_code=422, detail="El polígono no tiene coordenadas suficientes")
+    for lon, lat in puntos:
+        if not (
+            _PERU["oeste"] <= lon <= _PERU["este"] and _PERU["sur"] <= lat <= _PERU["norte"]
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    "El polígono debe estar dentro del Perú "
+                    "(envolvente referencial, no un límite oficial)"
+                ),
+            )
+    return dato
+
+
+def _nombre_centro(nombre: str | None) -> str:
+    base = (nombre or "").strip() or "Centro Histórico"
+    if "configurable" not in base.lower() and "oficial" not in base.lower():
+        return f"{base} (configurable, no oficial)"
+    return base[:150]
+
+
+def registrar_centro_historico(
+    db: Session, geometria: dict, nombre: str | None, actor: Usuario, ip: str | None
+) -> dict:
+    geo = _geometria_poligono(geometria)
+    etiqueta = _nombre_centro(nombre)
+    existente = db.execute(
+        text(
+            """
+            SELECT id_zona FROM zona_restriccion
+            WHERE tipo = :tipo AND activo
+            ORDER BY nombre
+            LIMIT 1
+            """
+        ),
+        {"tipo": CENTRO},
+    ).first()
+    if existente:
+        db.execute(
+            text(
+                """
+                UPDATE zona_restriccion
+                SET nombre = :nombre,
+                    geometria = ST_SetSRID(ST_GeomFromGeoJSON(CAST(:geo AS text)), 4326),
+                    severidad = 'ALTA',
+                    activo = TRUE
+                WHERE id_zona = :id
+                """
+            ),
+            {"nombre": etiqueta, "geo": json.dumps(geo), "id": existente.id_zona},
+        )
+        id_zona = existente.id_zona
+        accion = "actualizar_zona_centro_historico"
+    else:
+        id_zona = db.execute(
+            text(
+                """
+                INSERT INTO zona_restriccion (nombre, tipo, geometria, severidad, activo)
+                VALUES (
+                    :nombre, :tipo,
+                    ST_SetSRID(ST_GeomFromGeoJSON(CAST(:geo AS text)), 4326),
+                    'ALTA', TRUE
+                )
+                RETURNING id_zona
+                """
+            ),
+            {"nombre": etiqueta, "tipo": CENTRO, "geo": json.dumps(geo)},
+        ).scalar_one()
+        accion = "crear_zona_centro_historico"
+    registrar(
+        db,
+        id_usuario=actor.id_usuario,
+        accion=accion,
+        tabla="zona_restriccion",
+        registro_id=id_zona,
+        ip=ip,
+        nuevos={"nombre": etiqueta, "oficial": False, "tipo": CENTRO},
+    )
+    db.commit()
+    return estado_restricciones(db)
+
+
+def asegurar_diesel_centro(db: Session, ruta: Ruta, actor: Usuario, ip: str | None) -> None:
+    asignacion = db.scalar(select(AsignacionRuta).where(AsignacionRuta.id_ruta == ruta.id_ruta))
+    if asignacion is None:
+        return
+    vehiculo = db.get(Vehiculo, asignacion.id_vehiculo)
+    if vehiculo is None or (vehiculo.tipo_combustible or "DIESEL") != "DIESEL":
+        return
+    geo = _geo(ruta.trazado_geojson) or linea_de_puntos(puntos_de_ruta(db, ruta))
+    if geo is None:
+        return
+    centros = [zona for zona in consultar_cruces(db, geo) if zona["tipo"] == CENTRO]
+    if not centros:
+        return
+    citados = ", ".join(f"«{zona['nombre']}»" for zona in centros)
+    registrar(
+        db,
+        id_usuario=actor.id_usuario,
+        accion="rechazo_diesel_centro_historico",
+        tabla="ruta",
+        registro_id=ruta.id_ruta,
+        ip=ip,
+        nuevos={"zonas": [zona["nombre"] for zona in centros]},
+    )
+    db.commit()
+    raise HTTPException(
+        status_code=422,
+        detail=f"{MENSAJE_DIESEL_CENTRO} Zona: {citados}.",
     )

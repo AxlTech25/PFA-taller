@@ -31,6 +31,7 @@ const ZONAS_VACIAS: ZonaRestriccion[] = [];
 const ESTILO_ZONA: Record<string, { color: string; fill: string }> = {
   RESERVA_ECOLOGICA: { color: "#0d5c32", fill: "#b7dfc8" },
   RIESGO_SEGURIDAD: { color: "#7a1b1b", fill: "#f3c1bc" },
+  CENTRO_HISTORICO: { color: "#5b2c6f", fill: "#e4d4f0" },
 };
 
 type Props = Readonly<{
@@ -328,6 +329,10 @@ function ListaZonas({
         <li>
           <span className="muestra riesgo" aria-hidden="true" />
           Zona de riesgo
+        </li>
+        <li>
+          <span className="muestra centro" aria-hidden="true" />
+          Centro Histórico, restricción de diésel (polígono configurable, no oficial)
         </li>
       </ul>
       {zonas.length > 0 ? (

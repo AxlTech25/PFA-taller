@@ -101,6 +101,9 @@ class Vehiculo(Base):
     factor_emision_co2: Mapped[Decimal] = mapped_column(Numeric(8, 4), nullable=False)
     anio_fabricacion: Mapped[int] = mapped_column(Integer, nullable=False)
     estado: Mapped[str] = mapped_column(String(20), nullable=False, default="ACTIVO")
+    tipo_combustible: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="DIESEL", server_default=text("'DIESEL'")
+    )
     creado_en: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=text(_AHORA)
     )
@@ -172,6 +175,34 @@ class LogAuditoria(Base):
     datos_anteriores: Mapped[dict | None] = mapped_column(JSONB)
     datos_nuevos: Mapped[dict | None] = mapped_column(JSONB)
     ip_origen: Mapped[str | None] = mapped_column(INET)
+    creado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text(_AHORA)
+    )
+
+
+class Notificacion(Base):
+    __tablename__ = "notificacion"
+
+    id_notificacion: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text(_UUID_V4)
+    )
+    id_usuario: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey(_FK_USUARIO), nullable=False
+    )
+    tipo: Mapped[str] = mapped_column(String(40), nullable=False)
+    titulo: Mapped[str] = mapped_column(String(200), nullable=False)
+    cuerpo: Mapped[str] = mapped_column(Text, nullable=False)
+    id_ruta: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey(_FK_RUTA)
+    )
+    leida: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    leida_en: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    canal_externo: Mapped[str] = mapped_column(
+        String(30), nullable=False, default="IN_APP"
+    )
+    estado_envio: Mapped[str] = mapped_column(
+        String(30), nullable=False, default="OMITIDO_SIN_CREDENCIAL"
+    )
     creado_en: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=text(_AHORA)
     )

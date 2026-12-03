@@ -37,6 +37,8 @@ ESCRITURA_PREFERENCIAS = ("ADMIN", "OPERADOR", "CLIENTE")
 # IMP-11: solo Admin importa el catastro; la lectura sirve al mapa y a gerencia.
 LECTURA_CATASTRO = ("ADMIN", "GERENTE", "OPERADOR", "AUDITOR")
 ESCRITURA_CATASTRO = ("ADMIN",)
+LECTURA_AUDITORIA = ("ADMIN", "AUDITOR")
+ESCRITURA_ZONA_CENTRO = ("ADMIN",)
 
 
 def ip_de(request: Request) -> str | None:

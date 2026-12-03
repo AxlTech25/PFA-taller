@@ -39,6 +39,9 @@ const PreferenciasPropiasPage = lazy(() =>
 const CatastroIneiPage = lazy(() =>
   import("./pages/CatastroInei").then((m) => ({ default: m.CatastroIneiPage })),
 );
+const AuditoriaPage = lazy(() =>
+  import("./pages/AuditoriaPage").then((m) => ({ default: m.AuditoriaPage })),
+);
 
 function Inicio() {
   const { sesion } = useAuth();
@@ -146,6 +149,14 @@ export function App() {
           element={
             <Modulo modulo="preferencias">
               <PreferenciasPropiasPage />
+            </Modulo>
+          }
+        />
+        <Route
+          path="/auditoria"
+          element={
+            <Modulo modulo="auditoria">
+              <AuditoriaPage />
             </Modulo>
           }
         />

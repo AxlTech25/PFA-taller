@@ -21,11 +21,37 @@ import {
   type ConfirmacionEntregaOut,
   type ResultadoEntrega,
 } from "../entrega";
+import { guardarJornada, leerJornada } from "../cacheModo";
 import { fechaVisible, horaVisible } from "../fechas";
 import { etiqueta } from "../permissions";
-import type { JornadaModo, ParadaModo } from "../types";
+import type { BandejaNotificaciones, JornadaModo, NotificacionConductor, ParadaModo } from "../types";
 
 const ModoMapa = lazy(() => import("./ModoMapa").then((modulo) => ({ default: modulo.ModoMapa })));
+
+
+function comoBandeja(data: unknown): BandejaNotificaciones {
+  const vacia: BandejaNotificaciones = {
+    items: [],
+    total: 0,
+    page: 1,
+    page_size: 12,
+    total_pages: 0,
+    no_leidas: 0,
+  };
+  if (!data || typeof data !== "object" || Array.isArray(data) || !("items" in data)) {
+    return vacia;
+  }
+  const cuerpo = data as BandejaNotificaciones;
+  if (!Array.isArray(cuerpo.items)) return vacia;
+  return {
+    items: cuerpo.items,
+    total: Number(cuerpo.total) || 0,
+    page: Number(cuerpo.page) || 1,
+    page_size: Number(cuerpo.page_size) || 12,
+    total_pages: Number(cuerpo.total_pages) || 0,
+    no_leidas: Number(cuerpo.no_leidas) || 0,
+  };
+}
 
 const TEXTO_RESULTADO: Record<ResultadoEntrega, string> = {
   ENTREGADO: "entregada",
@@ -53,6 +79,15 @@ export function ModoConductorPage() {
   const [aviso, setAviso] = useState("");
   const [errorGuardar, setErrorGuardar] = useState("");
   const [mapa, setMapa] = useState(false);
+  const [desdeCache, setDesdeCache] = useState(false);
+  const [bandeja, setBandeja] = useState<BandejaNotificaciones>({
+    items: [],
+    total: 0,
+    page: 1,
+    page_size: 12,
+    total_pages: 0,
+    no_leidas: 0,
+  });
   const avisoRef = useRef<HTMLOutputElement>(null);
   const motivoRef = useRef<HTMLTextAreaElement>(null);
   const enfocarAviso = useRef(false);
@@ -63,10 +98,21 @@ export function ModoConductorPage() {
       // durante 30 s una parada ya confirmada como pendiente.
       llamar<JornadaModo>("/modo/jornada", { cache: "no-cache" })
         .then((datos) => {
-          if (vigente()) setJornada(datos);
+          if (!vigente()) return;
+          setJornada(datos);
+          setDesdeCache(false);
+          setError("");
+          guardarJornada(datos);
         })
         .catch((err: unknown) => {
           if (!vigente()) return;
+          const cache = leerJornada();
+          if (cache) {
+            setJornada(cache.jornada);
+            setDesdeCache(true);
+            setError("");
+            return;
+          }
           setError(err instanceof ApiError ? err.message : "No se pudo cargar su ruta.");
         })
         .finally(() => {
@@ -75,14 +121,27 @@ export function ModoConductorPage() {
     [llamar],
   );
 
+  const cargarAvisos = useCallback(
+    (vigente: () => boolean) =>
+      llamar<unknown>("/modo/notificaciones", { cache: "no-cache" })
+        .then((datos) => {
+          if (vigente()) setBandeja(comoBandeja(datos));
+        })
+        .catch(() => {
+          if (vigente()) setBandeja(comoBandeja(null));
+        }),
+    [llamar],
+  );
+
   useEffect(() => {
     document.title = "Modo conductor · EcoLogística Lima";
     let vigente = true;
     void cargar(() => vigente);
+    void cargarAvisos(() => vigente);
     return () => {
       vigente = false;
     };
-  }, [cargar]);
+  }, [cargar, cargarAvisos]);
 
   useEffect(() => {
     if (aviso && enfocarAviso.current) {
@@ -129,18 +188,19 @@ export function ModoConductorPage() {
         method: "POST",
         body: JSON.stringify(preparado),
       });
-      setJornada((actual) =>
-        actual
-          ? {
-              ...actual,
-              paradas: actual.paradas.map((item) =>
-                item.id_detalle === parada.id_detalle
-                  ? { ...item, estado_entrega: respuesta.estado_entrega, motivo_fallo: respuesta.motivo_fallo ?? null }
-                  : item,
-              ),
-            }
-          : actual,
-      );
+      setJornada((actual) => {
+        if (!actual) return actual;
+        const actualizada = {
+          ...actual,
+          paradas: actual.paradas.map((item) =>
+            item.id_detalle === parada.id_detalle
+              ? { ...item, estado_entrega: respuesta.estado_entrega, motivo_fallo: respuesta.motivo_fallo ?? null }
+              : item,
+          ),
+        };
+        guardarJornada(actualizada);
+        return actualizada;
+      });
       setFormulario(null);
       enfocarAviso.current = true;
       setAviso(
@@ -160,6 +220,25 @@ export function ModoConductorPage() {
 
   const siguiente = jornada?.paradas.find((parada) => puedeConfirmar(parada.estado_entrega));
 
+  async function marcarLeida(avisoItem: NotificacionConductor) {
+    if (avisoItem.leida) return;
+    try {
+      const actualizada = await llamar<NotificacionConductor>(
+        `/modo/notificaciones/${avisoItem.id_notificacion}/leer`,
+        { method: "POST" },
+      );
+      setBandeja((actual) => ({
+        ...actual,
+        items: actual.items.map((item) =>
+          item.id_notificacion === actualizada.id_notificacion ? actualizada : item,
+        ),
+        no_leidas: Math.max(0, actual.no_leidas - 1),
+      }));
+    } catch {
+      // El aviso permanece no leído; no se bloquea la jornada.
+    }
+  }
+
   return (
     <>
       <header>
@@ -169,6 +248,41 @@ export function ModoConductorPage() {
           No incluye indicadores de gerencia.
         </p>
       </header>
+      <section className="panel bandeja-notificaciones" aria-labelledby="titulo-avisos">
+        <h2 id="titulo-avisos">Avisos</h2>
+        <p className="ayuda">
+          Cuando se le confirma o se re-optimiza una ruta, el aviso aparece aquí.
+          {bandeja.no_leidas > 0 ? ` Tiene ${bandeja.no_leidas} sin leer.` : ""}
+        </p>
+        {bandeja.items.length === 0 ? (
+          <p>No hay avisos por ahora.</p>
+        ) : (
+          <ul className="lista-avisos">
+            {bandeja.items.map((item) => (
+              <li key={item.id_notificacion} className={item.leida ? "aviso-leido" : "aviso-no-leido"}>
+                <p>
+                  <strong>{item.titulo}</strong>
+                  {item.leida ? "" : " (no leído)"}
+                </p>
+                <p>{item.cuerpo}</p>
+                <p className="muted">
+                  {fechaVisible(item.creado_en)} {horaVisible(item.creado_en)}
+                </p>
+                {item.leida ? null : (
+                  <button type="button" onClick={() => void marcarLeida(item)}>
+                    Marcar como leído
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      {desdeCache ? (
+        <Alerta id="alerta-offline">
+          Modo sin conexión: se muestra la última ruta conocida (puede estar desactualizada).
+        </Alerta>
+      ) : null}
       {error ? <Alerta id="alerta-modo">{error}</Alerta> : null}
       {cargando ? (
         <p className="jornada" role="status">

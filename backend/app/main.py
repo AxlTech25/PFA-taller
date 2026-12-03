@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.routes import (
+    auditoria,
     auth,
     catastro,
     clientes,
@@ -47,6 +48,7 @@ app.add_middleware(
 
 app.include_router(health.router)
 app.include_router(auth.router)
+app.include_router(auditoria.router)
 app.include_router(usuarios.router)
 app.include_router(vehiculos.router)
 app.include_router(conductores.router)
