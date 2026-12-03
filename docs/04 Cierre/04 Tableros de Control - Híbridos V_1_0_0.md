@@ -9,12 +9,12 @@
 
 # 04. Tableros de Control Híbridos (Hybrid Dashboards)
 
-- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Frecuencia de actualización:** quincenal según el Acta (CPI); este tablero refleja el corte del 03/12/2026 (America/Lima)  |  **Versión:** 1.0.2
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Frecuencia de actualización:** quincenal según el Acta (CPI); este tablero refleja el corte del 03/12/2026 (America/Lima)  |  **Versión:** 1.0.3
 
 ## 1. Justificación de Métricas (Principio Less is More)
 
 - **Necesidades de los interesados:** El PM y el docente de Taller de Proyectos 2 necesitan ver, en una sola vista, si el cierre híbrido llega a la fecha objetivo vigente (**04/12/2026**, registrada en Jira para el Sprint 6; la línea base documental del Acta situaba el Hito 4 el 13/12/2026) y si el producto en producción es demostrable. DistriRápido (patrocinador académico) necesita saber qué está operable y qué queda parcial, sin confundir los kilogramos de CO₂ **simulados** de la demostración con costos del proyecto, ni la zona SIMULADA del Centro Histórico con un límite oficial. El equipo necesita un semáforo claro del presupuesto, del avance informado y de lo que sigue pendiente de credencial.
-- **Criterios de selección de KPIs:** Se muestran pocos indicadores, cada uno con dueño y fuente. **Predictivos:** hitos del Acta, fecha objetivo de cierre vigente, BAC, costo real, valor ganado, CPI, reserva y porcentaje gastado. **Adaptativos:** software en producción, pruebas en verde, SUS documentado, radiadores de Jira. Se excluyen de este tablero las series de combustible y CO₂ de la operación de demostración (viven en el PDF de sostenibilidad y se etiquetan siempre como simuladas). No se grafican SPI ni valor planificado: esos datos no fueron informados.
+- **Criterios de selección de KPIs:** Se muestran pocos indicadores, cada uno con dueño y fuente. **Predictivos:** hitos del Acta, fecha objetivo de cierre vigente, BAC, valor planificado, costo real, valor ganado, CPI, SPI, reserva y porcentaje gastado. **Adaptativos:** software en producción, pruebas en verde, SUS documentado, radiadores de Jira. Se excluyen de este tablero las series de combustible y CO₂ de la operación de demostración (viven en el PDF de sostenibilidad y se etiquetan siempre como simuladas).
 
 ## 2. Tabla Semáforo (RAG Chart) por Componente
 
@@ -25,7 +25,7 @@ Umbral de lectura: 🟢 entregable cumplido con evidencia en el repositorio o en
 | Línea base de alcance (Acta, requisitos, backlog 156 SP) | Predictivo + adaptativo | 🟢 Verde | Acta V_1_0_7, transformación a ágil V_1_0_10 y cronograma V_1_0_6. El software previsto para los sprints 1 a 6 está en producción, con adiciones posteriores (rol de cliente, catastro, edición de pedidos, restricción diésel con zona SIMULADA, avisos en la aplicación, consulta de auditoría, uso mínimo sin conexión) ya desplegadas. |
 | Hitos 1–3 | Predictivo | 🟡 Ámbar | Hitos 1 y 2 ocurrieron con desfase de trabajo en el Sprint 1 (+15 d) y en el Sprint 2 (+2 d). Hito 3 (12/11): desarrollo adelantado (18/10), producción el 20/11 (+8 d). |
 | Cierre / entrega (fecha objetivo 04/12/2026) | Predictivo | 🟡 Ámbar | Fecha no vencida (un día después de este corte). La línea base documental situaba el Hito 4 el 13/12/2026. El software está listo. El tráfico en vivo y el correo al conductor siguen **Pendiente de credencial**. |
-| Presupuesto y desempeño de costo (BAC S/ 13,000, CPI ≥ 0.9) | Predictivo | 🟢 Verde | AC = S/ 10,940.00 (84.15 % del BAC). EV = S/ 11,960.00 (avance 92 %, información del equipo). CV = + S/ 1,020.00. CPI = 1.09 (mayor que 0.9; el objetivo del Acta se cumple). Reserva usada: S/ 0.00 de S/ 1,500. El valor planificado y el SPI siguen Pendiente. Fuente del AC y del avance: información del equipo (sin comprobantes en el repositorio). |
+| Presupuesto y desempeño de costo (BAC S/ 13,000, CPI ≥ 0.9) | Predictivo | 🟢 Verde | PV = S/ 13,000.00 (100 % del BAC, según el cronograma del equipo: a la fecha de corte todo lo planificado debería estar hecho; el tráfico en vivo y el correo al conductor, Pendiente de credencial, no reducen el PV). EV = S/ 11,960.00 (avance 92 %). AC = S/ 10,940.00 (84.15 % del BAC). SV = − S/ 1,040.00. SPI = 0.92. CV = + S/ 1,020.00. CPI = 1.09 (mayor que 0.9; el objetivo del Acta se cumple). EAC (BAC / CPI) = S/ 11,891. Reserva usada: S/ 0.00 de S/ 1,500. Fuente del AC y del avance: información del equipo (sin comprobantes en el repositorio). |
 | Producto en producción | Adaptativo | 🟢 Verde | Sitio y servicio públicos desde el 20/11/2026. Catastro oficial de cuatro distritos cargado el 02/12/2026 a las 18:50 (America/Lima). |
 | Calidad de pruebas automáticas y Lighthouse | Adaptativo | 🟢 Verde | Las correcciones de finales de noviembre y del 02/12 y 03/12 quedaron verificadas al incorporarse. Umbral CLS del flujo: 0.02 (no se modifica en este cierre). |
 | Usabilidad (SUS) | Adaptativo | 🟡 Ámbar | Media oficial 68.33 (umbral 68) el 20/11, nueve estudiantes, con salvedades del acta. No hay una pasada con roles de operación. |
@@ -35,19 +35,19 @@ Umbral de lectura: 🟢 entregable cumplido con evidencia en el repositorio o en
 
 ### 3.1 Tendencias de Variación y Valor Ganado (Líneas)
 
-No hay una serie histórica de valor planificado, valor ganado ni costo real por hito en los documentos de planificación. No se fabrica una curva a lo largo del tiempo. Sí se pueden mostrar el BAC (constante), el costo real y el valor ganado **al corte**.
+No hay una serie histórica de valor planificado, valor ganado ni costo real por hito en los documentos de planificación. No se fabrica una curva a lo largo del tiempo. Sí se pueden mostrar el BAC, el PV, el EV y el AC **al corte**. El PV al corte coincide con el BAC (S/ 13,000) porque se toma como el 100 % de esa línea base.
 
 ```mermaid
 xychart-beta
-    title "EVM al 03/12/2026: BAC, EV y AC al corte (PV Pendiente)"
+    title "EVM al 03/12/2026: BAC, PV, EV y AC al corte"
     x-axis ["Hito 1 02/09", "Hito 2 29/09", "Hito 3 12/11", "Corte 03/12", "Cierre 04/12"]
     y-axis "Soles (PEN)" 0 --> 13000
-    line "BAC (linea base)" [13000, 13000, 13000, 13000, 13000]
+    line "BAC y PV al corte" [13000, 13000, 13000, 13000, 13000]
     line "EV al corte" [11960, 11960, 11960, 11960, 11960]
     line "AC al corte" [10940, 10940, 10940, 10940, 10940]
 ```
 
-**Interpretación:** La línea horizontal superior es el BAC de S/ 13,000, constante porque no hubo un segundo reajuste de monto. Las líneas de EV (S/ 11,960) y de AC (S/ 10,940) son el valor al 03/12; no representan una trayectoria mes a mes, porque no hay un libro histórico por hito. El valor planificado no se dibuja. Las fechas del eje son las de los hitos 1–3, este corte y la fecha objetivo de cierre vigente (04/12/2026).
+**Interpretación:** La línea superior es el BAC de S/ 13,000, que al corte coincide con el PV (100 % del BAC, según el cronograma del equipo). Las líneas de EV (S/ 11,960) y de AC (S/ 10,940) son el valor al 03/12; no representan una trayectoria mes a mes, porque no hay un libro histórico por hito. Las fechas del eje son las de los hitos 1–3, este corte y la fecha objetivo de cierre vigente (04/12/2026).
 
 ### 3.2 Presupuesto y costo real por categoría
 
@@ -86,9 +86,9 @@ timeline
 
 ### 3.4 Relación costo-cronograma (SPI frente a CPI)
 
-**Imagen:** no se genera un gráfico de burbujas. Falta el SPI (no hay valor planificado al corte), así que no se calcula el producto SPI × CPI ni se afirma un cuadrante.
+**Imagen:** no se genera un gráfico de burbujas; el punto se describe con los dos índices ya calculados.
 
-**Interpretación:** El CPI acumulado sí está disponible (1.09) y cumple el umbral del Acta (al menos 0.9). El punto (SPI, CPI) sigue **Pendiente** hasta que exista el valor planificado.
+**Interpretación:** El punto al corte es SPI = 0.92 y CPI = 1.09. El desempeño de costo cumple el umbral del Acta (al menos 0.9) y queda por encima de 1 (se ha gastado menos que el valor ganado). El desempeño de cronograma queda por debajo de 1: el valor ganado (92 %) es inferior al valor planificado (100 % del BAC).
 
 ### 3.5 Medidores de estado (conteo del semáforo y presupuesto consumido)
 
@@ -110,6 +110,6 @@ xychart-beta
     bar [10940, 2060]
 ```
 
-**Interpretación:** Hay cuatro componentes en verde (línea de alcance, presupuesto y CPI, producción, pruebas), cuatro en ámbar (hitos 1–3, cierre 04/12 aún no vencido, SUS, requisitos parciales de tráfico, correo y disponibilidad) y ninguno en rojo. El medidor de presupuesto muestra S/ 10,940 consumidos y S/ 2,060 no usados respecto del BAC (84.15 % gastado). El CPI es 1.09. El valor planificado y el SPI no se grafican.
+**Interpretación:** Hay cuatro componentes en verde (línea de alcance, presupuesto y CPI, producción, pruebas), cuatro en ámbar (hitos 1–3, cierre 04/12 aún no vencido, SUS, requisitos parciales de tráfico, correo y disponibilidad) y ninguno en rojo. El medidor de presupuesto muestra S/ 10,940 consumidos y S/ 2,060 no usados respecto del BAC (84.15 % gastado). El CPI es 1.09 y el SPI es 0.92. El PV al corte es S/ 13,000 (100 % del BAC).
 
-**Fuentes:** presupuesto V_1_0_2, Acta V_1_0_7, cronograma V_1_0_6, acta SUS, carga del catastro del 02/12/2026, información del equipo sobre costos y avance (sin comprobantes en el repositorio), fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+**Fuentes:** presupuesto V_1_0_2, Acta V_1_0_7, cronograma V_1_0_6, acta SUS, carga del catastro del 02/12/2026, información del equipo sobre costos y avance (sin comprobantes en el repositorio), cronograma del equipo para el PV al 100 % del BAC al corte, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
