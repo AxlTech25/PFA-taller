@@ -2,17 +2,17 @@
 
 | 01 Estado | 02 Variación | 03 EVM | 04 Tableros | 05 Radiadores | 06 Reporte final | 07 Lecciones |
 |---|---|---|---|---|---|---|
-| [01](./01%20Reporte%20de%20Estado%20V_1_0_7.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_7.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_4.md) |
+| [01](./01%20Reporte%20de%20Estado%20V_1_0_7.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_8.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md) |
 
 # UNIVERSIDAD CONTINENTAL
 ## Taller de Proyectos 2 — Escuela Profesional de Ingeniería de Sistemas e Informática
 
 # 05. Radiadores de Información (Information Radiators)
 
-- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Marco ágil utilizado:** Scrum híbrido (sprints de 2 semanas, backlog y tablero en Jira Software, key ECO, fecha objetivo de cierre **04/12/2026** registrada en Jira para el Sprint 6; el Acta ya registra esa fecha; antes el Hito 4 era el 13/12/2026) combinado con hitos predictivos del Acta  |  **Versión:** 1.0.4
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Marco ágil utilizado:** Scrum híbrido (sprints de 2 semanas, backlog y tablero en Jira Software, key ECO, fecha objetivo de cierre **04/12/2026** registrada en Jira para el Sprint 6; el Acta ya registra esa fecha; antes el Hito 4 era el 13/12/2026) combinado con hitos predictivos del Acta  |  **Versión:** 1.0.5
 - **Fecha de corte:** 03/12/2026 (America/Lima)
 
-> Este documento reúne los radiadores de información del proyecto. Con lectura de Jira del 03/12/2026 (solo lectura) se incorporan la gráfica de trabajo pendiente (burndown) del Sprint 6, la gráfica de trabajo hecho (burnup) del Sprint 6, el informe de velocidad de los seis sprints y el estado del backlog. El Sprint 6, ya cerrado, se documenta con la vista de lista de Jira al 03/12/2026 (el tablero Kanban ya no muestra ese sprint). El Mood Chart sigue sin datos porque no hubo un pulso de ánimo del equipo. No se asignan estados de ánimo por integrante.
+> Este documento reúne los radiadores de información del proyecto. Con lectura de Jira del 03/12/2026 (solo lectura) se incorporan la gráfica de trabajo pendiente (burndown) del Sprint 6, la gráfica de trabajo hecho (burnup) del Sprint 6, el informe de velocidad de los seis sprints y el estado del backlog. El Sprint 6, ya cerrado, se documenta con la vista de lista de Jira al 03/12/2026 (el tablero Kanban ya no muestra ese sprint). El Mood Chart de la sección 4 reúne valores estimados por el equipo a partir del feedback cualitativo de cada sprint (reconstrucción, no una encuesta registrada en el momento).
 
 ## 1. Burndown Chart (Trabajo restante)
 
@@ -153,21 +153,26 @@ Capturas tomadas durante la planificación (no son el estado del 03/12/2026):
 
 ## 4. Mood Chart (Estado de Ánimo del Equipo)
 
-No hay mediciones diarias ni por sprint de ánimo en el repositorio. **No se rellenan celdas con valores inventados.** El PM o el equipo puede completar esta tabla en una revisión posterior tras un pulso de cierre (una escala acordada, por ejemplo 1–5, aplicada a todos los sprints o solo al cierre).
+Valores estimados por el equipo a partir del feedback cualitativo de cada sprint (reconstrucción, no una encuesta registrada en el momento). Escala de 1 a 5.
 
 Integrantes y roles: [presupuesto V_1_0_4](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_4.md) y README.
 
 | Integrante / Rol | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Sprint 6 / cierre |
-|---|---|---|---|---|---|---|
-| Carhuapoma Fano, Eilene Elizabeth — PM / Líder | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
-| Cruz Salazar, Jorge Luiz — Arquitecto / Integrador | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
-| Estrada Flores, Axel Sebastian — Full-Stack / QA | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
-| Huaman Baldeon, Katheryn Elena — Frontend / UI-UX | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
-| Leon Taza, Brayan Angel — BD / Junior Developer | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+|---|---:|---:|---:|---:|---:|---:|
+| Carhuapoma Fano, Eilene Elizabeth — PM / Líder | 3 | 3 | 4 | 4 | 4 | 3 |
+| Cruz Salazar, Jorge Luiz — Arquitecto / Integrador | 3 | 2 | 3 | 4 | 4 | 3 |
+| Estrada Flores, Axel Sebastian — Full-Stack / QA | 3 | 3 | 4 | 4 | 4 | 3 |
+| Huaman Baldeon, Katheryn Elena — Frontend / UI-UX | 3 | 3 | 4 | 4 | 4 | 3 |
+| Leon Taza, Brayan Angel — BD / Junior Developer | 3 | 2 | 3 | 4 | 4 | 3 |
+| **Promedio del equipo** | **3.0** | **2.6** | **3.6** | **4.0** | **4.0** | **3.0** |
 
-La plantilla de la consigna muestra columnas hasta «Sprint Final»; se añadieron S4 y S5 porque el proyecto tiene seis sprints. Si el docente exige exactamente cuatro columnas, el equipo puede condensar S4–S6 en «Sprint Final» cuando tenga los pulsos.
+![Gráfico de línea del promedio de ánimo del equipo por sprint](./imagenes/mood-chart-promedio-equipo.png)
 
-**Interpretación del clima laboral:** Pendiente de datos cuantitativos. Cualitativamente, las retrospectivas escritas de Sprints 1–4 no registran un conflicto interpersonal; sí registran presión de calendario (S1), acciones que no se retoman en el planning siguiente (S2) y tensión de calidad (cobertura, Railway, mediciones). Eso no se traduce aquí a un score por persona.
+*Fuente: valores estimados por el equipo, escala 1–5. El gráfico muestra solo el promedio.*
+
+La plantilla de la consigna muestra columnas hasta «Sprint Final»; se añadieron S4 y S5 porque el proyecto tiene seis sprints.
+
+**Interpretación del clima laboral:** En los dos primeros sprints el equipo experimentó mayor dificultad debido a la curva de aprendizaje de Jira y a la carga de documentación y planeación del sistema, lo que se refleja en puntuaciones más bajas. A partir del Sprint 3 se observa una recuperación del estado de ánimo. En el Sprint 6 / cierre se registra un descenso moderado asociado al estrés por la entrega del producto en la fecha objetivo.
 
 ## 5. Tableros de Retrospectiva
 
@@ -182,9 +187,9 @@ El Sprint 5 no tiene retrospectiva en su carpeta (solo mediciones de rendimiento
 
 - **Lo que funcionó bien:** Vertical slice con CI desde el Sprint 1; acuerdo de puerto 5433 y `.gitattributes` LF; en S3 se corrigió la lectura de coberturas para SonarQube; en S4 se llevó a cero el audit de npm y se sostuvo Vitest tras saltos de versión; a partir del 20/11 el producto quedó en producción y el CI (e2e, Lighthouse, CodeQL) se usó como radiador real de calidad.
 - **Oportunidades de mejora:** Inspeccionar el burndown en el Daily (S1); no dejar acciones de retrospectiva fuera del sprint sin SP (S2, IMP-04); generar reportes de cobertura antes de SonarQube (S3); no dar por cerrado un ambiente de nube solo porque está «descrito» (S4, Railway aún pendiente el 20/11 en aquella acta, resuelto el mismo día en código).
-- **Acciones implementadas (con evidencia posterior):** Puerto 5433 y aviso CRLF/LF en el README (A6, S1). CodeQL y producción: cerrados el 20/11/2026 (IMP-04 y cronograma V_1_0_7), aunque el registro de impedimentos del Sprint 1 no se re-versionó. Playwright y acta SUS: existentes en la carpeta del Sprint 4 (las acciones del 20/11 que las daban por no hechas se cumplieron el mismo día o inmediatamente después). El detalle consolidado pasa al [reporte 07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_4.md).
+- **Acciones implementadas (con evidencia posterior):** Puerto 5433 y aviso CRLF/LF en el README (A6, S1). CodeQL y producción: cerrados el 20/11/2026 (IMP-04 y cronograma V_1_0_7), aunque el registro de impedimentos del Sprint 1 no se re-versionó. Playwright y acta SUS: existentes en la carpeta del Sprint 4 (las acciones del 20/11 que las daban por no hechas se cumplieron el mismo día o inmediatamente después). El detalle consolidado pasa al [reporte 07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md).
 
-**Fuentes:** evidencias Jira de planificación, lectura de Jira del 03/12/2026 (gráfica de trabajo pendiente, gráfica de trabajo hecho, informe de velocidad, backlog del tablero ECO y vista de lista del Sprint 6; solo lectura), retrospectivas S1–S4, cronograma V_1_0_7, impedimentos S1, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+**Fuentes:** evidencias Jira de planificación, lectura de Jira del 03/12/2026 (gráfica de trabajo pendiente, gráfica de trabajo hecho, informe de velocidad, backlog del tablero ECO y vista de lista del Sprint 6; solo lectura), retrospectivas S1–S4, cronograma V_1_0_7, impedimentos S1, valores estimados del Mood Chart aportados por el equipo, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
 
 ## Historial de control de cambios
 
@@ -193,3 +198,4 @@ El Sprint 5 no tiene retrospectiva en su carpeta (solo mediciones de rendimiento
 | 1.0.2 | 03/12/2026 | Equipo EcoLogística Lima | Se incorporan las capturas de Jira con su análisis: gráfica de trabajo pendiente (burndown) y gráfica de trabajo hecho (burnup) del Sprint 6, informe de velocidad de los sprints 1 a 6 y backlog con ECO-42 y ECO-43. Se explica la diferencia entre el 92 % de valor ganado y el 97 % en story points, y entre 156 y 164 SP. |
 | 1.0.3 | 03/12/2026 | Equipo EcoLogística Lima | Se incorpora la vista de lista del Sprint 6 al 03/12/2026 (8 de 8 ítems en Finalizada) en lugar del tablero Kanban, que ya no muestra el sprint cerrado, y se explica que la columna Resolución aparece «Sin resolver» por el flujo de Jira, no por un error del trabajo. |
 | 1.0.4 | 03/12/2026 | Equipo EcoLogística Lima | Se retira la frase que decía que el documento de planificación no se re-versionó: el Acta, el cronograma y los artefactos de Jira ya están actualizados. Se enlazan las fechas reales de los sprints en Jira y el detalle de los ítems añadidos (164 SP). Los siete epics figuran en Finalizada según la consulta de Jira del 03/12. |
+| 1.0.5 | 03/12/2026 | Equipo EcoLogística Lima | Se incorpora el Mood Chart con valores estimados por el equipo (escala 1–5; reconstrucción a partir del feedback cualitativo, no una encuesta registrada en el momento), el promedio por sprint y un gráfico de línea. |

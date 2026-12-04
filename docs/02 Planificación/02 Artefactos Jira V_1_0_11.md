@@ -185,7 +185,7 @@ Lectura de Jira (proyecto ECO) del 03/12/2026, solo lectura. Las claves de la ta
 | ECO-42 | Tráfico en vivo | Tareas por hacer | **Pendiente de credencial.** Backlog, sin sprint ni estimación |
 | ECO-43 | Correo al conductor SMTP | Tareas por hacer | **Pendiente de credencial.** Backlog, sin sprint ni estimación |
 
-La estimación en SP de cada ítem añadido no se reparte aquí porque la lectura de Jira no la entrega; la suma total (164) sí es la que muestra el proyecto. El ECO Sprint 7 existe sin ítems. Las gráficas y el análisis de velocidad están en [05 Radiadores de Información](../04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md).
+La estimación en SP de cada ítem añadido no se reparte aquí porque la lectura de Jira no la entrega; la suma total (164) sí es la que muestra el proyecto. El ECO Sprint 7 existe sin ítems. Las gráficas y el análisis de velocidad están en [05 Radiadores de Información](../04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md).
 
 ---
 
