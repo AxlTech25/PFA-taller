@@ -2,19 +2,19 @@
 
 | 01 Estado | 02 Variación | 03 EVM | 04 Tableros | 05 Radiadores | 06 Reporte final | 07 Lecciones |
 |---|---|---|---|---|---|---|
-| [01](./01%20Reporte%20de%20Estado%20V_1_0_7.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_8.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md) |
+| [01](./01%20Reporte%20de%20Estado%20V_1_0_7.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_8.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_9.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md) |
 
 # UNIVERSIDAD CONTINENTAL
 ## Taller de Proyectos 2 — Escuela Profesional de Ingeniería de Sistemas e Informática
 
 # 03. Reporte de Análisis de Valor Ganado - EVM (Earned Value Analysis Report)
 
-- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Presupuesto hasta la conclusión (BAC):** S/ 13,000.00  |  **Estado general:** se informan PV, EV, AC, SV, CV, SPI, CPI y la EAC de la fórmula BAC / CPI al corte del 03/12/2026  |  **Versión:** 1.0.7
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Presupuesto hasta la conclusión (BAC):** S/ 13,000.00  |  **Estado general:** se informan PV, EV, AC, SV, CV, SPI, CPI y la EAC de la fórmula BAC / CPI al corte del 03/12/2026  |  **Versión:** 1.0.8
 - **Fecha de corte:** 03/12/2026 (America/Lima)
 - **Acumulado de referencia anterior:** 26/11/2026 (cierre del Sprint 5)
 - **Fecha objetivo de cierre:** 04/12/2026 (registrada en Jira para el Sprint 6; el Acta V_1_0_8 y el cronograma V_1_0_7 ya la incorporan y su historial conserva la fecha anterior del Hito 4, el 13/12/2026)
 
-**Fuente del BAC:** [04 Presupuesto del proyecto V_1_0_4](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_4.md) e [Acta de constitución V_1_0_7](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_8.md). Desglose de la línea base: recursos humanos S/ 10,000 + hardware y software S/ 1,000 + servicios externos S/ 500 + contingencia S/ 1,500. Subtotal sin reserva: S/ 11,500. Moneda: PEN. El techo de S/ 500,000 de una consigna genérica **no** se usa como BAC.
+**Fuente del BAC:** [04 Presupuesto del proyecto V_1_0_4](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_4.md) e [Acta de constitución V_1_0_8](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_8.md). Desglose de la línea base: recursos humanos S/ 10,000 + hardware y software S/ 1,000 + servicios externos S/ 500 + contingencia S/ 1,500. Subtotal sin reserva: S/ 11,500. Moneda: PEN. El techo de S/ 500,000 de una consigna genérica **no** se usa como BAC.
 
 **Fuente del costo y del avance:** información del equipo (sin comprobantes en el repositorio). El equipo indica un 92 % de avance o completitud al 03/12/2026 (EV = S/ 11,960.00) y un 75 % al 26/11/2026 (EV = S/ 9,750.00). El PV y el AC al 26/11 son una **estimación** (véase la nota); no una medición registrada.
 
@@ -103,3 +103,4 @@ BAC = S/ 13,000.00. CPI acumulado al 03/12 = 11,960 / 10,880 ≈ 1.0993 (1.10 si
 | 1.0.5 | 03/12/2026 | Equipo EcoLogística Lima | Se incorporan los valores **estimados** del acumulado al 26/11/2026 (PV, AC, SV, CV, SPI y CPI) y se conserva el EV de esa fecha como dato del equipo. |
 | 1.0.6 | 03/12/2026 | Equipo EcoLogística Lima | El AC estimado al 26/11 pasa de S/ 10,010 a **S/ 10,119**, calculado con los supuestos del equipo: recursos humanos asignados de forma lineal por días (85 de 92 días), S/ 640 de dominio, Vercel y Railway pagados juntos el 30/10/2026 y S/ 240 de Cursor (S/ 80 por mes, de septiembre a noviembre). Se recalculan CV (− S/ 369) y CPI (≈ 0.96) al 26/11. |
 | 1.0.7 | 03/12/2026 | Equipo EcoLogística Lima | Se añade la columna «Periodo actual» (27/11–03/12) con sus diferencias y su aviso de que parte de una base estimada. Se refuerza la justificación de la fórmula 1 de EAC frente a un SPI de 0.92, con la variación a la conclusión de las tres fórmulas. Se alinea la nota del PV al 100 % con el cierre vigente (04/12) y el cierre del Sprint 6 en Jira. Se aclara el redondeo del PV al 26/11. |
+| 1.0.8 | 03/12/2026 | Equipo EcoLogística Lima | Se corrige el texto visible del enlace al Acta: V_1_0_8 (coincidía el archivo, no la etiqueta). |

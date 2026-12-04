@@ -13,8 +13,10 @@ Calendario completo: [05 Cronograma de sprints V_1_0_7.md](../02%20Planificaci%C
 | 3 | 16/10/2026 | 29/10/2026 | Cobertura Lima Este (migración 004); jornada 8 h; worker Redis 202; vecino más cercano; CodeQL | [Sprint 3/](./Sprint%203/) |
 | 4 | 30/10/2026 | 12/11/2026 | AG DEAP 150×15; inicio mapa Leaflet; inicio dashboard (Hito 3 el 12/11) | [Sprint 4/](./Sprint%204/) |
 | 5 | 13/11/2026 | 26/11/2026 | Zonas y ruta alternativa; factor árboles RN-018; modo conductor; WCAG; payload 2G/3G | [Sprint 5/](./Sprint%205/) |
-| 6 | 27/11/2026 | 10/12/2026 | Re-opt; PDF; confirmar entrega; compensación; US-009 (Could) | — |
-| Cierre (Hito 4) | 11/12/2026 | 13/12/2026 | UAT, documentación y presentación | — |
+| 6 | 28/11/2026 | 04/12/2026 | Re-opt; PDF; confirmar entrega; compensación; US-009 (Could) | — |
+| Cierre (Hito 4) | 04/12/2026 | 04/12/2026 | Documentación y cierre | — |
+
+Las fechas del Sprint 6 y del Hito 4 son las vigentes: el Sprint 6 termina el **04/12/2026** en Jira y el cierre es ese mismo día (antes, Sprint 6 del 27/11 al 10/12 y cierre del 11/12 al 13/12). El detalle está en el cronograma.
 
 ## Sprint 5
 
