@@ -17,4 +17,8 @@ El video se guarda en esta carpeta con el nombre `EcoLogistica_Lima_Video.mp4`:
 
 [EcoLogistica_Lima_Video.mp4](./EcoLogistica_Lima_Video.mp4)
 
+GitHub no reproduce el video en la página por su tamaño (56.7 MB); se puede descargar desde el enlace anterior o verlo en línea en Google Drive:
+
+[Ver el video en Google Drive](https://drive.google.com/drive/folders/1bgQbtrF9ymDJb4DDZFEc6c5LLhsJs1_W?usp=sharing)
+
 [← Volver al README Principal](../../README.md)

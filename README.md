@@ -175,7 +175,7 @@ Carpeta: [`docs/03 Implementación/Sprint 1/`](./docs/03%20Implementaci%C3%B3n/S
 
 Reportes de estado, variación, valor ganado, tableros híbridos, radiadores ágiles, reporte final y lecciones aprendidas, según la consigna final de Taller de Proyectos 2. Carpeta: [`docs/04 Cierre/`](./docs/04%20Cierre/). Corte de esta versión: 03/12/2026. El Hito 4 vigente es el **04/12/2026**.
 
-**Video del proyecto** (~5 minutos: Elevator Pitch y demostración técnica): carpeta [`docs/05 Video proyecto/`](./docs/05%20Video%20proyecto/), archivo [EcoLogistica_Lima_Video.mp4](./docs/05%20Video%20proyecto/EcoLogistica_Lima_Video.mp4).
+**Video del proyecto** (~5 minutos: Elevator Pitch y demostración técnica): carpeta [`docs/05 Video proyecto/`](./docs/05%20Video%20proyecto/), archivo [EcoLogistica_Lima_Video.mp4](./docs/05%20Video%20proyecto/EcoLogistica_Lima_Video.mp4) (también en [Google Drive](https://drive.google.com/drive/folders/1bgQbtrF9ymDJb4DDZFEc6c5LLhsJs1_W?usp=sharing)).
 
 | # | Artefacto | Qué contiene | Archivo |
 |---|---|---|---|
