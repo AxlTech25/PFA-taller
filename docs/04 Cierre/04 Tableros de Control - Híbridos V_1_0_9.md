@@ -2,7 +2,7 @@
 
 | 01 Estado | 02 Variación | 03 EVM | 04 Tableros | 05 Radiadores | 06 Reporte final | 07 Lecciones |
 |---|---|---|---|---|---|---|
-| [01](./01%20Reporte%20de%20Estado%20V_1_0_7.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_7.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_4.md) |
+| [01](./01%20Reporte%20de%20Estado%20V_1_0_7.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_8.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md) |
 
 # UNIVERSIDAD CONTINENTAL
 ## Taller de Proyectos 2 — Escuela Profesional de Ingeniería de Sistemas e Informática
@@ -29,7 +29,7 @@ Umbral de lectura: 🟢 entregable cumplido con evidencia en el repositorio o en
 | Producto en producción | Adaptativo | 🟢 Verde | Sitio y servicio públicos desde el 20/11/2026. Catastro oficial de cuatro distritos cargado el 02/12/2026 a las 18:50 (America/Lima). |
 | Calidad de pruebas automáticas y Lighthouse | Adaptativo | 🟢 Verde | Las correcciones de finales de noviembre y del 02/12 y 03/12 quedaron verificadas al incorporarse. Umbral CLS del flujo: 0.02 (no se modifica en este cierre). |
 | Usabilidad (SUS) | Adaptativo | 🟡 Ámbar | Media oficial 68.33 (umbral 68) el 20/11, nueve estudiantes, con salvedades del acta. No hay una pasada con roles de operación. |
-| Alcance parcial (tráfico en vivo real, correo al conductor, disponibilidad 99,5 %) | Predictivo (requisitos de producto) | 🟡 Ámbar | Tráfico en vivo real y correo al conductor: **Pendiente de credencial**, alcance parcial (la interfaz y la bandeja de avisos sí están; no se inventan datos de tráfico ni se envía correo sin credencial). Disponibilidad 99,5 %: no medida. Los pendientes de producto del corte 02/12 ya resueltos (diésel en Centro Histórico con zona SIMULADA, avisos, consulta de auditoría, uso mínimo sin conexión) se detallan en el [reporte final](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_7.md). |
+| Alcance parcial (tráfico en vivo real, correo al conductor, disponibilidad 99,5 %) | Predictivo (requisitos de producto) | 🟡 Ámbar | Tráfico en vivo real y correo al conductor: **Pendiente de credencial**, alcance parcial (la interfaz y la bandeja de avisos sí están; no se inventan datos de tráfico ni se envía correo sin credencial). Disponibilidad 99,5 %: no medida. Los pendientes de producto del corte 02/12 ya resueltos (diésel en Centro Histórico con zona SIMULADA, avisos, consulta de auditoría, uso mínimo sin conexión) se detallan en el [reporte final](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_8.md). |
 
 **Pendientes de credencial en Jira:** el tráfico en vivo real y el correo al conductor figuran como tickets ECO-42 y ECO-43 en el backlog, en «Tareas por hacer», sin sprint ni estimación. El ECO Sprint 7 está vacío.
 
@@ -143,7 +143,7 @@ timeline
     03/12/2026 : Correccion de la pestana Auditoria
 ```
 
-**Interpretación:** El trabajo adaptativo se concentró, en el producto, a partir de octubre y tuvo un lote denso del 20/11 al 29/11, ya dentro o junto a las ventanas de los sprints 5 y 6, más los incrementos del 02/12 y 03/12. El cierre predictivo (fecha objetivo 04/12/2026) todavía no aparece como entrega. El flujo de Jira se lee en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md): la gráfica de trabajo pendiente del Sprint 6 baja de 26 SP a 0 el 3/12, en pocos escalones, porque los ítems se cerraron en bloque. Por eso la curva no es una evolución diaria. El tablero Kanban del Sprint 6, ya cerrado, ya no se muestra; en su lugar, el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md) incluye la vista de lista del Sprint 6 al 03/12/2026, con los 8 ítems en Finalizada.
+**Interpretación:** El trabajo adaptativo se concentró, en el producto, a partir de octubre y tuvo un lote denso del 20/11 al 29/11, ya dentro o junto a las ventanas de los sprints 5 y 6, más los incrementos del 02/12 y 03/12. El cierre predictivo (fecha objetivo 04/12/2026) todavía no aparece como entrega. El flujo de Jira se lee en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md): la gráfica de trabajo pendiente del Sprint 6 baja de 26 SP a 0 el 3/12, en pocos escalones, porque los ítems se cerraron en bloque. Por eso la curva no es una evolución diaria. El tablero Kanban del Sprint 6, ya cerrado, ya no se muestra; en su lugar, el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) incluye la vista de lista del Sprint 6 al 03/12/2026, con los 8 ítems en Finalizada.
 
 ### 3.4 Relación costo-cronograma (SPI frente a CPI)
 
@@ -198,7 +198,7 @@ xychart-beta
 | Sprint 6 | 0 | 26 |
 | **Promedio completado** | — | **26.5** |
 
-**Interpretación:** Jira estima 164 SP y 159 están en Finalizada (**97 %**). Sin ECO-38, duplicado de ECO-39 y cerrado por el equipo, el avance en SP es del **100 %**. La línea base documental dice 156 SP; Jira suma 8 más porque el Sprint 2 se cargó con 29 SP y se añadieron los ítems ECO-37, ECO-39, ECO-40 y ECO-41. Los sprints 4 y 6 muestran «confirmado 0» porque sus ítems se asignaron después de iniciar el sprint. El Sprint 2 se creó y cerró casi de inmediato, porque las tareas se cargaron tarde en Jira por dificultades con la herramienta, aunque el avance del sistema ya estaba hecho. El Sprint 3 se cerró fuera de su fecha. Detalle y gráficas en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md).
+**Interpretación:** Jira estima 164 SP y 159 están en Finalizada (**97 %**). Sin ECO-38, duplicado de ECO-39 y cerrado por el equipo, el avance en SP es del **100 %**. La línea base documental dice 156 SP; Jira suma 8 más porque el Sprint 2 se cargó con 29 SP y se añadieron los ítems ECO-37, ECO-39, ECO-40 y ECO-41. Los sprints 4 y 6 muestran «confirmado 0» porque sus ítems se asignaron después de iniciar el sprint. El Sprint 2 se creó y cerró casi de inmediato, porque las tareas se cargaron tarde en Jira por dificultades con la herramienta, aunque el avance del sistema ya estaba hecho. El Sprint 3 se cerró fuera de su fecha. Detalle y gráficas en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md).
 
 **Nota: 92 % frente a 97 %.** El 92 % de avance de los reportes es **valor ganado** (EV / BAC = S/ 11,960 / S/ 13,000), una medida en soles de costo asignado. El 97 % (o 100 %) es el avance **en story points** de Jira. Son medidas distintas y no se igualan.
 
