@@ -16,12 +16,12 @@ Plataforma web de optimización de rutas sostenibles (VRPTW + Green VRP) para Di
 
 **Repositorio:** [AxlTech25/PFA-taller](https://github.com/AxlTech25/PFA-taller)  
 **Enfoque de gestión:** Híbrido (predictivo + ágil)  
-**Duración del MVP:** 6 sprints + cierre (02/09/2026 – 13/12/2026)  
+**Duración del MVP:** 6 sprints + cierre (02/09/2026 – 04/12/2026; el plan anterior llegaba al 13/12/2026)  
 **Versión objetivo:** `v1.0.0-MVP`
 
 ### Cronograma de sprints
 
-Calendario vigente: [`05 Cronograma de sprints V_1_0_6.md`](./docs/02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_6.md). El Sprint 3 arranca el **16/10/2026**.
+Calendario vigente: [`05 Cronograma de sprints V_1_0_7.md`](./docs/02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_7.md). El Sprint 3 arranca el **16/10/2026**.
 
 | Sprint | Inicio | Fin | Hito |
 |---|---|---|---|
@@ -30,8 +30,10 @@ Calendario vigente: [`05 Cronograma de sprints V_1_0_6.md`](./docs/02%20Planific
 | 3 | 16/10/2026 | 29/10/2026 | — |
 | 4 | 30/10/2026 | 12/11/2026 | Hito 3 (12/11) |
 | 5 | 13/11/2026 | 26/11/2026 | — |
-| 6 | 27/11/2026 | 10/12/2026 | — |
-| Cierre | 11/12/2026 | 13/12/2026 | Hito 4 (13/12) |
+| 6 | 28/11/2026 | 04/12/2026 | — |
+| Cierre | 04/12/2026 | 04/12/2026 | Hito 4 (04/12) |
+
+Las fechas del Sprint 6 y del cierre se actualizaron el 03/12/2026 según Jira (antes: Sprint 6 del 27/11 al 10/12 y cierre del 11/12 al 13/12). El Acta y el cronograma conservan las fechas anteriores en su historial de cambios.
 
 #### Actividades por sprint
 
@@ -45,7 +47,7 @@ Calendario vigente: [`05 Cronograma de sprints V_1_0_6.md`](./docs/02%20Planific
 | 6 | Re-optimización; PDF; confirmar entrega; compensación de carbono; preferencias de cliente (US-009, Could) |
 | Cierre | UAT, documentación y presentación (sin historias nuevas) |
 
-Cierre en código: Sprint 1 el 30/09/2026; Sprint 2 el 01/10/2026; Sprint 3 el 17/10/2026 (dentro de la ventana 16/10–29/10); Sprint 4 el 18/10/2026 (antes de la ventana 30/10–12/11; el Hito 3 sigue el 12/11). Actividades, ID y SP: [cronograma de sprints](./docs/02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_6.md) §3. Responsables: misma fuente, §4.
+Cierre en código: Sprint 1 el 30/09/2026; Sprint 2 el 01/10/2026; Sprint 3 el 17/10/2026 (dentro de la ventana 16/10–29/10); Sprint 4 el 18/10/2026 (antes de la ventana 30/10–12/11; el Hito 3 sigue el 12/11). Actividades, ID y SP: [cronograma de sprints](./docs/02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_7.md) §3. Responsables: misma fuente, §4.
 
 ---
 
@@ -68,7 +70,7 @@ Documentos de constitución, visión, requisitos, arquitectura y restricciones. 
 | # | Artefacto | Archivo |
 |---|---|---|
 | 01 | Selección del enfoque | [01. Selección del enfoque del proyecto V_1_0_2.md](./docs/01%20Inicio/01.%20Selecci%C3%B3n%20del%20enfoque%20del%20proyecto%20V_1_0_2.md) |
-| 02 | Acta de constitución | [02. Acta de constitución V_1_0_7.md](./docs/01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_7.md) |
+| 02 | Acta de constitución | [02. Acta de constitución V_1_0_8.md](./docs/01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_8.md) |
 | 03 | Declaración de la visión | [03. Declaración de la visión V_1_0_1.md](./docs/01%20Inicio/03.%20Declaraci%C3%B3n%20de%20la%20visi%C3%B3n%20V_1_0_1.md) |
 | 04 | Supuestos y restricciones | [04. Registro de supuestos y restricciones V_1_0_3.md](./docs/01%20Inicio/04.%20Registro%20de%20supuestos%20y%20restricciones%20V_1_0_3.md) |
 | 05 | Registro de interesados | [05. Registro de interesados V_1_0_1.md](./docs/01%20Inicio/05.%20Registro%20de%20interesados%20V_1_0_1.md) |
@@ -89,11 +91,11 @@ Transformación de la línea base de requisitos a backlog ágil, configuración 
 
 | # | Artefacto | Archivo | Puntaje |
 |---|---|---|---|
-| 01 | Transformación a ágil (Épicas, US, Enablers, DoD) | [01 Transformando a ágil V_1_0_10.md](./docs/02%20Planificaci%C3%B3n/01%20Transformando%20a%20%C3%A1gil%20V_1_0_10.md) | 5.0 |
-| 02 | Configuración y evidencias de Jira Software | [02 Artefactos Jira V_1_0_10.md](./docs/02%20Planificaci%C3%B3n/02%20Artefactos%20Jira%20V_1_0_10.md) | 5.0 |
+| 01 | Transformación a ágil (Épicas, US, Enablers, DoD) | [01 Transformando a ágil V_1_0_11.md](./docs/02%20Planificaci%C3%B3n/01%20Transformando%20a%20%C3%A1gil%20V_1_0_11.md) | 5.0 |
+| 02 | Configuración y evidencias de Jira Software | [02 Artefactos Jira V_1_0_11.md](./docs/02%20Planificaci%C3%B3n/02%20Artefactos%20Jira%20V_1_0_11.md) | 5.0 |
 | 03 | Registro de riesgos (PMBOK / CMMI) | [03 Registro de riesgos V_1_0_4.md](./docs/02%20Planificaci%C3%B3n/03%20Registro%20de%20riesgos%20V_1_0_4.md) | 3.0 |
 | 04 | Presupuesto del proyecto | [04 Presupuesto del proyecto V_1_0_2.md](./docs/02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_2.md) | 3.0 |
-| 05 | Cronograma de sprints | [05 Cronograma de sprints V_1_0_6.md](./docs/02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_6.md) | — |
+| 05 | Cronograma de sprints | [05 Cronograma de sprints V_1_0_7.md](./docs/02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_7.md) | — |
 | — | Evidencias Jira (capturas recortadas) | [evidencias/](./docs/02%20Planificaci%C3%B3n/evidencias/) | — |
 
 ---
@@ -102,7 +104,7 @@ Transformación de la línea base de requisitos a backlog ágil, configuración 
 
 Documentos de gestión **separados por sprint**. Carpeta: [`docs/03 Implementación/`](./docs/03%20Implementaci%C3%B3n/).
 
-Los sprints 1 y 2 tienen los cuatro informes de seguimiento (`V_1_0_0.md`). El Sprint 4 reúne la revisión, la retrospectiva, el análisis de Playwright y la evaluación SUS. El Sprint 3 reúne los entregables de la consigna del curso. El Sprint 5 guarda la medición de datos y la auditoría WCAG del modo conductor. Fechas: [cronograma de sprints](./docs/02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_6.md).
+Los sprints 1 y 2 tienen los cuatro informes de seguimiento (`V_1_0_0.md`). El Sprint 4 reúne la revisión, la retrospectiva, el análisis de Playwright y la evaluación SUS. El Sprint 3 reúne los entregables de la consigna del curso. El Sprint 5 guarda la medición de datos y la auditoría WCAG del modo conductor. Fechas: [cronograma de sprints](./docs/02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_7.md).
 
 ### Sprint 5
 
@@ -171,19 +173,19 @@ Carpeta: [`docs/03 Implementación/Sprint 1/`](./docs/03%20Implementaci%C3%B3n/S
 
 ## Fase 04: Cierre del Proyecto
 
-Reportes de estado, variación, valor ganado, tableros híbridos, radiadores ágiles, reporte final y lecciones aprendidas, según la consigna final de Taller de Proyectos 2. Carpeta: [`docs/04 Cierre/`](./docs/04%20Cierre/). Corte de esta versión: 02/12/2026. El Hito 4 sigue planificado el **13/12/2026**.
+Reportes de estado, variación, valor ganado, tableros híbridos, radiadores ágiles, reporte final y lecciones aprendidas, según la consigna final de Taller de Proyectos 2. Carpeta: [`docs/04 Cierre/`](./docs/04%20Cierre/). Corte de esta versión: 03/12/2026. El Hito 4 sigue planificado el **13/12/2026**.
 
 El video de ~5 minutos (Elevator Pitch + demostración) lo produce el equipo y, cuando exista, debe quedar en la ruta exigida por la consigna (`docs/05 Video proyecto/`). Esa carpeta y el MP4 no forman parte de esta entrega; no se enlazan aquí mientras el archivo no esté versionado.
 
-| # | Artefacto | Archivo |
-|---|---|---|
-| 01 | Reporte de estado | [01 Reporte de Estado V_1_0_6.md](./docs/04%20Cierre/01%20Reporte%20de%20Estado%20V_1_0_6.md) |
-| 02 | Reporte de variación | [02 Reporte de Variación V_1_0_6.md](./docs/04%20Cierre/02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_6.md) |
-| 03 | Análisis de valor ganado (EVM) | [03 Reporte de Análisis de Valor Ganado - EVM V_1_0_6.md](./docs/04%20Cierre/03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_6.md) |
-| 04 | Tableros de control híbridos | [04 Tableros de Control - Híbridos V_1_0_8.md](./docs/04%20Cierre/04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_8.md) |
-| 05 | Radiadores de información | [05 Radiadores de Información V_1_0_3.md](./docs/04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_3.md) |
-| 06 | Reporte final del proyecto | [06 Reporte Final del Proyecto V_1_0_6.md](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_6.md) |
-| 07 | Lecciones aprendidas | [07 Reporte Final de Lecciones Aprendidas V_1_0_0.md](./docs/04%20Cierre/07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) |
+| # | Artefacto | Qué contiene | Archivo |
+|---|---|---|---|
+| 01 | Reporte de estado | Alcance, cronograma, costos y proyección al corte del 03/12/2026. | [01 Reporte de Estado V_1_0_7.md](./docs/04%20Cierre/01%20Reporte%20de%20Estado%20V_1_0_7.md) |
+| 02 | Reporte de variación | Variación de cronograma, costo y calidad frente a la línea base, con causa raíz y respuesta. | [02 Reporte de Variación V_1_0_7.md](./docs/04%20Cierre/02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) |
+| 03 | Análisis de valor ganado (EVM) | PV, EV, AC, SV, CV, SPI y CPI del periodo y acumulados, porcentajes de avance y tres fórmulas de EAC con la elegida justificada. | [03 Reporte de Análisis de Valor Ganado - EVM V_1_0_7.md](./docs/04%20Cierre/03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) |
+| 04 | Tableros de control híbridos | Semáforo por componente, EVM en barras y costo acumulado, flujo acumulado de story points, burbujas SPI frente a CPI y medidores. | [04 Tableros de Control - Híbridos V_1_0_9.md](./docs/04%20Cierre/04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) |
+| 05 | Radiadores de información | Capturas reales de Jira (burndown, burnup, velocidad, vista de lista del Sprint 6 y backlog), Mood Chart y retrospectivas. | [05 Radiadores de Información V_1_0_4.md](./docs/04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md) |
+| 06 | Reporte final del proyecto | Descripción del proyecto, desempeño (alcance, calidad, cronograma y costo), riesgos e impedimentos y evaluación del éxito. | [06 Reporte Final del Proyecto V_1_0_7.md](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_7.md) |
+| 07 | Lecciones aprendidas | Matriz de aprendizajes por categoría y conclusiones de la retrospectiva de cierre. | [07 Reporte Final de Lecciones Aprendidas V_1_0_4.md](./docs/04%20Cierre/07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_4.md) |
 
 ---
 
@@ -238,9 +240,9 @@ Secretos del repositorio, solo los nombres. Ninguno va escrito en el workflow.
 
 ---
 
-## Alcance implementado (Sprint 4)
+## Alcance implementado (detalle hasta el Sprint 4)
 
-Los sprints 1 a 3 siguen vigentes. Esta entrega cierra en código el motor y los incrementos ENB-001 B, US-010 B, US-012 A y US-014 A (26 SP). US-013 y US-014 B siguen para el Sprint 5. El sitio público está en [Producción](#producción).
+Esta tabla detalla el alcance hasta el Sprint 4 y se conserva como referencia. Los Sprints 5 y 6 (zonas de riesgo, modo conductor, re-optimización, reporte PDF, compensación de carbono y preferencias del cliente, entre otros) también están en producción: su estado y lo que sigue pendiente de credencial se resumen en el [Reporte Final del Proyecto](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_7.md). El sitio público está en [Producción](#producción).
 
 | ID | Entrega |
 |---|---|

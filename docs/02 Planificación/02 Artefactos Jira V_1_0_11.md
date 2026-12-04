@@ -6,8 +6,8 @@
 # 02. Artefactos Jira Software
 
 **Nombre del Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  
-**Fecha:** 28/10/2026  
-**Versión:** 1.0.10  
+**Fecha:** 03/12/2026  
+**Versión:** 1.0.11  
 **Project Manager:** Carhuapoma Fano, Eilene Elizabeth  
 **Producto ALM:** Atlassian Jira Software Cloud  
 **Clave de proyecto:** `ECO`  
@@ -18,7 +18,7 @@
 
 ## 1. Propósito
 
-Este documento es el informe de **parametrización** de Jira Software para el PFA: jerarquía de trabajo, backlog estimado, hoja de ruta, Sprints 1 a 6 con *Sprint Goal*, tablero Scrum y versión de entrega. El backlog fuente es [01 Transformando a ágil V_1_0_10.md](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_10.md).
+Este documento es el informe de **parametrización** de Jira Software para el PFA: jerarquía de trabajo, backlog estimado, hoja de ruta, Sprints 1 a 6 con *Sprint Goal*, tablero Scrum y versión de entrega. El backlog fuente es [01 Transformando a ágil V_1_0_11.md](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_11.md).
 
 Las cinco evidencias fotográficas exigidas por la consigna se recortan **exclusivamente** al panel de Jira (sin escritorio, barra de tareas, pestañas del navegador ni espacio sobrante). Las capturas viven en [`evidencias/`](./evidencias/). Este informe deja lista la parametrización (claves, SP, Sprint Goal, columnas y release) para cargarla en el sitio Jira del equipo; las PNG recortadas se añaden tras crear el proyecto `ECO` con el guion de la sección 8.
 
@@ -36,7 +36,7 @@ Las cinco evidencias fotográficas exigidas por la consigna se recortan **exclus
 | Estimación | Story Points (secuencia 1, 2, 3, 5, 8, 13) |
 | Sprint duration | 2 semanas |
 | Working days | Lun–Sáb (carga académica) |
-| Release | `v1.0.3-MVP` (fecha objetivo 13/12/2026, hito 4 del Acta) |
+| Release | `v1.0.3-MVP` (fecha objetivo documental anterior 13/12/2026; el Hito 4 vigente del Acta es el 04/12/2026) |
 | Idioma de issues | Español peruano |
 | Componentes | Backend, Frontend, Optimizer, DB, DevOps |
 
@@ -61,13 +61,13 @@ flowchart LR
     B --> A
 ```
 
-Regla de columna **Done**: solo si se cumple el [DoD global](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_10.md#5-definition-of-done-dod-global-del-proyecto) (cobertura ≥ 80 %, Quality Gate, PR aprobado, Staging, OpenAPI).
+Regla de columna **Done**: solo si se cumple el [DoD global](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_11.md#5-definition-of-done-dod-global-del-proyecto) (cobertura ≥ 80 %, Quality Gate, PR aprobado, Staging, OpenAPI).
 
 ---
 
 ## 3. Evidencia 1 — Roadmap del proyecto
 
-Épicas alineadas a 6 sprints de 2 semanas. El Sprint 3 arranca el **16/10/2026**; el cierre es el **13/12/2026**. Fechas: [05 Cronograma de sprints V_1_0_6.md](./05%20Cronograma%20de%20sprints%20V_1_0_6.md).
+Épicas alineadas a 6 sprints de 2 semanas. El Sprint 3 arranca el **16/10/2026**; el cierre vigente es el **04/12/2026** (antes 13/12/2026). Fechas: [05 Cronograma de sprints V_1_0_7.md](./05%20Cronograma%20de%20sprints%20V_1_0_7.md).
 
 | Sprint Jira | Inicio | Fin |
 |---|---|---|
@@ -76,8 +76,8 @@ Regla de columna **Done**: solo si se cumple el [DoD global](./01%20Transformand
 | `ECO Sprint 3` | 16/10/2026 | 29/10/2026 |
 | `ECO Sprint 4` | 30/10/2026 | 12/11/2026 |
 | `ECO Sprint 5` | 13/11/2026 | 26/11/2026 |
-| `ECO Sprint 6` | 27/11/2026 | 10/12/2026 |
-| Cierre / Release | 11/12/2026 | 13/12/2026 |
+| `ECO Sprint 6` | 28/11/2026 | 04/12/2026 |
+| Cierre / Release | 04/12/2026 | 04/12/2026 |
 
 | Épica | S1 | S2 | S3 | S4 | S5 | S6 |
 |---|---|---|---|---|---|---|
@@ -108,8 +108,8 @@ gantt
     EP-06 Mapa               :epic6, 2026-10-30, 28d
     section Sprints 5–6
     EP-07 Dashboard          :epic7, 2026-11-13, 28d
-    Re-opt + PDF + UAT       :cierre, 2026-11-27, 17d
-    Release v1.0.0-MVP       :milestone, 2026-12-13, 1d
+    Re-opt + PDF + UAT       :cierre, 2026-11-28, 7d
+    Release v1.0.0-MVP       :milestone, 2026-12-04, 1d
 ```
 
 **Captura requerida:** Timeline / Roadmap de Jira Cloud con las 7 épicas en el eje de tiempo, recorte al panel Timeline (sin chrome del SO). ![Evidencia 1: Roadmap del proyecto](./evidencias/evidencia-01-roadmap.png)Archivo destino: `evidencias/evidencia-01-roadmap.png`.
@@ -156,9 +156,36 @@ Vista general con Story Points, épica, componente y responsable. El orden es el
 | ECO-34 | Story | US-018 Confirmar entrega | EP-07 | 3 | Katheryn Huaman | Frontend |
 | ECO-35 | Story | US-017 Compensación de carbono | EP-07 | 5 | Jorge Cruz | Backend |
 
-**Σ Story Points del backlog:** 156.
+**Σ Story Points del backlog:** 156 (línea base documental). En Jira, al 03/12/2026, el proyecto estima 164 SP; véase la sección 4.1.
 
 **Captura requerida:** Backlog de Scrum con SP visibles y épicas/componentes a la izquierda; recorte al listado (sin navegador). ![Evidencia 2: Backlog priorizado](./evidencias/evidencia-02-backlog.png) Archivo destino: `evidencias/evidencia-02-backlog.png`.
+
+### 4.1 Backlog real en Jira al 03/12/2026
+
+Lectura de Jira (proyecto ECO) del 03/12/2026, solo lectura. Las claves de la tabla anterior son **sugeridas**; en Jira los ítems reales llevan otras claves (por ejemplo, las épicas son ECO-4 a ECO-10 y las historias, ECO-11 a ECO-36).
+
+| Concepto | Valor |
+|---|---|
+| SP estimados en Jira | **164** |
+| SP en Finalizada | **159** (97 %) |
+| SP restantes | 5 (ECO-38, duplicado de ECO-39, cerrado por el equipo; sin él, 159 de 159 = 100 %) |
+| Línea base documental | 156 SP (diferencia: 8 SP) |
+| Sprint 2 | Cargado con **29 SP** (el plan decía 26) |
+| Épicas | Las 7 épicas (ECO-4 a ECO-10) están en Finalizada en Jira |
+
+Ítems añadidos al backlog después de la línea base:
+
+| Clave Jira | Resumen | Estado al 03/12/2026 | Nota |
+|---|---|---|---|
+| ECO-37 | US-008 Registrar pedido | Finalizada | Añadido |
+| ECO-38 | ENB-001 B: algoritmo genético DEAP | Finalizada | Duplicado de ECO-39, cerrado por el equipo |
+| ECO-39 | ENB-001 B: algoritmo genético DEAP | Finalizada | Añadido |
+| ECO-40 | US-010 B: escenario 150×15 | Finalizada | Añadido |
+| ECO-41 | US-014 B Factor de árboles | Finalizada | Añadido |
+| ECO-42 | Tráfico en vivo | Tareas por hacer | **Pendiente de credencial.** Backlog, sin sprint ni estimación |
+| ECO-43 | Correo al conductor SMTP | Tareas por hacer | **Pendiente de credencial.** Backlog, sin sprint ni estimación |
+
+La estimación en SP de cada ítem añadido no se reparte aquí porque la lectura de Jira no la entrega; la suma total (164) sí es la que muestra el proyecto. El ECO Sprint 7 existe sin ítems. Las gráficas y el análisis de velocidad están en [05 Radiadores de Información](../04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md).
 
 ---
 
@@ -192,7 +219,7 @@ Las cinco PNG de la consigna siguen siendo las del Sprint 1. Este bloque sirve p
 **Sprint:** `ECO Sprint 2`  
 **Fechas:** 16/09/2026 – 29/09/2026 (2 semanas)  
 **Capacidad:** 172 h académicas · compromiso **26 SP**  
-**Fuente:** [01 Transformando a ágil V_1_0_10.md](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_10.md) §10.
+**Fuente:** [01 Transformando a ágil V_1_0_11.md](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_11.md) §10.
 
 #### Sprint Goal (texto a pegar en la cabecera de Jira)
 
@@ -284,7 +311,7 @@ No meter US-009 (queda para el Sprint 6: el Sprint 5 ya suma 26 SP). Staging IMP
 ### 5.5 Sprint 6 — planificación
 
 **Sprint:** `ECO Sprint 6`  
-**Fechas:** 27/11/2026 – 10/12/2026 · compromiso **26 SP**  
+**Fechas del plan original:** 27/11/2026 – 10/12/2026 (en Jira: 28/11/2026 – 04/12/2026) · compromiso **26 SP**  
 **Fuente:** artefacto 01 §14.
 
 #### Sprint Goal (texto a pegar en Jira)
@@ -302,7 +329,7 @@ No meter US-009 (queda para el Sprint 6: el Sprint 5 ya suma 26 SP). Staging IMP
 
 Recorte MoSCoW: US-009 → US-017 → US-016.
 
-Al crear cada sprint: Backlog → **Crear sprint** → nombre `ECO Sprint n` → pegar el Goal **antes** de iniciarlo → fechas del [cronograma](./05%20Cronograma%20de%20sprints%20V_1_0_6.md).
+Al crear cada sprint: Backlog → **Crear sprint** → nombre `ECO Sprint n` → pegar el Goal **antes** de iniciarlo → fechas del [cronograma](./05%20Cronograma%20de%20sprints%20V_1_0_7.md).
 
 ---
 
@@ -348,7 +375,7 @@ WIP sugerido: máximo 3 issues en *In Progress* (mitiga RSK-05).
 | Campo | Valor |
 |---|---|
 | Nombre | `v1.0.3-MVP` |
-| Fecha de lanzamiento | 13/12/2026 |
+| Fecha de lanzamiento | Fecha documental anterior: 13/12/2026. Cierre vigente: 04/12/2026 (la fecha de la versión en Jira no se verificó en este corte) |
 | Descripción | MVP EcoLogística Lima: flota, pedidos, ruteo VRPTW/Green VRP, mapa, dashboard y re-optimización. Umbral de aceptación: ≥ 70 % de RF de prioridad Alta. |
 | Issues asociados | ECO-1 a ECO-7 (épicas) y todas las Stories/Tasks Must + Should del backlog |
 | Estado | Unreleased hasta el Hito 4 |
@@ -397,5 +424,6 @@ Guion operativo (30–40 min) en [`evidencias/README.md`](./evidencias/README.md
 | 1.0.8 | 18/10/2026 | Equipo EcoLogística Lima | El código del Sprint 4 entra el 18/10, antes de abrir `ECO Sprint 4`. En Jira las tarjetas del motor pasan a Done el día del merge (A5). Staging sigue fuera. |
 | 1.0.9 | 21/10/2026 | Equipo EcoLogística Lima | Compromiso de 26 SP alineado a S3 (PR #15) y S4 (PR #16). US-009 en `ECO Sprint 6`. |
 | 1.0.10 | 28/10/2026 | Equipo EcoLogística Lima | ECO-29 / ENB-005 queda en WCAG 2.2 AA, el nivel evaluado en el Sprint 3. El archivo queda en V_1_0_10, alineado al encabezado. |
+| 1.0.11 | 03/12/2026 | Equipo EcoLogística Lima | Backlog real en Jira al 03/12/2026 (sección 4.1): 164 SP estimados y 159 en Finalizada; Sprint 2 con 29 SP; ítems añadidos ECO-37, ECO-39, ECO-40 y ECO-41; ECO-38 duplicado cerrado; ECO-42 y ECO-43 en backlog, pendientes de credencial. Cierre vigente 04/12/2026 y Sprint 6 = 28/11–04/12/2026. Enlace al cronograma V_1_0_7. |
 
 [← Volver al README Principal](../../README.md)

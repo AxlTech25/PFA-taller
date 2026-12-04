@@ -4,7 +4,7 @@ Documentos de gestión del PFA, **un sprint por carpeta**. Los informes de segui
 
 El Sprint 3 (16/10/2026 – 29/10/2026) guarda los entregables de la consigna del curso. El Sprint 4 guarda la revisión, la retrospectiva, el análisis de Playwright y la evaluación SUS.
 
-Calendario completo: [05 Cronograma de sprints V_1_0_6.md](../02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_6.md).
+Calendario completo: [05 Cronograma de sprints V_1_0_7.md](../02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_7.md).
 
 | Sprint | Inicio | Fin | Actividades | Carpeta |
 |---|---|---|---|---|

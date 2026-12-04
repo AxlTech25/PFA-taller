@@ -1,4 +1,4 @@
-[← Volver al reporte de estado](../01%20Reporte%20de%20Estado%20V_1_0_6.md)
+[← Volver al reporte de estado](../01%20Reporte%20de%20Estado%20V_1_0_7.md)
 
 # UNIVERSIDAD CONTINENTAL
 ## Taller de Proyectos 2 — Escuela Profesional de Ingeniería de Sistemas e Informática

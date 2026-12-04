@@ -7,7 +7,7 @@
 **Versión:** V_1_0_0  
 **Fecha de la medición:** 21/11/2026
 
-El criterio de [01 Transformando a ágil V_1_0_10](../../02%20Planificación/01%20Transformando%20a%20ágil%20V_1_0_10.md) pide dos cosas. La transferencia de la consulta de una ruta de 12 paradas pesa como máximo 150 KB. En 2G la secuencia tabular carga primero y el mapa queda opcional. RNF-009 añade que la carga inicial en 3G simulada sea de como máximo 5 s.
+El criterio de [01 Transformando a ágil V_1_0_11](../../02%20Planificación/01%20Transformando%20a%20ágil%20V_1_0_11.md) pide dos cosas. La transferencia de la consulta de una ruta de 12 paradas pesa como máximo 150 KB. En 2G la secuencia tabular carga primero y el mapa queda opcional. RNF-009 añade que la carga inicial en 3G simulada sea de como máximo 5 s.
 
 ## 1. Qué se midió
 

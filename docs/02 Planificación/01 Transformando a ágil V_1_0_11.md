@@ -6,15 +6,15 @@
 # 01. Transformando a Ágil
 
 **Nombre del Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  
-**Fecha:** 20/11/2026  
-**Versión:** 1.0.10  
+**Fecha:** 03/12/2026  
+**Versión:** 1.0.11  
 **Project Manager:** Carhuapoma Fano, Eilene Elizabeth
 
 ---
 
 ## 1. Propósito
 
-Este artefacto transforma la línea base de requisitos de la Fase 01 (RF-001 a RF-010 y RNF-001 a RNF-010) en trabajo ágil: **Épicas → Historias de Usuario / Enablers → Criterios de Aceptación BDD**. El backlog resultante alimenta Jira Software ([artefacto 02](./02%20Artefactos%20Jira%20V_1_0_10.md)) y se estima en Story Points Fibonacci.
+Este artefacto transforma la línea base de requisitos de la Fase 01 (RF-001 a RF-010 y RNF-001 a RNF-010) en trabajo ágil: **Épicas → Historias de Usuario / Enablers → Criterios de Aceptación BDD**. El backlog resultante alimenta Jira Software ([artefacto 02](./02%20Artefactos%20Jira%20V_1_0_11.md)) y se estima en Story Points Fibonacci.
 
 No se reescriben los requisitos: se descomponen. Cualquier omisión detectada se registra en el historial de control de cambios.
 
@@ -779,6 +779,8 @@ Entonces la secuencia tabular carga primero y el mapa queda opcional.
 
 Orden: valor de negocio + riesgo técnico (RSK-03 primero en cuanto exista flota y pedidos). Estimación Fibonacci. Total **156 SP**. Velocidad objetivo: **26 SP / sprint** × 6 sprints = **156 SP**.
 
+**Nota del 03/12/2026:** este es el backlog de la **línea base** (156 SP). En Jira, el proyecto estima **164 SP** y 159 están en Finalizada. La diferencia se explica por el Sprint 2 (cargado con 29 SP) y por los ítems añadidos ECO-37, ECO-39, ECO-40 y ECO-41 (ECO-38 es un duplicado cerrado). Además, ECO-42 «Tráfico en vivo» y ECO-43 «Correo al conductor SMTP» están en el backlog, sin sprint, como pendientes de credencial. Detalle en [02 Artefactos Jira V_1_0_11](./02%20Artefactos%20Jira%20V_1_0_11.md), sección 4.1.
+
 | Orden | ID | Título | Tipo | Épica | SP | Sprint | Componente Jira |
 |---|---|---|---|---|---|---|---|
 | 1 | ENB-003 | Esquema PostgreSQL + PostGIS | Enabler | — | 8 | 1 | Backend / DB |
@@ -809,11 +811,11 @@ Orden: valor de negocio + riesgo técnico (RSK-03 primero en cuanto exista flota
 | 26 | US-017 | Compensación de carbono | US | EP-07 | 5 | 6 | API / Frontend |
 | | | **Total** | | | **156** | | |
 
-US-010 y ENB-001 (13 SP) se ejecutan en dos sprints consecutivos con subtareas ≤ 8 h, nunca como un único bloque sin avance demostrable: ENB-001 = 8+5, US-010 = 5+8. US-008 (8 SP) se parte en incremento A (Sprint 2, 5 SP) e incremento B (Sprint 3, 3 SP). US-014 (8 SP) se parte en A (Sprint 4, 5 SP) y B (Sprint 5, 3 SP) para el Hito 3. US-009 (Could) queda en el Sprint 6, primera en recortarse. Tabla canónica: [05 Cronograma de sprints V_1_0_6.md](./05%20Cronograma%20de%20sprints%20V_1_0_6.md) §3.
+US-010 y ENB-001 (13 SP) se ejecutan en dos sprints consecutivos con subtareas ≤ 8 h, nunca como un único bloque sin avance demostrable: ENB-001 = 8+5, US-010 = 5+8. US-008 (8 SP) se parte en incremento A (Sprint 2, 5 SP) e incremento B (Sprint 3, 3 SP). US-014 (8 SP) se parte en A (Sprint 4, 5 SP) y B (Sprint 5, 3 SP) para el Hito 3. US-009 (Could) queda en el Sprint 6, primera en recortarse. Tabla canónica: [05 Cronograma de sprints V_1_0_7.md](./05%20Cronograma%20de%20sprints%20V_1_0_7.md) §3.
 
 ### 8.1 Cronograma de sprints (fechas)
 
-Calendario canónico: [05 Cronograma de sprints V_1_0_6.md](./05%20Cronograma%20de%20sprints%20V_1_0_6.md).
+Calendario canónico: [05 Cronograma de sprints V_1_0_7.md](./05%20Cronograma%20de%20sprints%20V_1_0_7.md).
 
 | Sprint | Inicio | Fin | Hito del Acta |
 |---|---|---|---|
@@ -822,8 +824,8 @@ Calendario canónico: [05 Cronograma de sprints V_1_0_6.md](./05%20Cronograma%20
 | 3 | 16/10/2026 | 29/10/2026 | — |
 | 4 | 30/10/2026 | 12/11/2026 | Hito 3 — 12/11/2026 |
 | 5 | 13/11/2026 | 26/11/2026 | — |
-| 6 | 27/11/2026 | 10/12/2026 | — |
-| Cierre | 11/12/2026 | 13/12/2026 | Hito 4 — 13/12/2026 |
+| 6 | 28/11/2026 | 04/12/2026 | — |
+| Cierre | 04/12/2026 | 04/12/2026 | Hito 4 — 04/12/2026 (antes 13/12/2026) |
 
 Cierre real: Sprint 1 el 30/09/2026 (PR #9); Sprint 2 el 01/10/2026 (PR #10); Sprint 3 el 17/10/2026 (PR #15, dentro de ventana); Sprint 4 el 18/10/2026 (PR #16, antes de la ventana; Hito 3 el 12/11).
 
@@ -850,7 +852,7 @@ Criterio de éxito del Sprint 1: un Operador de prueba inicia sesión en Staging
 
 **Cierre en código (30/09/2026):** el compromiso de 26 SP está en `main` (PR #9). La API y la SPA viven en `backend/` y `frontend/` (Compose). El Quality Gate de CI es Ruff + Pytest ≥ 80 % + build Vite; CodeQL/Sonar y Staging en la nube quedan como deuda del DoD (IMP-04 del registro de impedimentos). Informe: [01 Informe de estado del proyecto V_1_0_0.md](../03%20Implementaci%C3%B3n/Sprint%201/01%20Informe%20de%20estado%20del%20proyecto%20V_1_0_0.md).
 
-Detalle de tablero, versión `v1.0.0-MVP` y Roadmap: [02 Artefactos Jira V_1_0_10.md](./02%20Artefactos%20Jira%20V_1_0_10.md).
+Detalle de tablero, versión `v1.0.0-MVP` y Roadmap: [02 Artefactos Jira V_1_0_11.md](./02%20Artefactos%20Jira%20V_1_0_11.md).
 
 ---
 
@@ -894,7 +896,7 @@ En Staging, con el menú visible:
 5. Tres contraseñas incorrectas bloquean una cuenta (respuesta 423 / mensaje de bloqueo).
 6. El usuario Conductor **no** puede entrar a Usuarios ni editar flota (403).
 
-Detalle de carga en Jira (`ECO Sprint 2`): [02 Artefactos Jira V_1_0_10.md](./02%20Artefactos%20Jira%20V_1_0_10.md).
+Detalle de carga en Jira (`ECO Sprint 2`): [02 Artefactos Jira V_1_0_11.md](./02%20Artefactos%20Jira%20V_1_0_11.md).
 
 **Cierre en código (01/10/2026):** el compromiso de 26 SP (incremento A de US-008, no el B) está en `main` ([PR #10](https://github.com/AxlTech25/PFA-taller/pull/10)). El bloqueo 423 se corrigió el mismo día ([74dac8b](https://github.com/AxlTech25/PFA-taller/commit/74dac8b): `clock_timestamp()` en PostgreSQL). Clientes de demostración en migración `003_clientes_demo.py`. Staging cloud y CodeQL siguen como deuda (IMP-04). El Hito 2 del Acta (29/09/2026) se incumplió por 2 días (IMP-08). Informe: [01 Informe de estado del proyecto V_1_0_0.md](../03%20Implementaci%C3%B3n/Sprint%202/01%20Informe%20de%20estado%20del%20proyecto%20V_1_0_0.md).
 
@@ -976,8 +978,8 @@ Fuera: re-optimización, PDF, confirmar entrega. US-009 (Could) no entra: va al 
 
 ## 14. Sprint 6 y cierre — planificación de referencia
 
-**Sprint 6:** 27/11/2026 – 10/12/2026 (`ECO Sprint 6`). **26 SP**.  
-**Cierre / presentación:** 11/12/2026 – 13/12/2026. **Hito 4:** 13/12/2026. Release `v1.0.3-MVP`.
+**Sprint 6:** 28/11/2026 – 04/12/2026 (`ECO Sprint 6`; antes 27/11 – 10/12). **26 SP**.  
+**Cierre / presentación:** 04/12/2026 (antes 11/12/2026 – 13/12/2026). **Hito 4:** 04/12/2026 (antes 13/12/2026). Release `v1.0.3-MVP`.
 
 **Sprint Goal:** Ante un incidente se re-optimizan solo las rutas afectadas; el Conductor confirma la entrega; el Gerente descarga PDF y ve un plan de compensación.
 
@@ -1012,6 +1014,7 @@ Orden de recorte si RSK-05 se materializa: US-009 → US-017 → US-016.
 | 1.0.8 | 21/10/2026 | Equipo EcoLogística Lima | Compromiso de 26 SP alineado a lo entregado en S3 (PR #15) y S4 (PR #16). Heurística = vecino más cercano; S4 = AG DEAP + inicio de mapa y dashboard. US-009 al Sprint 6. |
 | 1.0.9 | 28/10/2026 | Equipo EcoLogística Lima | ENB-005 y el DoD D8 pasan a WCAG 2.2 AA. D1 nombra pytest-cov y @vitest/coverage-v8. D2 distingue SonarQube local de CodeQL en GitHub Actions. D8 nombra axe-core en Vitest. El archivo queda en V_1_0_9, alineado al encabezado. |
 | 1.0.10 | 20/11/2026 | Equipo EcoLogística Lima | La revisión del Sprint 4 da por cerradas ENB-001 B, US-010 B, US-012 A y US-014 A (26 SP). Pendiente al Sprint 5: IMP-04 (Staging Railway), IMP-11 (catastro INEI), US-013 y US-014 B. Los cierres de S3 y S4 enlazan la revisión que está en la carpeta. El archivo pasa a V_1_0_10. |
+| 1.0.11 | 03/12/2026 | Equipo EcoLogística Lima | Fechas del Sprint 6 y del cierre alineadas al cronograma vigente (Sprint 6 = 28/11–04/12/2026; Hito 4 = 04/12/2026). Nota bajo el backlog de la sección 8: la línea base (156 SP) frente a Jira (164 SP estimados, 159 en Finalizada), con los ítems añadidos y ECO-42 / ECO-43 pendientes de credencial. El backlog de la línea base no se modifica. Enlaces al cronograma V_1_0_7. |
 
 ---
 
