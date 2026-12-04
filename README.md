@@ -181,10 +181,10 @@ El video de ~5 minutos (Elevator Pitch + demostración) lo produce el equipo y, 
 |---|---|---|---|
 | 01 | Reporte de estado | Alcance, cronograma, costos y proyección al corte del 03/12/2026. | [01 Reporte de Estado V_1_0_7.md](./docs/04%20Cierre/01%20Reporte%20de%20Estado%20V_1_0_7.md) |
 | 02 | Reporte de variación | Variación de cronograma, costo y calidad frente a la línea base, con causa raíz y respuesta. | [02 Reporte de Variación V_1_0_7.md](./docs/04%20Cierre/02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) |
-| 03 | Análisis de valor ganado (EVM) | PV, EV, AC, SV, CV, SPI y CPI del periodo y acumulados, porcentajes de avance y tres fórmulas de EAC con la elegida justificada. | [03 Reporte de Análisis de Valor Ganado - EVM V_1_0_7.md](./docs/04%20Cierre/03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) |
+| 03 | Análisis de valor ganado (EVM) | PV, EV, AC, SV, CV, SPI y CPI del periodo y acumulados, porcentajes de avance y tres fórmulas de EAC con la elegida justificada. | [03 Reporte de Análisis de Valor Ganado - EVM V_1_0_8.md](./docs/04%20Cierre/03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_8.md) |
 | 04 | Tableros de control híbridos | Semáforo por componente, EVM en barras y costo acumulado, flujo acumulado de story points, burbujas SPI frente a CPI y medidores. | [04 Tableros de Control - Híbridos V_1_0_9.md](./docs/04%20Cierre/04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) |
 | 05 | Radiadores de información | Capturas reales de Jira (burndown, burnup, velocidad, vista de lista del Sprint 6 y backlog), Mood Chart y retrospectivas. | [05 Radiadores de Información V_1_0_5.md](./docs/04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) |
-| 06 | Reporte final del proyecto | Descripción del proyecto, desempeño (alcance, calidad, cronograma y costo), riesgos e impedimentos y evaluación del éxito. | [06 Reporte Final del Proyecto V_1_0_8.md](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_8.md) |
+| 06 | Reporte final del proyecto | Descripción del proyecto, desempeño (alcance, calidad, cronograma y costo), riesgos e impedimentos y evaluación del éxito. | [06 Reporte Final del Proyecto V_1_0_9.md](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_9.md) |
 | 07 | Lecciones aprendidas | Matriz de aprendizajes por categoría y conclusiones de la retrospectiva de cierre. | [07 Reporte Final de Lecciones Aprendidas V_1_0_5.md](./docs/04%20Cierre/07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md) |
 
 ---
@@ -242,7 +242,7 @@ Secretos del repositorio, solo los nombres. Ninguno va escrito en el workflow.
 
 ## Alcance implementado (detalle hasta el Sprint 4)
 
-Esta tabla detalla el alcance hasta el Sprint 4 y se conserva como referencia. Los Sprints 5 y 6 (zonas de riesgo, modo conductor, re-optimización, reporte PDF, compensación de carbono y preferencias del cliente, entre otros) también están en producción: su estado y lo que sigue pendiente de credencial se resumen en el [Reporte Final del Proyecto](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_8.md). El sitio público está en [Producción](#producción).
+Esta tabla detalla el alcance hasta el Sprint 4 y se conserva como referencia. Los Sprints 5 y 6 (zonas de riesgo, modo conductor, re-optimización, reporte PDF, compensación de carbono y preferencias del cliente, entre otros) también están en producción: su estado y lo que sigue pendiente de credencial se resumen en el [Reporte Final del Proyecto](./docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_9.md). El sitio público está en [Producción](#producción).
 
 | ID | Entrega |
 |---|---|

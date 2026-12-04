@@ -2,7 +2,7 @@
 
 | 01 Estado | 02 Variación | 03 EVM | 04 Tableros | 05 Radiadores | 06 Reporte final | 07 Lecciones |
 |---|---|---|---|---|---|---|
-| [01](./01%20Reporte%20de%20Estado%20V_1_0_7.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_8.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md) |
+| [01](./01%20Reporte%20de%20Estado%20V_1_0_7.md) | [02](./02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_7.md) | [03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_8.md) | [04](./04%20Tableros%20de%20Control%20-%20H%C3%ADbridos%20V_1_0_9.md) | [05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) | [06](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_9.md) | [07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md) |
 
 # UNIVERSIDAD CONTINENTAL
 ## Taller de Proyectos 2 — Escuela Profesional de Ingeniería de Sistemas e Informática
@@ -29,7 +29,7 @@ Umbral de lectura: 🟢 entregable cumplido con evidencia en el repositorio o en
 | Producto en producción | Adaptativo | 🟢 Verde | Sitio y servicio públicos desde el 20/11/2026. Catastro oficial de cuatro distritos cargado el 02/12/2026 a las 18:50 (America/Lima). |
 | Calidad de pruebas automáticas y Lighthouse | Adaptativo | 🟢 Verde | Las correcciones de finales de noviembre y del 02/12 y 03/12 quedaron verificadas al incorporarse. Umbral CLS del flujo: 0.02 (no se modifica en este cierre). |
 | Usabilidad (SUS) | Adaptativo | 🟡 Ámbar | Media oficial 68.33 (umbral 68) el 20/11, nueve estudiantes, con salvedades del acta. No hay una pasada con roles de operación. |
-| Alcance parcial (tráfico en vivo real, correo al conductor, disponibilidad 99,5 %) | Predictivo (requisitos de producto) | 🟡 Ámbar | Tráfico en vivo real y correo al conductor: **Pendiente de credencial**, alcance parcial (la interfaz y la bandeja de avisos sí están; no se inventan datos de tráfico ni se envía correo sin credencial). Disponibilidad 99,5 %: no medida. Los pendientes de producto del corte 02/12 ya resueltos (diésel en Centro Histórico con zona SIMULADA, avisos, consulta de auditoría, uso mínimo sin conexión) se detallan en el [reporte final](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_8.md). |
+| Alcance parcial (tráfico en vivo real, correo al conductor, disponibilidad 99,5 %) | Predictivo (requisitos de producto) | 🟡 Ámbar | Tráfico en vivo real y correo al conductor: **Pendiente de credencial**, alcance parcial (la interfaz y la bandeja de avisos sí están; no se inventan datos de tráfico ni se envía correo sin credencial). Disponibilidad 99,5 %: no medida. Los pendientes de producto del corte 02/12 ya resueltos (diésel en Centro Histórico con zona SIMULADA, avisos, consulta de auditoría, uso mínimo sin conexión) se detallan en el [reporte final](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_9.md). |
 
 **Pendientes de credencial en Jira:** el tráfico en vivo real y el correo al conductor figuran como tickets ECO-42 y ECO-43 en el backlog, en «Tareas por hacer», sin sprint ni estimación. El ECO Sprint 7 está vacío.
 
@@ -149,7 +149,7 @@ timeline
 
 ![Gráfico de burbujas de SPI frente a CPI, con el tamaño de la burbuja igual al CSI](./imagenes/evm-burbujas-spi-cpi-csi-03-12.png)
 
-*Fuente: cálculo del [reporte 03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md). El tamaño de cada burbuja es el CSI (SPI × CPI). El punto del 26/11 es una estimación.*
+*Fuente: cálculo del [reporte 03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_8.md). El tamaño de cada burbuja es el CSI (SPI × CPI). El punto del 26/11 es una estimación.*
 
 | Corte | SPI | CPI | CSI = SPI × CPI | Cuadrante |
 |---|---:|---:|---:|---|
