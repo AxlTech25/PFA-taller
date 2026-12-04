@@ -202,7 +202,7 @@ xychart-beta
 
 **Nota: 92 % frente a 97 %.** El 92 % de avance de los reportes es **valor ganado** (EV / BAC = S/ 11,960 / S/ 13,000), una medida en soles de costo asignado. El 97 % (o 100 %) es el avance **en story points** de Jira. Son medidas distintas y no se igualan.
 
-**Fuentes:** lectura de Jira del 03/12/2026 (informe de velocidad y proyecto ECO), presupuesto V_1_0_2, Acta V_1_0_8, cronograma V_1_0_7, acta SUS, carga del catastro del 02/12/2026, información del equipo sobre costos y avance (sin comprobantes en el repositorio), cronograma del equipo para el PV al 100 % del BAC al corte, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+**Fuentes:** lectura de Jira del 03/12/2026 (informe de velocidad y proyecto ECO), presupuesto V_1_0_4, Acta V_1_0_8, cronograma V_1_0_7, acta SUS, carga del catastro del 02/12/2026, información del equipo sobre costos y avance (sin comprobantes en el repositorio), cronograma del equipo para el PV al 100 % del BAC al corte, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
 
 ## Historial de control de cambios
 

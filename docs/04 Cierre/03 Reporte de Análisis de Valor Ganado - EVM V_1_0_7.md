@@ -14,7 +14,7 @@
 - **Acumulado de referencia anterior:** 26/11/2026 (cierre del Sprint 5)
 - **Fecha objetivo de cierre:** 04/12/2026 (registrada en Jira para el Sprint 6; el Acta V_1_0_8 y el cronograma V_1_0_7 ya la incorporan y su historial conserva la fecha anterior del Hito 4, el 13/12/2026)
 
-**Fuente del BAC:** [04 Presupuesto del proyecto V_1_0_2](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_2.md) e [Acta de constitución V_1_0_7](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_8.md). Desglose de la línea base: recursos humanos S/ 10,000 + hardware y software S/ 1,000 + servicios externos S/ 500 + contingencia S/ 1,500. Subtotal sin reserva: S/ 11,500. Moneda: PEN. El techo de S/ 500,000 de una consigna genérica **no** se usa como BAC.
+**Fuente del BAC:** [04 Presupuesto del proyecto V_1_0_4](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_4.md) e [Acta de constitución V_1_0_7](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_8.md). Desglose de la línea base: recursos humanos S/ 10,000 + hardware y software S/ 1,000 + servicios externos S/ 500 + contingencia S/ 1,500. Subtotal sin reserva: S/ 11,500. Moneda: PEN. El techo de S/ 500,000 de una consigna genérica **no** se usa como BAC.
 
 **Fuente del costo y del avance:** información del equipo (sin comprobantes en el repositorio). El equipo indica un 92 % de avance o completitud al 03/12/2026 (EV = S/ 11,960.00) y un 75 % al 26/11/2026 (EV = S/ 9,750.00). El PV y el AC al 26/11 son una **estimación** (véase la nota); no una medición registrada.
 

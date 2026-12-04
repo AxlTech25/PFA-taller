@@ -6,17 +6,17 @@
 # 04. Presupuesto del Proyecto
 
 **Nombre del Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  
-**Fecha:** 16/10/2026  
-**Versión:** 1.0.3  
+**Fecha:** 03/12/2026  
+**Versión:** 1.0.4  
 **Project Manager:** Carhuapoma Fano, Eilene Elizabeth  
 **Moneda de costeo:** PEN (soles)  
-**Horizonte:** 6 sprints + 3 días de cierre, 02/09/2026 – 13/12/2026 (rebaseline del Sprint 3 el 16/10/2026).
+**Horizonte:** 6 sprints + cierre, 02/09/2026 – 04/12/2026 (el plan anterior llegaba al 13/12/2026; rebaseline del Sprint 3 el 16/10/2026).
 
 ---
 
 ## 1. Propósito y premisas
 
-Este documento desglosa el presupuesto académico del PFA alineado al [Acta de Constitución](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_8.md): recursos humanos, hardware/software, servicios externos (cloud) y reserva de contingencia derivada del [registro de riesgos](./03%20Registro%20de%20riesgos%20V_1_0_4.md).
+Este documento desglosa el presupuesto académico del PFA alineado al [Acta de Constitución](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_8.md): recursos humanos, hardware/software, servicios externos (cloud) y reserva de contingencia derivada del [registro de riesgos](./03%20Registro%20de%20riesgos%20V_1_0_6.md).
 
 Todas las cifras están en **soles**. El techo original de la consigna (S/ 500,000) se conserva como referencia; la línea base de ejecución es el rebaseline del Acta: **S/ 13,000**.
 
@@ -24,7 +24,7 @@ Todas las cifras están en **soles**. El techo original de la consigna (S/ 500,0
 
 | Premisa | Valor | Fuente |
 |---|---|---|
-| Duración del MVP | 6 sprints + cierre (esfuerzo 12.4 semanas; calendario 02/09/2026 – 13/12/2026) | Acta de Constitución |
+| Duración del MVP | 6 sprints + cierre (calendario 02/09/2026 – 04/12/2026; el esfuerzo de 12.4 semanas corresponde a la línea base anterior) | Acta de Constitución |
 | Costeo de RR. HH. | S/ 2,000 por integrante para **todo** el proyecto (5 personas) | Acuerdo del equipo / Acta §6 |
 | Hardware / Software | ≈ S/ 1,000 | Acta §6 |
 | Servicios externos | S/ 500 | Acta §6 |
@@ -48,7 +48,7 @@ La capacidad real de sprint se gestiona en Jira con las dedicaciones del documen
 | 5 | Leon Taza, Brayan Angel | Analista de Base de Datos / Junior Developer | 2,000.00 |
 | | **Total RR. HH.** | **5 integrantes** | **10,000.00** |
 
-Equivalente a S/ 2,000 / 12.4 semanas ≈ **S/ 161 por integrante por semana**. Control: el Acta reservó S/ 10,000 para RR. HH.; este desglose cierra en **S/ 10,000 (0 % de desviación)**.
+Equivalente a S/ 2,000 / 12.4 semanas ≈ **S/ 161 por integrante por semana**, según el esfuerzo de la línea base anterior. El monto de S/ 10,000 no se recalcula por el nuevo calendario: es la compensación académica del proyecto completo. Control: el Acta reservó S/ 10,000 para RR. HH.; este desglose cierra en **S/ 10,000 (0 % de desviación)**.
 
 ---
 
@@ -117,7 +117,11 @@ Uso de la reserva: solo con autorización del PM y registro en el historial de c
 | Desviación Acta ↔ este documento | S/ 0.00 (0 %) |
 | Uso del techo de consigna | 2.6 % |
 
-El objetivo SMART de costo del Acta (CPI ≥ 0.9) se controlará quincenalmente contra esta línea base de **S/ 13,000**.
+El objetivo de costo del Acta (CPI de al menos 0.9) se contrasta contra esta línea base de **S/ 13,000**. Al corte del 03/12/2026 el reporte de valor ganado registra un CPI de 1.10.
+
+### 6.2 Corte al 03/12/2026 (costo asignado y pagado)
+
+La línea base (BAC) se mantiene en **S/ 13,000**. El costo asignado acumulado al 03/12/2026 es **S/ 10,880**, de los cuales **S/ 880** están pagados (dominio, Vercel y Railway, S/ 640, pagados el 30/10/2026, más Cursor S/ 240 de septiembre a noviembre). Los S/ 10,000 de recursos humanos están asignados y aún no se han desembolsado. La reserva de S/ 1,500 no se ha usado (S/ 0). Fuente: reportes de estado y de valor ganado al corte del 03/12/2026. Un desglose de caja posterior a noviembre (por ejemplo, Cursor de diciembre) queda **Pendiente**.
 
 ---
 
@@ -146,6 +150,8 @@ pie showData
 
 ## 8. Flujo trimestral de caja (referencia)
 
+Esta tabla es el flujo de la línea base (plan), no el costo asignado ni lo pagado al corte del 03/12/2026.
+
 | Mes | RR. HH. | Hardware / Software | Cloud | Total mes |
 |---|---|---|---|---|
 | Mes 1 – Septiembre (Sprints 1–2) | 3,334.00 | 1,000.00 | 166.00 | 4,500.00 |
@@ -165,6 +171,7 @@ La reserva de S/ 1,500 no se calendariza: permanece retenida hasta que un riesgo
 | 1.0.1 | 11/09/2026 | Equipo EcoLogística Lima | Cronograma corregido a 6 sprints + 3 días de cierre (02/09/2026 – 27/11/2026, 12.4 semanas). Recalculo a tarifas de mercado: RR. HH. USD 78,061.00, total USD 93,861.32 (S/ 347,286.89). |
 | 1.0.2 | 25/09/2026 | Equipo EcoLogística Lima | Rebaseline académico **en soles**: S/ 2,000 × 5 integrantes = S/ 10,000; Hardware/Software S/ 1,000; Servicios externos S/ 500; Contingencia S/ 1,500. **Total S/ 13,000.** Se elimina el costeo en USD. |
 | 1.0.3 | 16/10/2026 | Equipo EcoLogística Lima | Horizonte 02/09/2026 – 13/12/2026 (Sprint 3 rebaselinado el 16/10). Etiquetas de caja: Mes 2 = Sprints 3–4; Mes 3 = Sprints 5–6 + cierre. Montos sin cambio. |
+| 1.0.4 | 03/12/2026 | Equipo EcoLogística Lima | Horizonte vigente: 02/09/2026 – 04/12/2026 (antes 13/12/2026), alineado al Hito 4 del Acta. Se mantiene la línea base de S/ 13,000. Se registra el costo asignado al corte del 03/12 (S/ 10,880, de los cuales S/ 880 pagados) según los reportes de cierre. |
 
 ---
 
