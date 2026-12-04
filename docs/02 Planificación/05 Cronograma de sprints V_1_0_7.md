@@ -6,11 +6,11 @@
 # 05. Cronograma de sprints
 
 **Nombre del Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  
-**Fecha:** 28/10/2026  
-**Versión:** 1.0.6  
+**Fecha:** 03/12/2026  
+**Versión:** 1.0.7  
 **Project Manager:** Carhuapoma Fano, Eilene Elizabeth
 
-Cada sprint dura **2 semanas calendario**. El Sprint 3 arranca el **16/10/2026**; a partir de ahí el calendario se recorre 16 días. El Hito 4 queda el **13/12/2026**. Fuente de alcance: [01 Transformando a ágil V_1_0_10.md](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_10.md).
+Cada sprint dura **2 semanas calendario**. El Sprint 3 arranca el **16/10/2026**; a partir de ahí el calendario se recorre 16 días. El Hito 4 vigente es el **04/12/2026** (fin del Sprint 6 en Jira; antes 13/12/2026). Fuente de alcance: [01 Transformando a ágil V_1_0_11.md](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_11.md).
 
 ---
 
@@ -23,15 +23,17 @@ Cada sprint dura **2 semanas calendario**. El Sprint 3 arranca el **16/10/2026**
 | 3 | `ECO Sprint 3` | **16/10/2026** | **29/10/2026** | — | US-008 B, jornada 8 h, worker, heurística del vecino más cercano |
 | 4 | `ECO Sprint 4` | 30/10/2026 | 12/11/2026 | Hito 3 (12/11/2026) — motor, mapa y dashboard integrados | AG DEAP, mapa Leaflet iniciado, dashboard iniciado |
 | 5 | `ECO Sprint 5` | 13/11/2026 | 26/11/2026 | — | Cierre de mapa/zonas, árboles RN-018, modo conductor, WCAG |
-| 6 | `ECO Sprint 6` | 27/11/2026 | 10/12/2026 | — | Re-optimización, PDF, confirmar entrega, US-009 |
-| Cierre | — | 11/12/2026 | 13/12/2026 | Hito 4 (13/12/2026) — entrega final | UAT, documentación y presentación |
+| 6 | `ECO Sprint 6` | 28/11/2026 | 04/12/2026 | — | Re-optimización, PDF, confirmar entrega, US-009 |
+| Cierre | — | 04/12/2026 | 04/12/2026 | Hito 4 (04/12/2026) — entrega final | UAT, documentación y presentación |
 
-**Release Jira:** `v1.0.3-MVP` · fecha objetivo **13/12/2026**.
+Las fechas del Sprint 6 y del cierre son las vigentes desde el 03/12/2026 y siguen a Jira: el Sprint 6 inicia el 28/11/2026 a las 09:18 y su fin planificado es el 04/12/2026 a las 09:18 (hora de Lima). Antes eran 27/11–10/12 y 11/12–13/12. Los Sprints 1 a 5 conservan aquí las fechas del plan; las fechas que figuran en Jira están en la sección 2.
+
+**Release Jira:** `v1.0.3-MVP`. Fecha objetivo documental anterior: 13/12/2026. El cierre vigente es el 04/12/2026; la fecha del release dentro de Jira no se verificó en este corte.
 
 ```
-02/09          16/09          16/10          30/10          13/11          27/11          11/12
- |---- S1 ----| |---- S2 ----| … |---- S3 ----| |---- S4 ----| |---- S5 ----| |---- S6 ----| |Cierre|
- Hito 1         Hito 2                            Hito 3                                    Hito 4
+02/09          16/09          16/10          30/10          13/11          28/11        04/12
+ |---- S1 ----| |---- S2 ----| … |---- S3 ----| |---- S4 ----| |---- S5 ----| |--- S6 ---|
+ Hito 1         Hito 2                            Hito 3                                  Hito 4
 ```
 
 Entre el fin planificado del Sprint 2 (29/09) y el arranque del 3 (16/10) hay un hueco de calendario: el software del 2 se fusionó el 01/10 y el equipo reabre Daily el 16/10.
@@ -40,21 +42,39 @@ Entre el fin planificado del Sprint 2 (29/09) y el arranque del 3 (16/10) hay un
 
 ## 2. Seguimiento real
 
-| Sprint | Plan vigente | Cierre en código | Desfase | Evidencia |
-|---|---|---|---|---|
-| 1 | 02/09/2026 – 15/09/2026 | 30/09/2026 | +15 días | [PR #9](https://github.com/AxlTech25/PFA-taller/pull/9) · [Sprint 1](../03%20Implementaci%C3%B3n/Sprint%201/) |
-| 2 | 16/09/2026 – 29/09/2026 | 01/10/2026 | +2 días | [PR #10](https://github.com/AxlTech25/PFA-taller/pull/10) · [Sprint 2](../03%20Implementaci%C3%B3n/Sprint%202/) |
-| 3 | 16/10/2026 – 29/10/2026 | 17/10/2026 | Dentro de ventana (día 2 de 14) | [PR #15](https://github.com/AxlTech25/PFA-taller/pull/15) · [Sprint 3](../03%20Implementaci%C3%B3n/Sprint%203/) |
-| 4 | 30/10/2026 – 12/11/2026 | 18/10/2026 | Adelantado: el código entra antes de abrir la ventana. El Hito 3 sigue el 12/11/2026 | [PR #16](https://github.com/AxlTech25/PFA-taller/pull/16) · [Sprint 4](../03%20Implementaci%C3%B3n/Sprint%204/) |
-| 5 | 13/11/2026 – 26/11/2026 | — | — | Planificado |
-| 6 | 27/11/2026 – 10/12/2026 | — | — | Planificado |
-| Cierre | 11/12/2026 – 13/12/2026 | — | — | Planificado |
+**Fuentes:** evidencia de cada sprint en el repositorio (cierre en código) y la lectura de Jira del 03/12/2026, solo lectura (proyecto ECO, fechas de cada sprint convertidas a hora de Lima). Las fechas de Jira son **administrativas**: muestran cuándo se abrió y se cerró cada sprint en la herramienta, no cuándo se hizo el trabajo. Los Sprints 1 y 2 se cargaron tarde en Jira por dificultades con la herramienta y el Sprint 2 se cerró 11 minutos después de abrirse, aunque el avance del sistema ya estaba hecho.
+
+| Sprint | Plan vigente | Cierre en código | Fechas del sprint en Jira (inicio – fin planificado) | Cierre del sprint en Jira | Desfase | Evidencia |
+|---|---|---|---|---|---|---|
+| 1 | 02/09/2026 – 15/09/2026 | 30/09/2026 | 16/09/2026 19:41 – 30/09/2026 18:38 | 09/10/2026 17:51 | +15 días en código; Jira se cerró 9 días después de su fin | [PR #9](https://github.com/AxlTech25/PFA-taller/pull/9) · [Sprint 1](../03%20Implementaci%C3%B3n/Sprint%201/) |
+| 2 | 16/09/2026 – 29/09/2026 | 01/10/2026 | 09/10/2026 17:52 – 14/10/2026 18:38 | 09/10/2026 18:03 | +2 días en código; sprint abierto y cerrado en Jira el mismo día | [PR #10](https://github.com/AxlTech25/PFA-taller/pull/10) · [Sprint 2](../03%20Implementaci%C3%B3n/Sprint%202/) |
+| 3 | 16/10/2026 – 29/10/2026 | 17/10/2026 | 16/10/2026 19:06 – 29/10/2026 19:52 | 07/11/2026 23:32 | Dentro de ventana en código (día 2 de 14); en Jira se cerró 9 días después de su fin | [PR #15](https://github.com/AxlTech25/PFA-taller/pull/15) · [Sprint 3](../03%20Implementaci%C3%B3n/Sprint%203/) |
+| 4 | 30/10/2026 – 12/11/2026 | 18/10/2026 | 30/10/2026 23:51 – 12/11/2026 00:37 | 11/11/2026 14:19 | Adelantado en código: entra antes de abrir la ventana. El Hito 3 sigue el 12/11/2026. En Jira se cerró 1 día antes de la fecha del Hito | [PR #16](https://github.com/AxlTech25/PFA-taller/pull/16) · [Sprint 4](../03%20Implementaci%C3%B3n/Sprint%204/) |
+| 5 | 13/11/2026 – 26/11/2026 | — (producción en línea desde el 20/11/2026) | 13/11/2026 15:09 – 27/11/2026 15:09 | 28/11/2026 09:17 | +2 días frente al fin del plan (26/11) | Jira · [Radiadores](../04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md) |
+| 6 | 27/11/2026 – 10/12/2026 (plan anterior); vigente 28/11/2026 – 04/12/2026 | — | 28/11/2026 09:18 – 04/12/2026 09:18 | 03/12/2026 16:44 | Cerró 7 días antes del fin del plan anterior (10/12) y unas 16 horas antes del fin planificado en Jira | Jira · [Radiadores](../04%20Cierre/05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md) |
+| Cierre | Vigente: 04/12/2026 (Hito 4). Plan anterior: 11/12/2026 – 13/12/2026 | — | — | Pendiente | Pendiente: al 03/12/2026 la fecha del Hito 4 aún no llega | [Reportes de cierre](../04%20Cierre/) |
+
+### 2.1 Story points: plan y Jira
+
+Fuente: informe de velocidad de Jira, 03/12/2026. «Completado» es el trabajo del sprint terminado según Jira.
+
+| Sprint | Compromiso del plan (SP) | Completado en Jira (SP) |
+|---|---:|---:|
+| 1 | 26 | 26 |
+| 2 | 26 | 29 |
+| 3 | 26 | 26 |
+| 4 | 26 | 26 |
+| 5 | 26 | 26 |
+| 6 | 26 | 26 |
+| **Total** | **156** | **159** (promedio 26.5) |
+
+Jira estima **164 SP** en total y **159** están en Finalizada. La línea base de este documento (156 SP) y Jira difieren en 8 SP: el Sprint 2 se cargó con 29 SP (el plan decía 26) y se añadieron los ítems ECO-37, ECO-39, ECO-40 y ECO-41. No se reparte punto por punto porque la lectura de Jira no entrega la estimación de cada ítem. Los 5 SP restantes corresponden a ECO-38, duplicado de ECO-39, que el equipo cerró. Detalle de los ítems añadidos en [02 Artefactos Jira V_1_0_11](./02%20Artefactos%20Jira%20V_1_0_11.md), sección 4.1.
 
 ---
 
 ## 3. Actividades por sprint
 
-Una fila por actividad. El detalle de SP y responsables está en la sección 4. S3 y S4 reflejan lo **entregado** en los PR #15 y #16.
+Una fila por actividad. El detalle de SP y responsables está en la sección 4. S3 y S4 reflejan lo **entregado** en los PR #15 y #16. Las fechas de los Sprints 6 y del cierre de esta sección y de la sección 4 son las del **compromiso original**; las vigentes están en las secciones 1 y 2.
 
 | Sprint | Fechas | Actividad | ID | SP |
 |---|---|---|---|---|
@@ -101,7 +121,7 @@ Cada sprint suma **26 SP** (el cierre no suma historias). Recorte MoSCoW en el S
 
 ## 4. Compromiso por sprint (26 SP)
 
-Velocidad: **26 SP / sprint**. Total **156 SP**. Los ítems de 13 SP se parten 8+5; los de 8 que cruzan sprint se parten 5+3. Detalle BDD: [01 Transformando a ágil V_1_0_10.md](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_10.md) §§9–14.
+Velocidad: **26 SP / sprint**. Total **156 SP**. Los ítems de 13 SP se parten 8+5; los de 8 que cruzan sprint se parten 5+3. Detalle BDD: [01 Transformando a ágil V_1_0_11.md](./01%20Transformando%20a%20%C3%A1gil%20V_1_0_11.md) §§9–14.
 
 ### Sprint 1 — cerrado (PR #9)
 
@@ -181,7 +201,7 @@ Fuera: re-optimización, PDF, confirmar entrega, US-009. IMP-11 sigue en paralel
 
 Si hay que recortar: primero US-009, después US-017, después US-016 (Could del Acta).
 
-### Cierre — 11/12/2026 – 13/12/2026 · Hito 4
+### Cierre — Hito 4 vigente: 04/12/2026 (compromiso original: 11/12/2026 – 13/12/2026)
 
 Sin historias nuevas. UAT, documentación, presentación y release `v1.0.3-MVP`.
 
@@ -198,6 +218,7 @@ Sin historias nuevas. UAT, documentación, presentación y release `v1.0.3-MVP`.
 | 1.0.4 | 21/10/2026 | Equipo EcoLogística Lima | Tabla de actividades y compromiso de 26 SP alineados a lo entregado en S3 (PR #15) y S4 (PR #16). US-009 al Sprint 6 para no romper el tope de 26 SP del Sprint 5. |
 | 1.0.5 | 28/10/2026 | Equipo EcoLogística Lima | ENB-005 pasa a WCAG 2.2 AA. El archivo se renombra de V_1_0_0 a V_1_0_5 para que el nombre coincida con el encabezado. |
 | 1.0.6 | 20/11/2026 | Equipo EcoLogística Lima | IMP-04 queda cerrado el 20/11/2026: producción en Vercel y Railway. El archivo pasa a V_1_0_6. |
+| 1.0.7 | 03/12/2026 | Equipo EcoLogística Lima | Rebaseline de cierre: Hito 4 = 04/12/2026 (antes 13/12/2026) y Sprint 6 = 28/11–04/12/2026 (antes 27/11–10/12), según Jira. La tabla de seguimiento real incorpora las fechas de cada sprint en Jira, el cierre real de los Sprints 5 y 6 y el cierre pendiente. Se añade la comparación de story points (156 del plan frente a 164 estimados y 159 finalizados en Jira). |
 
 ---
 

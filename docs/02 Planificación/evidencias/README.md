@@ -23,6 +23,6 @@ Colocar aquí **cinco PNG recortados** al panel de Jira (sin escritorio ni pesta
 7. Asociar épicas Must/Should a `v1.0.0-MVP`.
 8. Capturar y recortar las cinco evidencias.
 
-Fuente de datos: [02 Artefactos Jira V_1_0_10.md](../02%20Artefactos%20Jira%20V_1_0_10.md).
+Fuente de datos: [02 Artefactos Jira V_1_0_11.md](../02%20Artefactos%20Jira%20V_1_0_11.md).
 
 [← Volver al README principal](../../../README.md)
