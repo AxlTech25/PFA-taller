@@ -9,10 +9,10 @@
 
 # 07. Reporte Final de Lecciones Aprendidas (Final Lessons Learned Report)
 
-- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Fecha de reunión de cierre:** Pendiente / antes del **04/12/2026** (fecha objetivo registrada en Jira para el Sprint 6; el Acta ya registra esa fecha; antes el Hito 4 era el 13/12/2026; no se anticipa un día intermedio)  |  **Versión:** 1.0.5
+- **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Fecha de reunión de cierre:** **04/12/2026** (tablero de la retrospectiva de cierre; el Acta ya registra esa fecha como Hito 4; antes el Hito 4 era el 13/12/2026)  |  **Versión:** 1.0.5
 - **Fecha de corte de esta consolidación:** 03/12/2026 (America/Lima)
 
-> La matriz de la sección 1 consolida **únicamente** lo ya escrito en las retrospectivas de Sprints 1–4, en los registros de impedimentos, en los radiadores de Jira del 03/12/2026 y en el historial de `main`. No reemplaza el acta de la retrospectiva de cierre. La sección 2 reúne conclusiones solo con lo ya documentado; el taller de cierre con el equipo sigue pendiente. No se inventan métricas de costo o velocidad. El Mood Chart se documenta en el radiador 05 con valores estimados por el equipo (reconstrucción a partir del feedback cualitativo, no una encuesta registrada en el momento).
+> La matriz de la sección 1 consolida lo ya escrito en las retrospectivas de Sprints 1–4, en los registros de impedimentos, en los radiadores de Jira del 03/12/2026 y en el historial de `main`. La sección 2 recoge las conclusiones de la retrospectiva de cierre del **04/12/2026**. No se inventan métricas de costo o velocidad. El Mood Chart se documenta en el radiador 05 con valores estimados por el equipo (reconstrucción a partir del feedback cualitativo, no una encuesta registrada en el momento).
 
 Fuentes de retrospectiva:
 
@@ -20,8 +20,9 @@ Fuentes de retrospectiva:
 - [Sprint 2](../03%20Implementaci%C3%B3n/Sprint%202/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
 - [Sprint 3](../03%20Implementaci%C3%B3n/Sprint%203/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
 - [Sprint 4](../03%20Implementaci%C3%B3n/Sprint%204/02%20Retrospectiva%20del%20Sprint%20V_1_0_1.md) (acciones fechadas dentro del Sprint 5)
+- Retrospectiva de cierre (04/12/2026): tablero en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) y conclusiones en la sección 2.
 
-No hay retrospectiva versionada del Sprint 5 ni del Sprint 6 en `docs/03 Implementación`.
+No hay una retrospectiva versionada del Sprint 5 ni un acta aparte del Sprint 6 en `docs/03 Implementación`; el cierre del proyecto se recoge en la retrospectiva de cierre del 04/12/2026.
 
 ## 1. Matriz Consolidada de Aprendizajes
 
@@ -38,7 +39,23 @@ No hay retrospectiva versionada del Sprint 5 ni del Sprint 6 en `docs/03 Impleme
 
 ## 2. Conclusiones de la Retrospectiva de Cierre
 
-Estas conclusiones se escriben **solo con lo ya documentado** (retrospectivas de los Sprints 1 a 4, radiadores de Jira del 03/12/2026 y reportes de cierre). **El taller de retrospectiva de cierre con el equipo sigue pendiente**; cuando se haga, se validarán o corregirán estas conclusiones. No se inventan opiniones del equipo.
+El equipo realizó la retrospectiva de cierre el **04/12/2026**. El tablero (Mantener, Mejorar, Lecciones y Acciones) está también en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md):
+
+![Tablero de la retrospectiva de cierre del proyecto, 04/12/2026](./imagenes/retrospectiva-cierre-04-12-2026.png)
+
+*Fuente: tablero de la retrospectiva de cierre del proyecto, 04/12/2026.*
+
+**Conexión con el Mood Chart:** el promedio de ánimo del equipo baja a 3.0 en el Sprint 6 / cierre, después de 4.0 en los Sprints 4 y 5 (valores estimados; véase el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md)). Esa bajada coincide con lo que el tablero describe: acumulación de trabajo hacia el final, carga pesada en el último sprint y estrés por entregar en la fecha objetivo.
+
+**Qué nos ayudó (Mantener):** el equipo se mantuvo comprometido hasta el final y logró sacar el producto a producción; a pesar de los momentos difíciles se cumplió la fecha de cierre; cuando la presión aumentó, el equipo respondió y avanzó bastante en poco tiempo; hubo disposición para apoyarse mutuamente cuando el trabajo se acumuló.
+
+**Qué nos frenó (Mejorar):** al inicio (Sprints 1 y 2) costó adaptarse a Jira y a la documentación, lo que generó retrasos y frustración; el trabajo se acumuló hacia el final y, casi en los últimos días, se avanzó a un ritmo mucho más alto por falta de tiempo, con bastante estrés; en el último sprint se sintió una carga pesada y presión por entregar a tiempo; algunas acciones de las retrospectivas no se retomaron con constancia; faltó un mejor balance en la distribución del trabajo entre sprints para evitar la acumulación final.
+
+**Lecciones:** dejar el trabajo para el final genera más estrés y presión de la necesaria; conviene mantener un ritmo constante durante todo el proyecto y no depender del esfuerzo final; hablar a tiempo de la carga de trabajo y del ánimo ayuda a prevenir la acumulación al cierre; aunque el equipo respondió bien bajo presión, no es la forma más saludable ni sostenible de trabajar.
+
+**Acciones:** distribuir mejor el trabajo a lo largo de los sprints; revisar con más frecuencia si el avance real va acorde al tiempo restante; incluir en cada retrospectiva un momento para hablar de cómo se siente el equipo y de la carga; dejar un margen de tiempo antes de la fecha de entrega; mejorar el seguimiento de las acciones de las retrospectivas.
+
+**También documentado en Jira y en las retrospectivas de los Sprints 1 a 4:**
 
 **Qué funcionó (con evidencia):**
 
@@ -56,9 +73,9 @@ Estas conclusiones se escriben **solo con lo ya documentado** (retrospectivas de
 
 **Acciones propuestas para futuros equipos** (son recomendaciones; no son compromisos del equipo): cerrar cada sprint en Jira en su fecha, asignar los ítems antes del inicio, versionar el cronograma en cada cambio de fecha y llevar un registro de costos.
 
-**Sigue pendiente (taller con el equipo):** validar la matriz de la sección 1, completar la satisfacción de los interesados y listar las acciones posteriores al 04/12/2026, sin inventar fechas. El Mood Chart ya está en el [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_5.md) (valores estimados por el equipo). El EAC ya está calculado en el [reporte 03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) (fórmula 1, S/ 11,826; las otras dos fórmulas dan S/ 12,854 y S/ 11,908).
+El EAC ya está calculado en el [reporte 03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) (fórmula 1, S/ 11,826; las otras dos fórmulas dan S/ 12,854 y S/ 11,908). No hay una encuesta de satisfacción de DistriRápido, del docente o de perfiles de operación o gerencia; esa evidencia sigue sin fuente.
 
-**Fuentes:** retrospectivas S1–S4, registro de impedimentos del Sprint 1, registro de riesgos V_1_0_6, cronograma V_1_0_7, presupuesto V_1_0_4, Acta V_1_0_8, historial de `main`, acta SUS V_1_0_1, lectura de Jira del 03/12/2026, Mood Chart del radiador 05 (valores estimados por el equipo) y fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+**Fuentes:** retrospectivas S1–S4, tablero de la retrospectiva de cierre del 04/12/2026, registro de impedimentos del Sprint 1, registro de riesgos V_1_0_6, cronograma V_1_0_7, presupuesto V_1_0_4, Acta V_1_0_8, historial de `main`, acta SUS V_1_0_1, lectura de Jira del 03/12/2026, Mood Chart del radiador 05 (valores estimados por el equipo) y fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
 
 ## Historial de control de cambios
 
@@ -67,4 +84,4 @@ Las versiones hasta la 1.0.3 no tenían una tabla de historial en este documento
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.4 | 03/12/2026 | Equipo EcoLogística Lima | Se escribe la sección 2 solo con lo ya documentado (Sprint 2 cargado tarde en Jira, sprints 4 y 6 con confirmado 0, cierres masivos), dejando pendiente el taller con el equipo. Se corrige la velocidad de Jira (promedio 26.5 SP) y el EAC (ya calculado). Se quitan los números de PR y se reformulan las lecciones sobre el cierre sin darlas por pendientes. Se añade esta tabla de historial. |
-| 1.0.5 | 03/12/2026 | Equipo EcoLogística Lima | Se retira la mención de que el Mood Chart no tiene datos: se cita el resultado del radiador 05 (valores estimados por el equipo). El taller de retrospectiva de cierre con el equipo sigue pendiente. |
+| 1.0.5 | 03/12/2026 | Equipo EcoLogística Lima | Se retira la mención de que el Mood Chart no tiene datos: se cita el resultado del radiador 05 (valores estimados por el equipo). Se incorporan las conclusiones de la retrospectiva de cierre del 04/12/2026 y se las relaciona con la bajada del promedio de ánimo en el Sprint 6. |

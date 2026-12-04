@@ -12,7 +12,7 @@
 - **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Marco ágil utilizado:** Scrum híbrido (sprints de 2 semanas, backlog y tablero en Jira Software, key ECO, fecha objetivo de cierre **04/12/2026** registrada en Jira para el Sprint 6; el Acta ya registra esa fecha; antes el Hito 4 era el 13/12/2026) combinado con hitos predictivos del Acta  |  **Versión:** 1.0.5
 - **Fecha de corte:** 03/12/2026 (America/Lima)
 
-> Este documento reúne los radiadores de información del proyecto. Con lectura de Jira del 03/12/2026 (solo lectura) se incorporan la gráfica de trabajo pendiente (burndown) del Sprint 6, la gráfica de trabajo hecho (burnup) del Sprint 6, el informe de velocidad de los seis sprints y el estado del backlog. El Sprint 6, ya cerrado, se documenta con la vista de lista de Jira al 03/12/2026 (el tablero Kanban ya no muestra ese sprint). El Mood Chart de la sección 4 reúne valores estimados por el equipo a partir del feedback cualitativo de cada sprint (reconstrucción, no una encuesta registrada en el momento).
+> Este documento reúne los radiadores de información del proyecto. Con lectura de Jira del 03/12/2026 (solo lectura) se incorporan la gráfica de trabajo pendiente (burndown) del Sprint 6, la gráfica de trabajo hecho (burnup) del Sprint 6, el informe de velocidad de los seis sprints y el estado del backlog. El Sprint 6, ya cerrado, se documenta con la vista de lista de Jira al 03/12/2026 (el tablero Kanban ya no muestra ese sprint). El Mood Chart de la sección 4 reúne valores estimados por el equipo a partir del feedback cualitativo de cada sprint (reconstrucción, no una encuesta registrada en el momento). La sección 5 incorpora el tablero de la retrospectiva de cierre del **04/12/2026**.
 
 ## 1. Burndown Chart (Trabajo restante)
 
@@ -176,20 +176,28 @@ La plantilla de la consigna muestra columnas hasta «Sprint Final»; se añadier
 
 ## 5. Tableros de Retrospectiva
 
-No hay fotografía de un tablero físico de notas. La evidencia versionada son las retrospectivas en Markdown:
+Retrospectivas de sprint versionadas en Markdown:
 
 - [Sprint 1](../03%20Implementaci%C3%B3n/Sprint%201/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
 - [Sprint 2](../03%20Implementaci%C3%B3n/Sprint%202/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
 - [Sprint 3](../03%20Implementaci%C3%B3n/Sprint%203/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
 - [Sprint 4](../03%20Implementaci%C3%B3n/Sprint%204/02%20Retrospectiva%20del%20Sprint%20V_1_0_1.md)
 
-El Sprint 5 no tiene retrospectiva en su carpeta (solo mediciones de rendimiento y WCAG del modo conductor). El Sprint 6 y la retrospectiva de **cierre** están **Pendiente / antes del 04/12/2026** (equipo). No se inventa un día intermedio.
+El Sprint 5 no tiene retrospectiva en su carpeta (solo mediciones de rendimiento y WCAG del modo conductor). No hay un acta aparte del Sprint 6 en `docs/03 Implementación`; el cierre del proyecto se recoge en la retrospectiva de cierre.
 
-- **Lo que funcionó bien:** Vertical slice con CI desde el Sprint 1; acuerdo de puerto 5433 y `.gitattributes` LF; en S3 se corrigió la lectura de coberturas para SonarQube; en S4 se llevó a cero el audit de npm y se sostuvo Vitest tras saltos de versión; a partir del 20/11 el producto quedó en producción y el CI (e2e, Lighthouse, CodeQL) se usó como radiador real de calidad.
-- **Oportunidades de mejora:** Inspeccionar el burndown en el Daily (S1); no dejar acciones de retrospectiva fuera del sprint sin SP (S2, IMP-04); generar reportes de cobertura antes de SonarQube (S3); no dar por cerrado un ambiente de nube solo porque está «descrito» (S4, Railway aún pendiente el 20/11 en aquella acta, resuelto el mismo día en código).
-- **Acciones implementadas (con evidencia posterior):** Puerto 5433 y aviso CRLF/LF en el README (A6, S1). CodeQL y producción: cerrados el 20/11/2026 (IMP-04 y cronograma V_1_0_7), aunque el registro de impedimentos del Sprint 1 no se re-versionó. Playwright y acta SUS: existentes en la carpeta del Sprint 4 (las acciones del 20/11 que las daban por no hechas se cumplieron el mismo día o inmediatamente después). El detalle consolidado pasa al [reporte 07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md).
+**Retrospectiva de cierre (04/12/2026):**
 
-**Fuentes:** evidencias Jira de planificación, lectura de Jira del 03/12/2026 (gráfica de trabajo pendiente, gráfica de trabajo hecho, informe de velocidad, backlog del tablero ECO y vista de lista del Sprint 6; solo lectura), retrospectivas S1–S4, cronograma V_1_0_7, impedimentos S1, valores estimados del Mood Chart aportados por el equipo, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+![Tablero de la retrospectiva de cierre del proyecto, 04/12/2026](./imagenes/retrospectiva-cierre-04-12-2026.png)
+
+*Fuente: tablero de la retrospectiva de cierre del proyecto, 04/12/2026. El tablero se organiza en Mantener, Mejorar, Lecciones y Acciones.*
+
+- **Lo que funcionó bien:** el equipo se mantuvo comprometido hasta el final y logró sacar el producto a producción; a pesar de los momentos difíciles se cumplió la fecha de cierre; cuando la presión aumentó, el equipo respondió y avanzó bastante en poco tiempo; hubo disposición para apoyarse mutuamente cuando el trabajo se acumuló.
+- **Oportunidades de mejora:** al inicio (Sprints 1 y 2) costó adaptarse a Jira y a la documentación, lo que generó retrasos y frustración; el trabajo se acumuló hacia el final y, casi en los últimos días, se avanzó a un ritmo mucho más alto por falta de tiempo, con bastante estrés; en el último sprint se sintió una carga pesada y presión por entregar a tiempo; algunas acciones de las retrospectivas no se retomaron con constancia; faltó un mejor balance en la distribución del trabajo entre sprints para evitar la acumulación final.
+- **Acciones:** distribuir mejor el trabajo a lo largo de los sprints; revisar con más frecuencia si el avance real va acorde al tiempo restante; incluir en cada retrospectiva un momento para hablar de cómo se siente el equipo y de la carga; dejar un margen de tiempo antes de la fecha de entrega; mejorar el seguimiento de las acciones de las retrospectivas.
+
+Las conclusiones completas, con las lecciones del tablero y su relación con el Mood Chart, están en el [reporte 07](./07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_5.md).
+
+**Fuentes:** evidencias Jira de planificación, lectura de Jira del 03/12/2026 (gráfica de trabajo pendiente, gráfica de trabajo hecho, informe de velocidad, backlog del tablero ECO y vista de lista del Sprint 6; solo lectura), retrospectivas S1–S4, tablero de la retrospectiva de cierre del 04/12/2026, cronograma V_1_0_7, impedimentos S1, valores estimados del Mood Chart aportados por el equipo, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
 
 ## Historial de control de cambios
 
@@ -198,4 +206,4 @@ El Sprint 5 no tiene retrospectiva en su carpeta (solo mediciones de rendimiento
 | 1.0.2 | 03/12/2026 | Equipo EcoLogística Lima | Se incorporan las capturas de Jira con su análisis: gráfica de trabajo pendiente (burndown) y gráfica de trabajo hecho (burnup) del Sprint 6, informe de velocidad de los sprints 1 a 6 y backlog con ECO-42 y ECO-43. Se explica la diferencia entre el 92 % de valor ganado y el 97 % en story points, y entre 156 y 164 SP. |
 | 1.0.3 | 03/12/2026 | Equipo EcoLogística Lima | Se incorpora la vista de lista del Sprint 6 al 03/12/2026 (8 de 8 ítems en Finalizada) en lugar del tablero Kanban, que ya no muestra el sprint cerrado, y se explica que la columna Resolución aparece «Sin resolver» por el flujo de Jira, no por un error del trabajo. |
 | 1.0.4 | 03/12/2026 | Equipo EcoLogística Lima | Se retira la frase que decía que el documento de planificación no se re-versionó: el Acta, el cronograma y los artefactos de Jira ya están actualizados. Se enlazan las fechas reales de los sprints en Jira y el detalle de los ítems añadidos (164 SP). Los siete epics figuran en Finalizada según la consulta de Jira del 03/12. |
-| 1.0.5 | 03/12/2026 | Equipo EcoLogística Lima | Se incorpora el Mood Chart con valores estimados por el equipo (escala 1–5; reconstrucción a partir del feedback cualitativo, no una encuesta registrada en el momento), el promedio por sprint y un gráfico de línea. |
+| 1.0.5 | 03/12/2026 | Equipo EcoLogística Lima | Se incorpora el Mood Chart con valores estimados por el equipo (escala 1–5; reconstrucción a partir del feedback cualitativo, no una encuesta registrada en el momento), el promedio por sprint y un gráfico de línea. Se añade el tablero de la retrospectiva de cierre del 04/12/2026, con resumen en las tres columnas de la plantilla. |
