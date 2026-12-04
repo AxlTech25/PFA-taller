@@ -155,7 +155,7 @@ Capturas tomadas durante la planificación (no son el estado del 03/12/2026):
 
 No hay mediciones diarias ni por sprint de ánimo en el repositorio. **No se rellenan celdas con valores inventados.** El PM o el equipo puede completar esta tabla en una revisión posterior tras un pulso de cierre (una escala acordada, por ejemplo 1–5, aplicada a todos los sprints o solo al cierre).
 
-Integrantes y roles: [presupuesto V_1_0_2](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_2.md) y README.
+Integrantes y roles: [presupuesto V_1_0_4](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_4.md) y README.
 
 | Integrante / Rol | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Sprint 6 / cierre |
 |---|---|---|---|---|---|---|

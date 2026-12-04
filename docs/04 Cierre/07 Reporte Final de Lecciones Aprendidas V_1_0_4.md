@@ -58,7 +58,7 @@ Estas conclusiones se escriben **solo con lo ya documentado** (retrospectivas de
 
 **Sigue pendiente (taller con el equipo):** validar la matriz de la sección 1, completar el Mood Chart y la satisfacción del equipo y de los interesados, y listar las acciones posteriores al 04/12/2026, sin inventar fechas. El EAC ya está calculado en el [reporte 03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md) (fórmula 1, S/ 11,826; las otras dos fórmulas dan S/ 12,854 y S/ 11,908).
 
-**Fuentes:** retrospectivas S1–S4, registro de impedimentos del Sprint 1, registro de riesgos V_1_0_4, cronograma V_1_0_7, presupuesto V_1_0_2, Acta V_1_0_8, historial de `main`, acta SUS V_1_0_1, lectura de Jira del 03/12/2026 y fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+**Fuentes:** retrospectivas S1–S4, registro de impedimentos del Sprint 1, registro de riesgos V_1_0_6, cronograma V_1_0_7, presupuesto V_1_0_4, Acta V_1_0_8, historial de `main`, acta SUS V_1_0_1, lectura de Jira del 03/12/2026 y fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
 
 ## Historial de control de cambios
 

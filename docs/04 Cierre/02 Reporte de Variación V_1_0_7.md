@@ -11,7 +11,7 @@
 
 - **Proyecto:** EcoLogística Lima – Optimizador de Rutas Sostenibles para DistriRápido S.A.C.  |  **Periodo reportado:** Sprint 5 y Sprint 6 hasta el corte (13/11/2026 – 03/12/2026)  |  **Fecha de corte:** 03/12/2026 (America/Lima)  |  **Versión:** 1.0.7
 
-Comparación respecto de la línea base vigente en documentos de planificación: [cronograma V_1_0_7](../02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_7.md), [presupuesto V_1_0_2](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_2.md) y [Acta V_1_0_8](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_8.md). La fecha objetivo de cierre/entrega **vigente** es el **04/12/2026**, registrada en Jira para el Sprint 6; el Acta y el cronograma ya incorporan esa fecha y el seguimiento real de Jira (Acta V_1_0_8 y cronograma V_1_0_7); la línea base anterior consta en su historial de cambios. El detalle de valor ganado está en el [reporte 03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md).
+Comparación respecto de la línea base vigente en documentos de planificación: [cronograma V_1_0_7](../02%20Planificaci%C3%B3n/05%20Cronograma%20de%20sprints%20V_1_0_7.md), [presupuesto V_1_0_4](../02%20Planificaci%C3%B3n/04%20Presupuesto%20del%20proyecto%20V_1_0_4.md) y [Acta V_1_0_8](../01%20Inicio/02.%20Acta%20de%20constituci%C3%B3n%20V_1_0_8.md). La fecha objetivo de cierre/entrega **vigente** es el **04/12/2026**, registrada en Jira para el Sprint 6; el Acta y el cronograma ya incorporan esa fecha y el seguimiento real de Jira (Acta V_1_0_8 y cronograma V_1_0_7); la línea base anterior consta en su historial de cambios. El detalle de valor ganado está en el [reporte 03](./03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_7.md).
 
 ## 1. Variación de Cronograma
 
@@ -43,7 +43,7 @@ Comparación respecto de la línea base vigente en documentos de planificación:
 | Causa raíz | El SUS se hizo con estudiantes en el sitio público (20/11) y el propio acta señala aquiescencia en algunos ítems y ausencia de perfiles operativos. El FCP móvil se midió en un entorno simulado y el informe declara el escritorio como condición principal de la consola de planificación. |
 | Respuesta planificada | Mantener las pruebas automáticas y Lighthouse en verde; no relajar los umbrales de integración continua. Declarar en la demostración y en el [reporte final](./06%20Reporte%20Final%20del%20Proyecto%20V_1_0_7.md) los requisitos de calidad aún no medidos, y el alcance parcial del tráfico en vivo y del correo al conductor (**Pendiente de credencial**). |
 
-**Fuentes:** cronograma V_1_0_7, presupuesto V_1_0_2, Acta V_1_0_8, registro de impedimentos del Sprint 1, informes de Sprint 3–5, lectura de Jira del 03/12/2026 (sprints y velocidad), información del equipo sobre costos y avance (sin comprobantes en el repositorio), cronograma del equipo para el PV al 100 % del BAC al corte, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+**Fuentes:** cronograma V_1_0_7, presupuesto V_1_0_4, Acta V_1_0_8, registro de impedimentos del Sprint 1, informes de Sprint 3–5, lectura de Jira del 03/12/2026 (sprints y velocidad), información del equipo sobre costos y avance (sin comprobantes en el repositorio), cronograma del equipo para el PV al 100 % del BAC al corte, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
 
 ## Historial de control de cambios
 

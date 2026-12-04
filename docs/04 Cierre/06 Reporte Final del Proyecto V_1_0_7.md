@@ -73,7 +73,7 @@ Equipo (5 personas): Carhuapoma Fano, Eilene Elizabeth (PM); Cruz Salazar, Jorge
 | Incidentes de pruebas automáticas en noviembre (preferencias y re-optimización) | Incidente | Pruebas en rojo | Corregidos el 29/11. |
 | Incidente de despliegue: el servicio no se actualizaba tras un cambio solo de interfaz | Incidente | Servicio de producción desfasado respecto del sitio | Corregido el 29/11. |
 | Pestaña de Auditoría en blanco en producción | Incidente | La consulta de auditoría no se veía en el sitio desplegado | Corregida el 03/12. |
-| Riesgos de algoritmo y de nube (registro de riesgos V_1_0_4) | Riesgo | Reserva dimensionada a S/ 1,500 | Mitigación: motor en el servidor, pruebas automáticas y producción el 20/11. Uso efectivo de la reserva: **S/ 0.00**. |
+| Riesgos de algoritmo y de nube (registro de riesgos V_1_0_6) | Riesgo | Reserva dimensionada a S/ 1,500 | Mitigación: motor en el servidor, pruebas automáticas y producción el 20/11. Uso efectivo de la reserva: **S/ 0.00**. |
 | Fecha objetivo de cierre adelantada al 04/12 y SPI de 0.92 | Riesgo | Al corte queda un día; el valor ganado (92 %) está por debajo del valor planificado (100 % del BAC) | Respuesta: esta carpeta de cierre documenta PV, EV, AC, SV, SPI, CV, CPI y la EAC de la fórmula BAC / CPI. El tráfico en vivo y el correo al conductor siguen **Pendiente de credencial** y no reducen el PV. |
 
 ## 4. Satisfacción, Transición y Cierre
@@ -82,7 +82,7 @@ Equipo (5 personas): Carhuapoma Fano, Eilene Elizabeth (PM); Cruz Salazar, Jorge
 - **Satisfacción y reconocimiento del equipo:** No hay un pulso de ánimo ni una encuesta de equipo; la tabla del [radiador 05](./05%20Radiadores%20de%20Informaci%C3%B3n%20V_1_0_4.md) está en blanco a la espera de ese pulso. Las retrospectivas de los sprints 1 a 4 no registran un conflicto de clima; sí registran carga de calendario. El reconocimiento formal de cierre lo define el equipo en su reunión de cierre.
 - **Transición operativa y cierre administrativo:** El sistema ya opera en un entorno de producción académico, con usuarios de demostración y datos de prueba, el catastro oficial de cuatro distritos y una zona de Centro Histórico marcada como SIMULADA. Los costos reales, el valor ganado y el valor planificado al corte (este último igual al 100 % del BAC, según el cronograma del equipo) quedan registrados en esta carpeta. Fuente del AC y del avance: información del equipo (sin comprobantes en el repositorio). No se declara el proyecto «cerrado administrativamente» en esta fecha de corte.
 
-**Fuentes:** Acta V_1_0_8, presupuesto V_1_0_2, cronograma V_1_0_7, registro de riesgos V_1_0_4, impedimentos del Sprint 1, README (producción), acta SUS, conjunto de demostración 02/11–27/11 (simulados), importación de catastro del 02/12/2026, información del equipo sobre costos y avance (sin comprobantes en el repositorio), cronograma del equipo para el PV al 100 % del BAC al corte, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
+**Fuentes:** Acta V_1_0_8, presupuesto V_1_0_4, cronograma V_1_0_7, registro de riesgos V_1_0_6, impedimentos del Sprint 1, README (producción), acta SUS, conjunto de demostración 02/11–27/11 (simulados), importación de catastro del 02/12/2026, información del equipo sobre costos y avance (sin comprobantes en el repositorio), cronograma del equipo para el PV al 100 % del BAC al corte, fecha objetivo de cierre en Jira para el Sprint 6 (04/12/2026).
 
 ## Historial de control de cambios
 
